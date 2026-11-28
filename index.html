@@ -50,12 +50,33 @@ button:active{transform:scale(.98)}
 button:disabled{opacity:.55;cursor:not-allowed}
 footer{text-align:center;color:#7488a2;font-size:11px;line-height:1.8;padding:22px 12px 28px}
 @media(max-width:520px){main{padding:17px 12px}.intro{padding:21px 18px;border-radius:18px}.suggestions{gap:7px}.suggestions button{font-size:11px;padding:9px 11px}#chat{padding:12px;min-height:230px}.message{max-width:94%;font-size:13px}.composer{padding:12px}.chat-head small{font-size:10px}}
-</style>
+
+/* Personalização de aparência */
+.appearance-control{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px auto 0;color:var(--muted);font-size:12px}
+.appearance-control select{border:1px solid #52677f;border-radius:9px;padding:7px 28px 7px 10px;background:#142238;color:inherit;font-size:12px}
+body[data-theme="light"]{color-scheme:light;background:#f3f6fb;color:#1c2939}
+body[data-theme="light"] header{background:#ffffffed;border-bottom-color:#dce4ef}
+body[data-theme="light"] header p,body[data-theme="light"] footer{color:#64748b}
+body[data-theme="light"] .logo{background:linear-gradient(145deg,#e5f3fc,#d8eafa);border-color:#b9d8ee}
+body[data-theme="light"] .intro{background:linear-gradient(135deg,#ffffff,#edf4fb);border-color:#d9e3ef;box-shadow:0 14px 35px #1d355710}
+body[data-theme="light"] .intro p{color:#53657a}
+body[data-theme="light"] .suggestions button{background:#e8f1fa;color:#24445f;border-color:#c9d9e8}
+body[data-theme="light"] .suggestions button:hover{background:#dcecf8}
+body[data-theme="light"] .chat-shell{background:#fff;border-color:#d9e2ed;box-shadow:0 14px 35px #1d355710}
+body[data-theme="light"] .chat-head,body[data-theme="light"] .composer{background:#f7f9fc;border-color:#d9e2ed}
+body[data-theme="light"] .message.ai{background:#edf2f8;color:#24364b;border-color:#dce4ed}
+body[data-theme="light"] .message.user{background:#dceeff;color:#153b5c;border-color:#c2def4}
+body[data-theme="light"] textarea,body[data-theme="light"] .response-mode-select{background:#fff;color:#1c2939;border-color:#cbd6e3}
+body[data-theme="light"] textarea::placeholder{color:#8291a3}
+body[data-theme="light"] #clear{color:#41536a;border-color:#cbd6e3}
+body[data-theme="light"] footer a{color:#176aa5}
+@media(max-width:520px){.appearance-control{margin-top:10px}}
+\n</style>
 </head>
 <body>
 <header>
   <div class="brand"><div class="logo" aria-hidden="true">🧠</div><h1>Inteligência Coletiva</h1></div>
-  <p>Várias inteligências. Uma construção coletiva.</p>
+  <p>Várias inteligências. Uma construção coletiva.</p>\n  <div class="appearance-control"><label for="appearance-mode">Aparência</label><select id="appearance-mode" onchange="alterarAparencia(this.value)"><option value="auto">Automático</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
 </header>
 <main>
 <section class="intro">
