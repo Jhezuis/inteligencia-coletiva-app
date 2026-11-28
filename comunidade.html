@@ -459,6 +459,27 @@ body[data-theme="light"] .post{box-shadow:0 5px 18px #1d355708}
  .guidelines{margin:0 9px 12px}
 }
 
+
+/* Perfil oficial em visualização própria, inspirado em perfis sociais */
+.ic-profile-head{cursor:pointer;border-radius:14px;transition:background .18s ease}
+.ic-profile-head:hover{background:#ffffff08}
+.ic-profile-head:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.ic-official-view{position:fixed;inset:0;z-index:120;background:#080b12ee;backdrop-filter:blur(8px);display:none;overflow-y:auto;padding:22px}
+.ic-official-view.open{display:block}
+.ic-official-view-inner{width:min(850px,100%);margin:20px auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ic-official-view-top{display:flex;justify-content:flex-end;padding:13px 16px;border-bottom:1px solid var(--line)}
+.ic-official-close{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:9px;padding:8px 12px;cursor:pointer}
+.ic-official-view-profile{display:flex;gap:24px;align-items:center;padding:28px 34px}
+.ic-official-view-avatar{width:104px;height:104px;flex:0 0 104px;display:grid;place-items:center;border-radius:50%;font-size:52px;background:linear-gradient(145deg,#2868f5,#21b8e8)}
+.ic-official-view-info{min-width:0;flex:1}
+.ic-official-view-info h2{margin:0;font-size:23px}
+.ic-official-view-info p{color:var(--muted);font-size:13px;line-height:1.65}
+.ic-official-stats{display:flex;gap:25px;margin:15px 0;font-size:13px}
+.ic-official-stats strong{font-weight:850}
+.ic-official-view-reels{padding:18px 24px;border-top:1px solid var(--line)}
+.ic-official-view-reels h3{margin:0 0 15px;font-size:15px}
+.ic-official-view-reels .ic-reels-feed{justify-content:flex-start;overflow-x:auto}
+@media(max-width:600px){.ic-official-view{padding:8px}.ic-official-view-inner{margin:8px auto}.ic-official-view-profile{gap:14px;padding:20px 15px;align-items:flex-start}.ic-official-view-avatar{width:76px;height:76px;flex-basis:76px;font-size:38px}.ic-official-view-info h2{font-size:18px}.ic-official-stats{gap:12px;flex-wrap:wrap;font-size:11px}.ic-official-view-reels{padding:15px}}
 </style>
 </head>
 <body>
@@ -486,7 +507,6 @@ body[data-theme="light"] .post{box-shadow:0 5px 18px #1d355708}
     <section class="side-card side-menu" aria-label="Menu da comunidade">
       <a class="side-link active" href="#feed"><span class="ico">⌂</span> Feed</a>
       <a class="side-link" href="#descobrir"><span class="ico">⌕</span> Explorar</a>
-      <a class="side-link" href="#temas"><span class="ico">♧</span> Temas</a>
       <a class="side-link" href="#publicar"><span class="ico">＋</span> Criar publicação</a>
       <a class="side-link" href="./"><span class="ico">✧</span> Meu assistente</a>
       <a class="side-cta" href="#publicar">＋ Compartilhar ideia</a>
@@ -503,7 +523,7 @@ body[data-theme="light"] .post{box-shadow:0 5px 18px #1d355708}
       <span class="online-pill">● ESPAÇO ABERTO</span>
     </div>
     <section class="ic-official-profile" id="perfil-oficial" aria-label="Perfil oficial da Inteligência Coletiva">
-      <div class="ic-profile-head">
+      <div class="ic-profile-head" role="button" tabindex="0" aria-label="Abrir perfil oficial da Inteligência Coletiva" onclick="abrirPerfilOficial()" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();abrirPerfilOficial();}">
         <div class="ic-profile-avatar" aria-hidden="true">🧠</div>
         <div class="ic-profile-identity">
           <div class="ic-profile-name"><h2>Inteligência Coletiva</h2><span class="ic-verified" title="Perfil oficial">✓</span></div>
@@ -597,6 +617,20 @@ body[data-theme="light"] .post{box-shadow:0 5px 18px #1d355708}
 </div>
 <section class="panel guidelines" id="diretrizes"><h2>Como participar</h2><p>Crie seu perfil com um nome de usuário e PIN de 4 dígitos. Compartilhe ideias, projetos e conquistas com respeito. Não publique dados pessoais, senhas ou conteúdo de terceiros sem autorização. As publicações são públicas e podem ser sinalizadas para revisão.</p></section>
 <footer>Inteligência Coletiva © 2026 · Conhecimento compartilhado. Oportunidades construídas.<br><a href="./">Voltar à página principal</a></footer>
+
+<section class="ic-official-view" id="ic-official-view" role="dialog" aria-modal="true" aria-label="Perfil oficial da Inteligência Coletiva">
+ <div class="ic-official-view-inner">
+  <div class="ic-official-view-top"><button class="ic-official-close" type="button" onclick="fecharPerfilOficial()">✕ <span data-ic-close>Fechar</span></button></div>
+  <div class="ic-official-view-profile">
+   <div class="ic-official-view-avatar" aria-hidden="true">🧠</div>
+   <div class="ic-official-view-info"><h2>Inteligência Coletiva <span class="ic-verified">✓</span></h2><div>@inteligenciacoletiva</div>
+    <div class="ic-official-stats"><span><strong>3</strong> <span data-ic-posts>publicações</span></span><span><strong>IC</strong> <span data-ic-community>comunidade</span></span><span><strong>●</strong> <span data-ic-status>perfil oficial</span></span></div>
+    <p>Várias inteligências. Uma construção coletiva. Ideias, pessoas e inteligência artificial trabalhando juntas para transformar possibilidades em projetos.</p>
+   </div>
+  </div>
+  <div class="ic-official-view-reels"><h3 data-ic-highlights>Publicações e destaques</h3><div id="ic-official-reels-copy"></div></div>
+ </div>
+</section>
 <div class="profile-modal" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title">
  <div class="profile-box">
   <h2 id="profile-title">Seu perfil na comunidade</h2>
@@ -695,6 +729,18 @@ let allCommunityPosts=[];
 let activeTopic="all";
 window.addEventListener("ic-language-change",()=>{filtrarComunidade();atualizarPerfilUI();});
 function abrirPerfil(){document.getElementById("profile-modal").classList.add("open");atualizarPerfilUI();}
+function abrirPerfilOficial(){
+ const view=document.getElementById("ic-official-view");
+ const source=document.querySelector("#perfil-oficial .ic-reels-feed");
+ const target=document.getElementById("ic-official-reels-copy");
+ if(source&&target&&!target.dataset.ready){target.appendChild(source.cloneNode(true));target.dataset.ready="1";}
+ const lang=lerPreferencia(LANGUAGE_KEY)||"pt-BR";
+ const labels={pt:["Fechar","publicações","comunidade","perfil oficial","Publicações e destaques"],en:["Close","posts","community","official profile","Posts and highlights"],es:["Cerrar","publicaciones","comunidad","perfil oficial","Publicaciones y destacados"]}[lang==="en"?"en":lang==="es"?"es":"pt"];
+ view.querySelector("[data-ic-close]").textContent=labels[0];view.querySelector("[data-ic-posts]").textContent=labels[1];view.querySelector("[data-ic-community]").textContent=labels[2];view.querySelector("[data-ic-status]").textContent=labels[3];view.querySelector("[data-ic-highlights]").textContent=labels[4];
+ view.classList.add("open");document.body.style.overflow="hidden";
+}
+function fecharPerfilOficial(){document.getElementById("ic-official-view").classList.remove("open");document.body.style.overflow="";}
+
 function fecharPerfil(){document.getElementById("profile-modal").classList.remove("open");}
 function alternarModoPerfil(){profileMode=profileMode==="register"?"login":"register";document.getElementById("profile-title").textContent=profileMode==="register"?textoIdioma("Criar perfil","Create profile","Crear perfil"):textoIdioma("Entrar na comunidade","Log in to the community","Entrar en la comunidad");document.getElementById("profile-submit").textContent=profileMode==="register"?textoIdioma("Criar perfil","Create profile","Crear perfil"):textoIdioma("Entrar","Log in","Entrar");document.getElementById("profile-switch-text").textContent=profileMode==="register"?textoIdioma("Já tem perfil?","Already have a profile?","¿Ya tienes un perfil?"):textoIdioma("Ainda não tem perfil?","Need to create a profile?","¿Aún no tienes perfil?");document.getElementById("profile-switch").textContent=profileMode==="register"?textoIdioma("Entrar","Log in","Entrar"):textoIdioma("Criar perfil","Create profile","Crear perfil");document.getElementById("profile-message").textContent="";}
 function atualizarPerfilUI(){const trigger=document.getElementById("profile-trigger");trigger.textContent=accountName?"@"+accountName:textoIdioma("Entrar / Criar perfil","Log in / Create profile","Entrar / Crear perfil");trigger.classList.toggle("logged",!!accountName);document.getElementById("community-author-label").textContent=accountName?textoIdioma("Publicando como @","Posting as @","Publicando como @")+accountName:textoIdioma("Entre no seu perfil para publicar com seu nome.","Log in to publish under your name.","Inicia sesión para publicar con tu nombre.");document.getElementById("profile-logged-actions").hidden=!accountName;document.getElementById("profile-form").hidden=!!accountName;document.querySelector(".profile-switch").hidden=!!accountName;document.getElementById("profile-title").textContent=accountName?textoIdioma("Perfil conectado","Profile connected","Perfil conectado"):textoIdioma("Seu perfil na comunidade","Your community profile","Tu perfil en la comunidad");document.querySelector(".profile-box p").textContent=accountName?textoIdioma("Você está conectado à comunidade.","You are connected to the community.","Estás conectado a la comunidad."):textoIdioma("Crie seu acesso usando apenas um nome de usuário e uma senha numérica de 4 dígitos. Não é necessário e-mail ou telefone.","Create your access with only a username and a 4-digit PIN. No email or phone number is needed.","Crea tu acceso usando solo un nombre de usuario y un PIN de 4 dígitos. No necesitas correo electrónico ni teléfono.");if(!accountName){document.getElementById("profile-submit").textContent=profileMode==="register"?textoIdioma("Criar perfil","Create profile","Crear perfil"):textoIdioma("Entrar","Log in","Entrar");document.getElementById("profile-switch-text").textContent=profileMode==="register"?textoIdioma("Já tem perfil?","Already have a profile?","¿Ya tienes un perfil?"):textoIdioma("Ainda não tem perfil?","Need to create a profile?","¿Aún no tienes perfil?");document.getElementById("profile-switch").textContent=profileMode==="register"?textoIdioma("Entrar","Log in","Entrar"):textoIdioma("Criar perfil","Create profile","Crear perfil");}}
@@ -778,6 +824,7 @@ async function compartilharPublicacao(postId){
   catch{communityStatus.textContent="Copie o endereço da página para compartilhar.";}
 }
 atualizarPerfilUI();
+document.getElementById("ic-official-view").addEventListener("click",event=>{if(event.target.id==="ic-official-view")fecharPerfilOficial();});
 document.getElementById("profile-modal").addEventListener("click",event=>{if(event.target.id==="profile-modal")fecharPerfil();});
 carregarComunidade();
 </script>
