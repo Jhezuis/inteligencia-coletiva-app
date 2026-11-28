@@ -323,6 +323,58 @@ body[data-theme="light"] .composer-fields input,body[data-theme="light"] .compos
  footer{padding-bottom:100px}
 }
 
+
+/* Perfil oficial e feed vertical de vídeos */
+.ic-official-profile{display:grid;gap:15px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.ic-profile-head{display:flex;align-items:flex-start;gap:16px}
+.ic-profile-avatar{width:82px;height:82px;flex:0 0 82px;display:grid;place-items:center;border-radius:50%;font-size:35px;background:linear-gradient(145deg,#173e67,#17243a);border:2px solid #38bdf8;box-shadow:0 0 0 4px #38bdf81c}
+.ic-profile-identity{min-width:0;flex:1}
+.ic-profile-name{display:flex;align-items:center;gap:7px}
+.ic-profile-name h2{font-size:17px;margin:0}
+.ic-verified{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#168bd2;color:#fff;font-size:12px;font-weight:900}
+.ic-profile-identity>p{margin:4px 0 9px;color:var(--muted);font-size:11px}
+.ic-profile-bio{font-size:12px;line-height:1.6;color:var(--text)}
+.ic-profile-highlights{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ic-profile-highlights span{font-size:10px;color:var(--muted);background:var(--panel2);padding:7px 10px;border-radius:20px}
+.ic-reels-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ic-reels-heading h2{font-size:15px;margin:0}
+.ic-reels-heading p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.ic-reels-mark{font-size:10px;font-weight:900;letter-spacing:1px;color:#a5dfff;border:1px solid #356184;border-radius:7px;padding:6px 8px}
+.ic-reels-feed{display:grid;justify-items:center;gap:22px}
+.ic-reel-card{width:min(100%,360px);display:grid;gap:8px}
+.ic-reel-screen{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:16px;border:1px solid #365779;background:#0b1930;display:grid;place-items:center;isolation:isolate}
+.ic-reel-one{background:radial-gradient(ellipse at 50% 35%,#145b8a 0%,#102b4b 38%,#071326 78%)}
+.ic-reel-two{background:radial-gradient(ellipse at 70% 30%,#3d2678 0%,#172c57 42%,#081426 82%)}
+.ic-reel-three{background:radial-gradient(ellipse at 35% 30%,#12665e 0%,#153b56 42%,#071326 82%)}
+.ic-reel-glow{position:absolute;inset:-30%;z-index:-1;background:conic-gradient(from 45deg,transparent,#38bdf844,transparent,#8b5cf644,transparent);filter:blur(35px);animation:ic-reel-drift 12s linear infinite}
+@keyframes ic-reel-drift{to{transform:rotate(360deg)}}
+.ic-reel-content{width:78%;text-align:center;display:grid;justify-items:center;gap:15px}
+.ic-reel-kicker{font-size:9px;letter-spacing:2px;font-weight:850;color:#a8dcff}
+.ic-reel-symbol{width:78px;height:78px;display:grid;place-items:center;border:1px solid #8bd8ff88;border-radius:25px;background:#ffffff10;font-size:43px;box-shadow:0 0 40px #38bdf833}
+.ic-reel-content h3{font-size:clamp(22px,4vw,30px);line-height:1.15;letter-spacing:-.7px;margin:0;color:#fff}
+.ic-reel-content p{font-size:12px;line-height:1.5;color:#d5eaff;margin:0}
+.ic-reel-status{font-size:9px;letter-spacing:1.3px;color:#c5e8ff;border:1px solid #9ddcff66;border-radius:20px;padding:8px 11px;margin-top:8px}
+.ic-reel-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;display:grid;place-items:center;padding-left:3px;background:#06142688;border:1px solid #ffffff99;color:#fff;font-size:14px;opacity:.8}
+.ic-reel-side{position:absolute;right:13px;bottom:22px;display:grid;gap:17px;text-align:center;color:#fff;text-shadow:0 2px 6px #000;font-size:20px}
+.ic-reel-caption{display:grid;gap:4px;padding:0 3px}
+.ic-reel-caption strong{font-size:12px}
+.ic-reel-caption p{font-size:11px;line-height:1.5;color:var(--muted);margin:0}
+.ic-reel-disclaimer{font-size:10px;line-height:1.5;color:var(--muted);margin:0;text-align:center}
+body[data-theme="light"] .ic-profile-avatar{background:linear-gradient(145deg,#d9efff,#e9eefe)}
+body[data-theme="light"] .ic-profile-highlights span{background:#edf3fa}
+@media(max-width:700px){
+ .ic-official-profile{padding:14px 12px;border-radius:15px;gap:13px}
+ .ic-profile-head{gap:12px}
+ .ic-profile-avatar{width:68px;height:68px;flex-basis:68px;font-size:29px}
+ .ic-profile-name h2{font-size:15px}
+ .ic-profile-bio{font-size:11px}
+ .ic-profile-highlights{gap:6px}
+ .ic-profile-highlights span{font-size:9px;padding:6px 8px}
+ .ic-reels-feed{gap:18px}
+ .ic-reel-card{width:min(100%,390px)}
+ .ic-reel-content h3{font-size:27px}
+}
+
 </style>
 </head>
 <body>
@@ -365,6 +417,45 @@ body[data-theme="light"] .composer-fields input,body[data-theme="light"] .compos
       <div><h1>Comunidade</h1><p>Várias ideias. Uma construção coletiva.</p></div>
       <span class="online-pill">● ESPAÇO ABERTO</span>
     </div>
+    <section class="ic-official-profile" id="perfil-oficial" aria-label="Perfil oficial da Inteligência Coletiva">
+      <div class="ic-profile-head">
+        <div class="ic-profile-avatar" aria-hidden="true">🧠</div>
+        <div class="ic-profile-identity">
+          <div class="ic-profile-name"><h2>Inteligência Coletiva</h2><span class="ic-verified" title="Perfil oficial">✓</span></div>
+          <p>@inteligenciacoletiva · Perfil oficial</p>
+          <div class="ic-profile-bio">Várias inteligências. Uma construção coletiva. Ideias, pessoas e inteligência artificial trabalhando juntas para transformar possibilidades em projetos.</div>
+        </div>
+      </div>
+      <div class="ic-profile-highlights"><span>● Perfil oficial da comunidade</span><span>✦ Inovação coletiva</span><span>◎ Inteligência artificial</span></div>
+      <div class="ic-reels-heading"><div><h2>Vídeos da Inteligência Coletiva</h2><p>Apresentações oficiais em formato vertical</p></div><span class="ic-reels-mark">REELS</span></div>
+      <div class="ic-reels-feed" aria-label="Feed vertical de vídeos oficiais">
+        <article class="ic-reel-card">
+          <div class="ic-reel-screen ic-reel-one" role="img" aria-label="Capa vertical do vídeo de apresentação da Inteligência Coletiva">
+            <div class="ic-reel-glow"></div><div class="ic-reel-content"><span class="ic-reel-kicker">INTELIGÊNCIA COLETIVA</span><div class="ic-reel-symbol">🧠</div><h3>Uma ideia pode ser o começo de tudo.</h3><p>Várias inteligências. Uma construção coletiva.</p><span class="ic-reel-status">VÍDEO DE APRESENTAÇÃO</span></div>
+            <div class="ic-reel-play" aria-hidden="true">▶</div>
+            <div class="ic-reel-side"><span>♡</span><span>↗</span><span>•••</span></div>
+          </div>
+          <div class="ic-reel-caption"><strong>Conheça a Inteligência Coletiva</strong><p>O espaço onde ideias podem encontrar pessoas e ganhar forma.</p></div>
+        </article>
+        <article class="ic-reel-card">
+          <div class="ic-reel-screen ic-reel-two" role="img" aria-label="Capa vertical sobre transformar ideias em projetos">
+            <div class="ic-reel-glow"></div><div class="ic-reel-content"><span class="ic-reel-kicker">IDEIAS QUE SE CONECTAM</span><div class="ic-reel-symbol">✧</div><h3>Conhecimento compartilhado. Oportunidades construídas.</h3><p>Descubra, compartilhe e colabore.</p><span class="ic-reel-status">VÍDEO DE APRESENTAÇÃO</span></div>
+            <div class="ic-reel-play" aria-hidden="true">▶</div>
+            <div class="ic-reel-side"><span>♡</span><span>↗</span><span>•••</span></div>
+          </div>
+          <div class="ic-reel-caption"><strong>Da ideia à construção</strong><p>Uma comunidade para desenvolver possibilidades em conjunto.</p></div>
+        </article>
+        <article class="ic-reel-card">
+          <div class="ic-reel-screen ic-reel-three" role="img" aria-label="Capa vertical convidando a participar da comunidade">
+            <div class="ic-reel-glow"></div><div class="ic-reel-content"><span class="ic-reel-kicker">FAÇA PARTE</span><div class="ic-reel-symbol">∞</div><h3>O próximo passo pode ser coletivo.</h3><p>Entre, participe e compartilhe sua ideia.</p><span class="ic-reel-status">VÍDEO DE APRESENTAÇÃO</span></div>
+            <div class="ic-reel-play" aria-hidden="true">▶</div>
+            <div class="ic-reel-side"><span>♡</span><span>↗</span><span>•••</span></div>
+          </div>
+          <div class="ic-reel-caption"><strong>Participe da comunidade</strong><p>Boas ideias crescem quando são compartilhadas.</p></div>
+        </article>
+      </div>
+      <p class="ic-reel-disclaimer">Estas são capas de apresentação. Os vídeos reais serão inseridos nesta área quando estiverem prontos.</p>
+    </section>
     <section class="panel discovery" id="descobrir">
       <div class="discovery-head"><h2>Explore possibilidades</h2><span>Escolha um tema para começar</span></div>
       <div class="community-search-wrap"><input id="community-search" class="search" type="search" placeholder="Buscar publicações..." aria-label="Buscar na comunidade" oninput="filtrarComunidade()"></div>
@@ -477,7 +568,8 @@ function alterarIdioma(value){
  "Ideias, projetos e conquistas ganham força quando são compartilhados. Participe, acompanhe e contribua.":["Las ideas, proyectos y logros cobran fuerza cuando se comparten. Participa, sigue y contribuye.","Ideas, projects, and achievements grow stronger when shared. Participate, follow, and contribute."],
  "💡 Ideias que viram oportunidades":["💡 Ideas que se convierten en oportunidades","💡 Ideas that become opportunities"],"Compartilhe uma possibilidade":["Comparte una posibilidad","Share a possibility"],"🚀 Construindo projetos":["🚀 Construyendo proyectos","🚀 Building projects"],"Mostre o que está desenvolvendo":["Muestra lo que estás desarrollando","Show what you're developing"],"🤝 Colaboração":["🤝 Colaboración","🤝 Collaboration"],"Encontre pessoas com interesses comuns":["Encuentra personas con intereses comunes","Find people with shared interests"],
  "Crie seu perfil com um nome de usuário e PIN de 4 dígitos. Compartilhe ideias, projetos e conquistas com respeito. Não publique dados pessoais, senhas ou conteúdo de terceiros sem autorização. As publicações são públicas e podem ser sinalizadas para revisão.":["Crea tu perfil con un nombre de usuario y un PIN de 4 dígitos. Comparte ideas, proyectos y logros con respeto. No publiques datos personales, contraseñas ni contenido de terceros sin autorización. Las publicaciones son públicas y pueden denunciarse para revisión.","Create your profile with a username and a 4-digit PIN. Share ideas, projects, and achievements respectfully. Do not post personal data, passwords, or third-party content without permission. Posts are public and can be flagged for review."],
- "Crie seu acesso usando apenas um nome de usuário e uma senha numérica de 4 dígitos. Não é necessário e-mail ou telefone.":["Crea tu acceso usando solo un nombre de usuario y una contraseña numérica de 4 dígitos. No necesitas correo electrónico ni teléfono.","Create your access using only a username and a 4-digit numeric PIN. No email or phone number is needed."]
+ "Crie seu acesso usando apenas um nome de usuário e uma senha numérica de 4 dígitos. Não é necessário e-mail ou telefone.":["Crea tu acceso usando solo un nombre de usuario y una contraseña numérica de 4 dígitos. No necesitas correo electrónico ni teléfono.","Create your access using only a username and a 4-digit numeric PIN. No email or phone number is needed."],
+ "Perfil oficial":["Perfil oficial","Official profile"],"Inteligência Coletiva":["Inteligencia Colectiva","Collective Intelligence"],"Vídeos da Inteligência Coletiva":["Vídeos de Inteligencia Colectiva","Collective Intelligence videos"],"Apresentações oficiais em formato vertical":["Presentaciones oficiales en formato vertical","Official vertical presentations"],"VÍDEO DE APRESENTAÇÃO":["VÍDEO DE PRESENTACIÓN","INTRODUCTION VIDEO"],"Conheça a Inteligência Coletiva":["Conoce Inteligencia Colectiva","Meet Collective Intelligence"],"O espaço onde ideias podem encontrar pessoas e ganhar forma.":["El espacio donde las ideas encuentran personas y toman forma.","A space where ideas meet people and take shape."],"Da ideia à construção":["De la idea a la construcción","From idea to creation"],"Uma comunidade para desenvolver possibilidades em conjunto.":["Una comunidad para desarrollar posibilidades en conjunto.","A community to develop possibilities together."],"Participe da comunidade":["Participa en la comunidad","Join the community"],"Boas ideias crescem quando são compartilhadas.":["Las buenas ideas crecen cuando se comparten.","Good ideas grow when shared."],"Estas são capas de apresentação. Os vídeos reais serão inseridos nesta área quando estiverem prontos.":["Estas son portadas de presentación. Los videos reales se añadirán aquí cuando estén listos.","These are presentation covers. The actual videos will be added here when ready."]
  };
  const n=value==="es"?0:value==="en"?1:-1,tx=x=>{const e=Object.entries(tr).find(([pt,vals])=>pt===x||vals.includes(x));return e?(n<0?e[0]:e[1][n]):x;};
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
