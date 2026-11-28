@@ -135,7 +135,7 @@ body[data-theme="light"] .right-link,body[data-theme="light"] .side-info a,body[
   <nav class="topnav" aria-label="Navegação principal">
     <a class="active" href="#feed"><span>⌂</span> Comunidade</a>
     <a href="./"><span>✧</span> Assistente</a>
-  </nav>
+  <div class="appearance-control"><label for="appearance-mode">Aparência</label><select id="appearance-mode" onchange="alterarAparencia(this.value)"><option value="auto">Automático</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div></nav>
   <div class="search-wrap"><input class="search" type="search" placeholder="Compartilhe uma ideia com a comunidade" aria-label="Buscar na comunidade" onkeydown="if(event.key==='Enter'){document.getElementById('community-feed').scrollIntoView({behavior:'smooth'});}" ></div>
 </header>
 <div class="layout">
@@ -214,6 +214,18 @@ body[data-theme="light"] .right-link,body[data-theme="light"] .side-info a,body[
 </div>
 <footer>Inteligência Coletiva © 2026 · Conhecimento compartilhado. Oportunidades construídas.<br><a href="./">Voltar à página principal</a></footer>
 <script>
+const APPEARANCE_KEY="ic_appearance";
+const appearanceSelect=document.getElementById("appearance-mode");
+function aplicarAparencia(){
+  const saved=localStorage.getItem(APPEARANCE_KEY)||"auto";
+  const resolved=saved==="auto"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):saved;
+  document.body.dataset.theme=resolved;
+  if(appearanceSelect)appearanceSelect.value=saved;
+}
+function alterarAparencia(value){localStorage.setItem(APPEARANCE_KEY,value);aplicarAparencia();}
+aplicarAparencia();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if((localStorage.getItem(APPEARANCE_KEY)||"auto")==="auto")aplicarAparencia();});
+window.addEventListener("storage",event=>{if(event.key===APPEARANCE_KEY)aplicarAparencia();});
 const API="https://mnbwfmqgaejhfkghqsop.supabase.co/functions/v1/smart-api";
 const SESSION_KEY="ic_session_id";
 let sessionId=localStorage.getItem(SESSION_KEY);
