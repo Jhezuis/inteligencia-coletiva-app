@@ -480,6 +480,56 @@ body[data-theme="light"] .post{box-shadow:0 5px 18px #1d355708}
 .ic-official-view-reels h3{margin:0 0 15px;font-size:15px}
 .ic-official-view-reels .ic-reels-feed{justify-content:flex-start;overflow-x:auto}
 @media(max-width:600px){.ic-official-view{padding:8px}.ic-official-view-inner{margin:8px auto}.ic-official-view-profile{gap:14px;padding:20px 15px;align-items:flex-start}.ic-official-view-avatar{width:76px;height:76px;flex-basis:76px;font-size:38px}.ic-official-view-info h2{font-size:18px}.ic-official-stats{gap:12px;flex-wrap:wrap;font-size:11px}.ic-official-view-reels{padding:15px}}
+
+/* Comunidade em feed contínuo: layout social simplificado */
+body{min-height:100vh;background:#212121;color:#f5f5f5}
+.topbar{position:sticky;top:0;height:60px;display:flex;justify-content:space-between;gap:12px;padding:0 max(16px,calc((100vw - 680px)/2));background:#212121f5;border-bottom:1px solid #383838;backdrop-filter:blur(16px)}
+.topnav{display:none!important}
+.brand{font-size:15px}
+.profile-trigger{margin-left:auto;background:#303030;border:1px solid #505050;color:#f5f5f5}
+.settings-wrap{position:relative;top:auto;right:auto;margin-left:0}
+.settings-button{background:#303030;border-color:#505050}
+.layout{display:block;width:min(620px,100%);max-width:620px;margin:0 auto;padding:14px 12px 36px}
+.sidebar,.rightcol,.page-heading,.ic-official-profile,.discovery,.guidelines,footer{display:none!important}
+.center{display:flex;flex-direction:column;gap:12px;width:100%}
+.composer{order:0;padding:14px;background:#292929;border:1px solid #414141;border-radius:14px}
+.composer-fields input,.composer-fields textarea,.composer-fields select,.composer-tools select{background:#202020;color:#f5f5f5;border-color:#484848}
+.composer-fields textarea{min-height:64px}
+.composer-bottom{margin-left:50px}
+.feed-head{order:1;position:sticky;top:60px;z-index:5;padding:10px 2px;background:#212121}
+.feed-head h2{font-size:14px;color:#e5e5e5}
+.feed-head .refresh{padding:7px 10px;background:#303030;border-color:#484848;color:#ddd}
+.feed{order:2;display:flex;flex-direction:column;gap:12px}
+.post{padding:15px;background:#292929;border:1px solid #414141;border-radius:14px}
+.post-meta{margin-bottom:12px}
+.post-avatar{background:#3b3b3b;color:#f5f5f5}
+.post-by strong{font-size:13px;color:#f5f5f5}
+.post-by small{color:#a3a3a3}
+.post h3{font-size:16px;color:#fafafa}
+.post-body{font-size:14px;line-height:1.65;color:#dedede}
+.post-actions{border-color:#414141;margin-top:13px;padding-top:10px}
+.post-actions button{font-size:12px;color:#bdbdbd;padding:7px 10px}
+.post-actions button:hover,.post-actions button.following{color:#fff}
+.tag{background:#383838;border-color:#505050;color:#ddd}
+.empty{background:#292929;border-color:#484848;color:#bbb}
+@media(max-width:700px){
+ .topbar{height:56px;padding:0 12px;gap:8px}
+ .brand{font-size:12px;gap:7px}
+ .brand-mark{width:32px;height:32px}
+ .profile-trigger{font-size:10px;padding:8px 9px}
+ .settings-wrap{margin-left:0}
+ .settings-button{width:36px;height:36px}
+ .layout{padding:10px 9px 28px}
+ .composer{padding:12px}
+ .composer-top{gap:9px}
+ .composer-bottom{margin-left:0;align-items:center}
+ .consent,.status{margin-left:0}
+ .feed-head{top:56px}
+ .post{padding:13px;border-radius:12px}
+ .post h3{font-size:15px}
+ .post-body{font-size:13px}
+}
+
 </style>
 </head>
 <body>
