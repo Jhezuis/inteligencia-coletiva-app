@@ -270,10 +270,6 @@ function carregarPreferencias(){
  if(languageSelect)languageSelect.value=language;
  alterarIdioma(language);
 }
-carregarPreferencias();
-matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if((localStorage.getItem(APPEARANCE_KEY)||"auto")==="auto")aplicarAparencia();});
-window.addEventListener("storage",event=>{if(event.key===APPEARANCE_KEY)aplicarAparencia();if(event.key===LANGUAGE_KEY)carregarPreferencias();});
-
 const API="https://mnbwfmqgaejhfkghqsop.supabase.co/functions/v1/smart-api";
 const chat=document.getElementById("chat");
 const pergunta=document.getElementById("pergunta");
@@ -282,6 +278,10 @@ const send=document.getElementById("send");
 let historico=[];
 let ocupado=false;
 let modoResposta="quick";
+
+carregarPreferencias();
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if((localStorage.getItem(APPEARANCE_KEY)||"auto")==="auto")aplicarAparencia();});
+window.addEventListener("storage",event=>{if(event.key===APPEARANCE_KEY)aplicarAparencia();if(event.key===LANGUAGE_KEY)carregarPreferencias();});
 function selecionarModo(modo){
   modoResposta=modo==="long"?"long":"quick";
 }
