@@ -363,6 +363,7 @@ function alterarIdioma(value){
  const o=document.querySelectorAll("#community-type option");if(o.length===3){o[0].textContent="💡 "+tx("Ideias");o[1].textContent="🚀 "+tx("Projetos");o[2].textContent="🏆 "+tx("Conquistas");}
  appearanceSelect.options[0].text=tx("Automático (celular)");appearanceSelect.options[1].text=tx("Claro");appearanceSelect.options[2].text=tx("Escuro");
  document.title=value==="es"?"Comunidad | Inteligencia Colectiva":value==="en"?"Community | Collective Intelligence":"Comunidade | Inteligência Coletiva";
+ window.dispatchEvent(new Event("ic-language-change"));
 }
 languageSelect?.addEventListener("change",event=>alterarIdioma(event.target.value));
 window.alterarIdioma=alterarIdioma;
@@ -392,6 +393,7 @@ let accountName=lerPreferencia(ACCOUNT_NAME_KEY,"")||"";
 let profileMode="register";
 let allCommunityPosts=[];
 let activeTopic="all";
+window.addEventListener("ic-language-change",()=>filtrarComunidade());
 function abrirPerfil(){document.getElementById("profile-modal").classList.add("open");atualizarPerfilUI();}
 function fecharPerfil(){document.getElementById("profile-modal").classList.remove("open");}
 function alternarModoPerfil(){profileMode=profileMode==="register"?"login":"register";document.getElementById("profile-title").textContent=profileMode==="register"?"Criar perfil":"Entrar na comunidade";document.getElementById("profile-submit").textContent=profileMode==="register"?"Criar perfil":"Entrar";document.getElementById("profile-switch-text").textContent=profileMode==="register"?"Já tem perfil?":"Ainda não tem perfil?";document.getElementById("profile-switch").textContent=profileMode==="register"?"Entrar":"Criar perfil";document.getElementById("profile-message").textContent="";}
@@ -407,33 +409,33 @@ async function requisicaoComunidade(action,extra={}){
   return data;
 }
 function dataPublicacao(value){
-  try{return new Date(value).toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"});}catch{return "";}
+  try{const lang=lerPreferencia(LANGUAGE_KEY)||"pt-BR";const locale=lang==="en"?"en-US":lang==="es"?"es-ES":"pt-BR";return new Date(value).toLocaleDateString(locale,{day:"2-digit",month:"short",year:"numeric"});}catch{return "";}
 }
 function renderizarPublicacoes(posts){
   communityFeed.innerHTML="";
   if(!posts.length){
     const empty=document.createElement("div");empty.className="empty";
-    empty.textContent="A comunidade está começando. Seja uma das primeiras pessoas a compartilhar uma ideia!";
+    empty.textContent=textoIdioma("A comunidade está começando. Seja uma das primeiras pessoas a compartilhar uma ideia!","The community is just getting started. Be one of the first to share an idea!","La comunidad está comenzando. ¡Sé una de las primeras personas en compartir una idea!");
     communityFeed.appendChild(empty);return;
   }
-  const labels={idea:"IDEIA",project:"PROJETO",achievement:"CONQUISTA"};
+  const labels={idea:textoIdioma("IDEIA","IDEA","IDEA"),project:textoIdioma("PROJETO","PROJECT","PROYECTO"),achievement:textoIdioma("CONQUISTA","ACHIEVEMENT","LOGRO")};
   posts.forEach(post=>{
     const card=document.createElement("article");card.className="post";card.id="post-"+post.id;
     const meta=document.createElement("div");meta.className="post-meta";
     const avatar=document.createElement("div");avatar.className="post-avatar";avatar.textContent=(post.author_name||"V").trim().slice(0,1).toUpperCase();
     const by=document.createElement("div");by.className="post-by";
     const author=document.createElement("strong");author.textContent=post.author_name||"Visitante";
-    const date=document.createElement("small");date.textContent="Publicado em "+dataPublicacao(post.created_at);
+    const date=document.createElement("small");date.textContent=textoIdioma("Publicado em ","Published on ","Publicado el ")+dataPublicacao(post.created_at);
     by.append(author,date);
     const tag=document.createElement("span");tag.className="tag";tag.textContent=labels[post.post_type]||"PUBLICAÇÃO";
     meta.append(avatar,by,tag);
     const title=document.createElement("h3");title.textContent=post.title;
     const body=document.createElement("p");body.className="post-body";body.textContent=post.body;
     const actions=document.createElement("div");actions.className="post-actions";
-    const follow=document.createElement("button");follow.type="button";follow.textContent=post.followed?"✓ Acompanhando":"＋ Acompanhar";
+    const follow=document.createElement("button");follow.type="button";follow.textContent=post.followed?textoIdioma("✓ Acompanhando","✓ Following","✓ Siguiendo"):textoIdioma("＋ Acompanhar","＋ Follow","＋ Seguir");
     follow.classList.toggle("following",!!post.followed);follow.addEventListener("click",()=>alternarAcompanhamento(post.id));
-    const share=document.createElement("button");share.type="button";share.textContent="↗ Compartilhar";share.addEventListener("click",()=>compartilharPublicacao(post.id));
-    const report=document.createElement("button");report.type="button";report.textContent="⚑ Sinalizar";report.addEventListener("click",()=>sinalizarPublicacao(post.id));
+    const share=document.createElement("button");share.type="button";share.textContent=textoIdioma("↗ Compartilhar","↗ Share","↗ Compartir");share.addEventListener("click",()=>compartilharPublicacao(post.id));
+    const report=document.createElement("button");report.type="button";report.textContent=textoIdioma("⚑ Sinalizar","⚑ Report","⚑ Denunciar");report.addEventListener("click",()=>sinalizarPublicacao(post.id));
     actions.append(follow,share,report);card.append(meta,title,body,actions);communityFeed.appendChild(card);
   });
 }
