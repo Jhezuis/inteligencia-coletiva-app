@@ -2,359 +2,129 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
-<meta name="description" content="Inteligência Coletiva — várias inteligências, uma construção coletiva. Transforme ideias em oportunidades.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#212121">
+<meta name="description" content="Inteligência Coletiva — assistente, comunidade e criação em um só lugar.">
 <title>Inteligência Coletiva</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#17263b;--line:#263a54;--text:#edf4ff;--muted:#9aacc4;--accent:#55c5f2;--accent2:#8be0f8}
+:root{color-scheme:dark;--bg:#212121;--panel:#2b2b2b;--line:#414141;--text:#f5f5f5;--muted:#a1a1aa;--nav-height:76px}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#1d4260 0%,transparent 48%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-header{position:relative;z-index:30;padding:25px 18px 20px;text-align:center;border-bottom:1px solid #ffffff12;background:#0b1220a8;backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;justify-content:center;gap:11px}
-.logo{width:42px;height:42px;display:grid;place-items:center;border:1px solid #55c5f255;border-radius:14px;background:linear-gradient(145deg,#1c4964,#13283d);font-size:22px;box-shadow:0 8px 28px #0005}
-header h1{margin:0;font-size:clamp(21px,4vw,27px);letter-spacing:-.7px}
-header p{margin:9px 0 0;color:var(--muted);font-size:13px;letter-spacing:.2px}
-main{width:min(820px,100%);margin:0 auto;padding:25px 17px 18px}
-.intro{position:relative;overflow:hidden;padding:25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#172b42 0%,#111c2e 72%);box-shadow:0 18px 50px #0003;margin-bottom:17px}
-.intro:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-95px;top:-115px;background:#55c5f21b;filter:blur(2px)}
-.eyebrow{color:var(--accent2);font-size:11px;font-weight:750;letter-spacing:1.7px;text-transform:uppercase}
-.intro h2{position:relative;margin:10px 0 9px;max-width:570px;font-size:clamp(25px,5vw,35px);line-height:1.12;letter-spacing:-1.2px}
-.intro p{position:relative;max-width:590px;margin:0;color:#b5c5d9;line-height:1.65;font-size:14px}
-.suggestions{position:relative;display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
-.suggestions button{width:auto;margin:0;padding:10px 14px;border:1px solid #49627e;background:#1b344d;color:#e7f5ff;border-radius:999px;font-size:12px;font-weight:650;transition:.2s}
-.suggestions button:hover{border-color:var(--accent);background:#244660;transform:translateY(-1px)}
-.chat-shell{border:1px solid var(--line);border-radius:20px;background:#101b2b;overflow:hidden;box-shadow:0 18px 45px #0002}
-.chat-head{display:flex;align-items:center;gap:10px;padding:14px 17px;border-bottom:1px solid var(--line);background:#142238}
-.status-dot{width:8px;height:8px;border-radius:50%;background:#54d6a0;box-shadow:0 0 0 4px #54d6a01c}
-.chat-head strong{font-size:13px}
-.chat-head small{margin-left:auto;color:var(--muted);font-size:11px}
-#chat{min-height:250px;max-height:52vh;overflow-y:auto;padding:17px;scroll-behavior:smooth}
-.message{max-width:88%;padding:13px 15px;margin:10px 0;border:1px solid transparent;border-radius:15px;line-height:1.65;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.user{margin-left:auto;background:linear-gradient(135deg,#145477,#124563);border-color:#3b91b755;border-bottom-right-radius:5px}
-.ai{margin-right:auto;background:#1b2b40;border-color:#30445e;border-bottom-left-radius:5px}
-#status{min-height:20px;padding:0 18px;color:var(--accent2);font-size:12px}
-.response-mode-wrap{display:flex;justify-content:flex-end;margin-bottom:8px}
-.response-mode-select{appearance:none;-webkit-appearance:none;background:#0e1a2a;color:#d6e5f5;border:1px solid #40536c;border-radius:18px;padding:7px 30px 7px 12px;font-size:11px;font-weight:650;max-width:180px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a9bdd3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
-.response-mode-select:focus{outline:1px solid var(--accent);border-color:var(--accent)}
-.composer{padding:14px 16px 16px;border-top:1px solid var(--line);background:#142238}
-textarea{display:block;width:100%;min-height:82px;max-height:190px;resize:vertical;border:1px solid #354b66;outline:none;border-radius:13px;padding:13px 14px;font:inherit;font-size:14px;line-height:1.5;background:#0c1727;color:var(--text);transition:border-color .2s,box-shadow .2s}
-textarea::placeholder{color:#7f93ac}
-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #55c5f21b}
-.composer-actions{display:flex;align-items:center;gap:10px;margin-top:11px}
-#send{flex:1;min-height:45px;background:linear-gradient(100deg,#55c5f2,#82d9f4);color:#092033;font-size:14px;font-weight:800;box-shadow:0 7px 20px #2b9bc333}
-#send:hover{filter:brightness(1.06)}
-#clear{min-height:45px;padding:0 15px;border:1px solid #40536c;background:transparent;color:#c0cee0;font-size:12px}
-button{border:0;border-radius:11px;cursor:pointer;transition:transform .18s,background .18s,border-color .18s}
-button:active{transform:scale(.98)}
-button:disabled{opacity:.55;cursor:not-allowed}
-footer{text-align:center;color:#7488a2;font-size:11px;line-height:1.8;padding:22px 12px 28px}
-@media(max-width:520px){main{padding:17px 12px}.intro{padding:21px 18px;border-radius:18px}.suggestions{gap:7px}.suggestions button{font-size:11px;padding:9px 11px}#chat{padding:12px;min-height:230px}.message{max-width:94%;font-size:13px}.composer{padding:12px}.chat-head small{font-size:10px}}
-
-/* Personalização de aparência */
-.appearance-control{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px auto 0;color:var(--muted);font-size:12px}
-.appearance-control select{border:1px solid #52677f;border-radius:9px;padding:7px 28px 7px 10px;background:#142238;color:inherit;font-size:12px}
-body[data-theme="light"]{color-scheme:light;background:#f3f6fb;color:#1c2939}
-body[data-theme="light"] header{background:#ffffffed;border-bottom-color:#dce4ef}
-body[data-theme="light"] header p,body[data-theme="light"] footer{color:#64748b}
-body[data-theme="light"] .logo{background:linear-gradient(145deg,#e5f3fc,#d8eafa);border-color:#b9d8ee}
-body[data-theme="light"] .intro{background:linear-gradient(135deg,#ffffff,#edf4fb);border-color:#d9e3ef;box-shadow:0 14px 35px #1d355710}
-body[data-theme="light"] .intro p{color:#53657a}
-body[data-theme="light"] .suggestions button{background:#e8f1fa;color:#24445f;border-color:#c9d9e8}
-body[data-theme="light"] .suggestions button:hover{background:#dcecf8}
-body[data-theme="light"] .chat-shell{background:#fff;border-color:#d9e2ed;box-shadow:0 14px 35px #1d355710}
-body[data-theme="light"] .chat-head,body[data-theme="light"] .composer{background:#f7f9fc;border-color:#d9e2ed}
-body[data-theme="light"] .message.ai{background:#edf2f8;color:#24364b;border-color:#dce4ed}
-body[data-theme="light"] .message.user{background:#dceeff;color:#153b5c;border-color:#c2def4}
-body[data-theme="light"] textarea,body[data-theme="light"] .response-mode-select{background:#fff;color:#1c2939;border-color:#cbd6e3}
-body[data-theme="light"] textarea::placeholder{color:#8291a3}
-body[data-theme="light"] #clear{color:#41536a;border-color:#cbd6e3}
-body[data-theme="light"] footer a{color:#176aa5}
-@media(max-width:520px){.appearance-control{margin-top:10px}}
-
-
-/* Menu de configurações */
-.settings-wrap{position:absolute;right:22px;top:16px;z-index:35}
-.settings-button{width:42px;height:42px;display:grid;place-content:center;gap:5px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer}
-.settings-button span{display:block;width:18px;height:2px;border-radius:2px;background:var(--text)}
-.settings-button:hover{border-color:var(--accent)}
-.settings-panel{position:absolute;z-index:40;right:0;top:50px;width:min(245px,calc(100vw - 24px));max-height:calc(100dvh - 80px);overflow-y:auto;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 16px 45px #0005;display:none;text-align:left}
-.settings-panel.open{display:block}
-.settings-panel h3{margin:0 0 13px;font-size:14px;color:var(--text)}
-.settings-field{display:grid;gap:6px;margin-top:12px}
-.settings-field label{font-size:11px;color:var(--muted);font-weight:650}
-.settings-field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font-size:12px}
-body[data-theme="light"] .settings-button{background:#fff;border-color:#d5dfeb}
-body[data-theme="light"] .settings-button span{background:#25364a}
-body[data-theme="light"] .settings-panel{background:#fff;border-color:#d5dfeb}
-body[data-theme="light"] .settings-panel h3{color:#1c2939}
-body[data-theme="light"] .settings-field select{background:#f7f9fc;color:#1c2939;border-color:#cbd6e3}
-@media(max-width:700px){.settings-wrap{right:12px;top:9px}.settings-button{width:40px;height:40px}.settings-panel{top:48px;right:0;width:min(245px,calc(100vw - 24px))}}
-
-
-/* Tema escuro neutro, inspirado na aparência do ChatGPT */
-body[data-theme="dark"]{
- color-scheme:dark;
- background:#212121;
- color:#ececec;
-}
-body[data-theme="dark"] header{background:#212121f2;border-bottom-color:#383838}
-body[data-theme="dark"] header p,body[data-theme="dark"] footer{color:#a1a1aa}
-body[data-theme="dark"] .logo{background:#303030;border-color:#454545;box-shadow:none}
-body[data-theme="dark"] .intro{background:#2f2f2f;border-color:#414141;box-shadow:none}
-body[data-theme="dark"] .intro:after{background:#ffffff08}
-body[data-theme="dark"] .eyebrow{color:#c4c4c4}
-body[data-theme="dark"] .intro p{color:#c5c5c5}
-body[data-theme="dark"] .suggestions button{background:#3a3a3a;color:#ededed;border-color:#505050}
-body[data-theme="dark"] .suggestions button:hover{background:#484848;border-color:#777}
-body[data-theme="dark"] .chat-shell{background:#262626;border-color:#414141;box-shadow:none}
-body[data-theme="dark"] .chat-head,body[data-theme="dark"] .composer{background:#2b2b2b;border-color:#414141}
-body[data-theme="dark"] .message.ai{background:#343434;color:#ededed;border-color:#484848}
-body[data-theme="dark"] .message.user{background:#3b3b3b;color:#f4f4f4;border-color:#505050}
-body[data-theme="dark"] textarea,body[data-theme="dark"] .response-mode-select{background:#212121;color:#ededed;border-color:#505050}
-body[data-theme="dark"] textarea::placeholder{color:#a1a1aa}
-body[data-theme="dark"] #clear{color:#d4d4d4;border-color:#555;background:transparent}
-body[data-theme="dark"] footer a{color:#d4d4d4}
-body[data-theme="dark"] .settings-button{background:#303030;border-color:#505050}
-body[data-theme="dark"] .settings-button span{background:#ededed}
-body[data-theme="dark"] .settings-panel{background:#2b2b2b;border-color:#505050;box-shadow:0 16px 45px #0009}
-body[data-theme="dark"] .settings-panel h3{color:#ededed}
-body[data-theme="dark"] .settings-field select{background:#212121;color:#ededed;border-color:#505050}
-
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+#view{display:block;width:100%;height:calc(100dvh - var(--nav-height));flex:1;border:0;background:var(--bg)}
+.bottom-nav{height:var(--nav-height);min-height:var(--nav-height);display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:5px max(10px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:#181818;border-top:1px solid #383838;z-index:100}
+.nav-item{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;color:#a1a1aa;font-size:10px;font-weight:650;cursor:pointer;border-radius:12px}
+.nav-item .icon{font-size:21px;line-height:1.1}
+.nav-item.active{color:#fff}
+.nav-item.active .icon{transform:translateY(-1px)}
+.nav-item.create .icon{width:30px;height:27px;display:grid;place-items:center;border-radius:9px;background:#f2f2f2;color:#171717;font-size:23px;font-weight:500}
+.nav-item:focus-visible{outline:2px solid #9ca3af;outline-offset:-3px}
+body[data-theme="light"]{color-scheme:light;--bg:#f4f5f7;--panel:#fff;--line:#e1e3e8;--text:#202127;--muted:#64748b}
+body[data-theme="light"] #app,body[data-theme="light"] #view{background:#f4f5f7}
+body[data-theme="light"] .bottom-nav{background:#fff;border-color:#e1e3e8}
+body[data-theme="light"] .nav-item{color:#64748b}
+body[data-theme="light"] .nav-item.active{color:#202127}
+body[data-theme="light"] .nav-item.create .icon{background:#202127;color:#fff}
+@media(min-width:800px){:root{--nav-height:78px}.bottom-nav{width:min(560px,100%);margin:0 auto;border:1px solid #383838;border-bottom:0;border-radius:16px 16px 0 0}.nav-item{font-size:11px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand"><div class="logo" aria-hidden="true">🧠</div><h1>Inteligência Coletiva</h1></div>
-  <p>Várias inteligências. Uma construção coletiva.</p>
-
-<div class="settings-wrap">
-  <button class="settings-button" id="settings-toggle" type="button" aria-label="Abrir configurações" aria-expanded="false" onclick="alternarConfiguracoes()"><span></span><span></span><span></span></button>
-  <section class="settings-panel" id="settings-panel" aria-label="Configurações">
-    <h3>Configurações</h3>
-    <div class="settings-field"><label for="appearance-mode">Aparência (tema)</label><select id="appearance-mode" onchange="alterarAparencia(this.value)"><option value="auto">Automático (celular)</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
-    <div class="settings-field"><label for="language-mode">Linguagem</label><select id="language-mode"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option></select></div>
-  </section>
+<div id="app">
+<iframe id="view" title="Inteligência Coletiva" src="./assistente.html"></iframe>
+<nav class="bottom-nav" aria-label="Navegação principal">
+<button class="nav-item active" type="button" data-view="home" aria-current="page"><span class="icon">⌂</span><span data-label="home">Início</span></button>
+<button class="nav-item" type="button" data-view="community"><span class="icon">◎</span><span data-label="community">Comunidade</span></button>
+<button class="nav-item create" type="button" data-view="studio"><span class="icon">＋</span><span data-label="studio">Criar</span></button>
+<button class="nav-item" type="button" data-view="profile"><span class="icon">◉</span><span data-label="profile">Perfil</span></button>
+</nav>
 </div>
-</header>
-<main>
-<section class="intro">
-  <div class="eyebrow">Ideias que podem virar realidade</div>
-  <h2>Transforme ideias em oportunidades.</h2>
-  <p>Um espaço para explorar possibilidades, desenvolver projetos e encontrar caminhos para gerar renda e construir negócios com apoio de inteligência artificial.</p>
-  <div class="suggestions">
-    <button onclick="sugerir('Como posso começar a ganhar dinheiro com pouco investimento?')">Ganhar dinheiro</button>
-    <button onclick="sugerir('Quais pequenos negócios posso começar com pouco dinheiro?')">Criar um negócio</button>
-    <button onclick="sugerir('Crie um plano para conseguir minha primeira renda pela internet.')">Renda online</button>
-  </div>
-</section>
-<section id="assistant-panel">
-<section class="chat-shell" aria-label="Conversa com a Inteligência Coletiva">
-  <div class="chat-head"><span class="status-dot"></span><strong>Assistente coletivo</strong><small>Pronto para construir com você</small></div>
-  <section id="chat" aria-live="polite">
-    <div class="message ai">Olá! Sou a Inteligência Coletiva.\n\nVamos transformar conhecimento em oportunidades reais.\n\nO que você gostaria de construir hoje?</div>
-  </section>
-  <div id="status" role="status" aria-live="polite"></div>
-  <section class="composer">
-    <div class="response-mode-wrap">
-      <select id="response-mode" class="response-mode-select" aria-label="Tipo de resposta" onchange="selecionarModo(this.value)">
-        <option value="quick" selected>Resposta rápida</option>
-        <option value="long">Resposta longa</option>
-      </select>
-    </div>
-    <textarea id="pergunta" aria-label="Sua mensagem" placeholder="Digite sua ideia ou pergunta..." onkeydown="atalho(event)"></textarea>
-    <div class="composer-actions">
-      <button id="send" onclick="enviar()">Enviar mensagem ↗</button>
-      <button id="clear" onclick="limpar()">Nova conversa</button>
-    </div>
-  </section>
-</section>
-</section>
-</main>
-<footer>Inteligência Coletiva © 2026<br>Conhecimento compartilhado. Oportunidades construídas.<br><a href="./comunidade.html">Conheça nossa Comunidade</a></footer>
 <script>
-
-const APPEARANCE_KEY="ic_appearance";
-const LANGUAGE_KEY="ic_language";
-function lerPreferencia(chave,padrao=null){try{return window.localStorage.getItem(chave)??padrao;}catch{return padrao;}}
-function salvarPreferencia(chave,valor){try{window.localStorage.setItem(chave,valor);}catch{}}
-const appearanceSelect=document.getElementById("appearance-mode");
-const languageSelect=document.getElementById("language-mode");
-function alternarConfiguracoes(){
- const panel=document.getElementById("settings-panel");
- const button=document.getElementById("settings-toggle");
- const open=panel.classList.toggle("open");
- button.setAttribute("aria-expanded",String(open));
-}
-document.addEventListener("keydown",event=>{if(event.key==="Escape"){document.getElementById("settings-panel")?.classList.remove("open");document.getElementById("settings-toggle")?.setAttribute("aria-expanded","false");}});
-document.addEventListener("click",event=>{
- const wrap=document.querySelector(".settings-wrap");
- if(wrap&&!wrap.contains(event.target)){
-  document.getElementById("settings-panel")?.classList.remove("open");
-  document.getElementById("settings-toggle")?.setAttribute("aria-expanded","false");
+(function(){
+ const frame=document.getElementById("view");
+ const buttons=[...document.querySelectorAll(".nav-item")];
+ const routes={home:"./assistente.html",community:"./comunidade.html",studio:"./ic-studio.html"};
+ let currentView="home";
+ let activeView="home";
+ let openProfileAfterLoad=false;
+ function language(){try{return localStorage.getItem("ic_language")||"pt-BR"}catch{return "pt-BR"}}
+ function appearance(){try{return localStorage.getItem("ic_appearance")||"dark"}catch{return "dark"}}
+ function applyShellPreferences(){
+  const lang=language();
+  document.documentElement.lang=lang;
+  const labels=lang==="en"?{home:"Home",community:"Community",studio:"Create",profile:"Profile"}:lang==="es"?{home:"Inicio",community:"Comunidad",studio:"Crear",profile:"Perfil"}:{home:"Início",community:"Comunidade",studio:"Criar",profile:"Perfil"};
+  Object.entries(labels).forEach(([key,value])=>{const el=document.querySelector('[data-label="'+key+'"]');if(el)el.textContent=value;});
+  document.body.dataset.theme=appearance()==="light"?"light":"dark";
  }
-});
-function aplicarAparencia(){
- const stored=lerPreferencia(APPEARANCE_KEY)||"auto";
- const saved=["auto","light","dark"].includes(stored)?stored:"auto";
- const resolved=saved==="auto"?(window.matchMedia?.("(prefers-color-scheme: dark)")?.matches?"dark":"light"):saved;
- document.body.dataset.theme=resolved;
- if(appearanceSelect)appearanceSelect.value=saved;
-}
-function alterarAparencia(value){salvarPreferencia(APPEARANCE_KEY,value);aplicarAparencia();}
-function alterarIdioma(value){
- salvarPreferencia(LANGUAGE_KEY,value);
- document.documentElement.lang=value;
- const translations={
-  "pt-BR":{
-   settings:"Configurações",theme:"Aparência (tema)",language:"Linguagem",auto:"Automático (celular)",light:"Claro",dark:"Escuro",
-   siteName:"Inteligência Coletiva",tagline:"Várias inteligências. Uma construção coletiva.",eyebrow:"Ideias que podem virar realidade",headline:"Transforme ideias em oportunidades.",
-   intro:"Um espaço para explorar possibilidades, desenvolver projetos e encontrar caminhos para gerar renda e construir negócios com apoio de inteligência artificial.",
-   ideas:["Ganhar dinheiro","Criar um negócio","Renda online"],assistant:"Assistente coletivo",ready:"Pronto para construir com você",
-   greeting:"Olá! Sou a Inteligência Coletiva.\n\nVamos transformar conhecimento em oportunidades reais.\n\nO que você gostaria de construir hoje?",
-   quick:"Resposta rápida",long:"Resposta longa",placeholder:"Digite sua ideia ou pergunta...",send:"Enviar mensagem ↗",clear:"Nova conversa",
-   footer:"Conhecimento compartilhado. Oportunidades construídas.",community:"Conheça nossa Comunidade",
-   prompts:["Como posso começar a ganhar dinheiro com pouco investimento?","Quais pequenos negócios posso começar com pouco dinheiro?","Crie um plano para conseguir minha primeira renda pela internet."],
-   newChat:"Nova conversa iniciada! Qual oportunidade vamos explorar hoje?"
-  },
-  "en":{
-   settings:"Settings",theme:"Appearance (theme)",language:"Language",auto:"Automatic (device)",light:"Light",dark:"Dark",
-   siteName:"Collective Intelligence",tagline:"Many intelligences. One collective creation.",eyebrow:"Ideas that can become reality",headline:"Turn ideas into opportunities.",
-   intro:"A space to explore possibilities, develop projects, and find ways to generate income and build businesses with the support of artificial intelligence.",
-   ideas:["Make money","Start a business","Online income"],assistant:"Collective assistant",ready:"Ready to build with you",
-   greeting:"Hello! I'm Collective Intelligence.\n\nLet's turn knowledge into real opportunities.\n\nWhat would you like to build today?",
-   quick:"Quick answer",long:"Detailed answer",placeholder:"Type your idea or question...",send:"Send message ↗",clear:"New conversation",
-   footer:"Shared knowledge. Opportunities built together.",community:"Discover our Community",
-   prompts:["How can I start making money with little investment?","What small businesses can I start with little money?","Create a plan to earn my first income online."],
-   newChat:"New conversation started! What opportunity shall we explore today?"
-  },
-  "es":{
-   settings:"Configuración",theme:"Apariencia (tema)",language:"Idioma",auto:"Automático (dispositivo)",light:"Claro",dark:"Oscuro",
-   siteName:"Inteligencia Colectiva",tagline:"Muchas inteligencias. Una construcción colectiva.",eyebrow:"Ideas que pueden hacerse realidad",headline:"Transforma ideas en oportunidades.",
-   intro:"Un espacio para explorar posibilidades, desarrollar proyectos y encontrar formas de generar ingresos y crear negocios con el apoyo de la inteligencia artificial.",
-   ideas:["Ganar dinero","Crear un negocio","Ingresos online"],assistant:"Asistente colectivo",ready:"Listo para construir contigo",
-   greeting:"¡Hola! Soy Inteligencia Colectiva.\n\nVamos a transformar el conocimiento en oportunidades reales.\n\n¿Qué te gustaría construir hoy?",
-   quick:"Respuesta rápida",long:"Respuesta detallada",placeholder:"Escribe tu idea o pregunta...",send:"Enviar mensaje ↗",clear:"Nueva conversación",
-   footer:"Conocimiento compartido. Oportunidades construidas.",community:"Conoce nuestra Comunidad",
-   prompts:["¿Cómo puedo empezar a ganar dinero con poca inversión?","¿Qué pequeños negocios puedo empezar con poco dinero?","Crea un plan para conseguir mis primeros ingresos por internet."],
-   newChat:"¡Nueva conversación iniciada! ¿Qué oportunidad exploramos hoy?"
+ function updateNavigation(view){
+  activeView=view;
+  buttons.forEach(button=>{
+   const active=button.dataset.view===view;
+   button.classList.toggle("active",active);
+   if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");
+  });
+ }
+ function setView(view,updateHistory=true){
+  const target=view==="profile"?"community":view;
+  if(!routes[target])return;
+  currentView=target;
+  updateNavigation(view);
+  if(updateHistory){
+   const hash=view==="home"?"#home":"#"+view;
+   if(location.hash!==hash)history.pushState({view},"",hash);
   }
- };
- const m=translations[value]||translations["pt-BR"];
- document.querySelector("#settings-panel h3").textContent=m.settings;
- document.querySelector('label[for="appearance-mode"]').textContent=m.theme;
- document.querySelector('label[for="language-mode"]').textContent=m.language;
- appearanceSelect.options[0].text=m.auto;appearanceSelect.options[1].text=m.light;appearanceSelect.options[2].text=m.dark;
- document.querySelector("header .brand h1").textContent=m.siteName;
-  document.querySelector("header .brand + p").textContent=m.tagline;
- document.querySelector(".intro .eyebrow").textContent=m.eyebrow;
- document.querySelector(".intro h2").textContent=m.headline;
- document.querySelector(".intro > p").textContent=m.intro;
- document.querySelectorAll(".suggestions button").forEach((b,i)=>{b.textContent=m.ideas[i];b.onclick=()=>sugerir(m.prompts[i]);});
- document.querySelector(".chat-head strong").textContent=m.assistant;
- document.querySelector(".chat-head small").textContent=m.ready;
- const greeting=chat.querySelector(".message.ai");if(greeting&&!historico.length)greeting.textContent=m.greeting;
- document.querySelector("#response-mode option[value='quick']").textContent=m.quick;
- document.querySelector("#response-mode option[value='long']").textContent=m.long;
- pergunta.placeholder=m.placeholder;pergunta.setAttribute("aria-label",m.placeholder);
- send.textContent=m.send;document.querySelector("#clear").textContent=m.clear;
-  document.querySelector("footer").firstChild.textContent=m.siteName+" © 2026";
- const footer=document.querySelector("footer");
- if(footer.childNodes[2])footer.childNodes[2].textContent=m.footer;
- const community=footer.querySelector("a");if(community)community.textContent=m.community;
- document.title=value==="en"?"Collective Intelligence":value==="es"?"Inteligencia Colectiva":"Inteligência Coletiva";
- document.querySelector(".brand .logo").setAttribute("aria-label",value==="en"?"Collective Intelligence":value==="es"?"Inteligencia Colectiva":"Inteligência Coletiva");
- document.getElementById("settings-toggle").setAttribute("aria-label",value==="en"?"Open settings":value==="es"?"Abrir configuración":"Abrir configurações");
- document.getElementById("chat").setAttribute("aria-label",value==="en"?"Conversation with Collective Intelligence":value==="es"?"Conversación con Inteligencia Colectiva":"Conversa com a Inteligência Coletiva");
- document.getElementById("status").textContent="";
- window.currentTranslations=m;
-}
-languageSelect?.addEventListener("change",event=>alterarIdioma(event.target.value));
-window.alterarIdioma=alterarIdioma;
-function carregarPreferencias(){
- aplicarAparencia();
- const language=lerPreferencia(LANGUAGE_KEY)||"pt-BR";
- if(languageSelect)languageSelect.value=language;
- alterarIdioma(language);
-}
-const API="https://mnbwfmqgaejhfkghqsop.supabase.co/functions/v1/smart-api";
-const chat=document.getElementById("chat");
-const pergunta=document.getElementById("pergunta");
-const statusEl=document.getElementById("status");
-const send=document.getElementById("send");
-let historico=[];
-let ocupado=false;
-let modoResposta="quick";
-
-carregarPreferencias();
-if(window.matchMedia){const mediaTema=window.matchMedia("(prefers-color-scheme: dark)");mediaTema.addEventListener?.("change",()=>{if((lerPreferencia(APPEARANCE_KEY)||"auto")==="auto")aplicarAparencia();});}
-window.addEventListener("storage",event=>{if(event.key===APPEARANCE_KEY)aplicarAparencia();if(event.key===LANGUAGE_KEY)carregarPreferencias();});
-window.addEventListener("pageshow",()=>carregarPreferencias());
-window.addEventListener("focus",()=>carregarPreferencias());
-function selecionarModo(modo){
-  modoResposta=modo==="long"?"long":"quick";
-}
-const SESSION_KEY="ic_session_id";
-let sessionId=lerPreferencia(SESSION_KEY,"");
-if(!sessionId){sessionId=window.crypto?.randomUUID?.()||("ic-"+Date.now()+"-"+Math.random().toString(36).slice(2));salvarPreferencia(SESSION_KEY,sessionId);}
-function mensagem(texto,tipo){
-  const div=document.createElement("div");
-  div.className="message "+tipo;
-  div.textContent=texto;
-  chat.appendChild(div);
-  chat.scrollTop=chat.scrollHeight;
-}
-function sugerir(texto){pergunta.value=texto;enviar();}
-function atalho(event){
-  if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();enviar();}
-}
-async function enviar(){
-  const texto=pergunta.value.trim();
-  if(!texto||ocupado)return;
-  ocupado=true;send.disabled=true;pergunta.value="";
-  mensagem(texto,"user");
-  statusEl.textContent="Preparando a melhor resposta...";
-  const contexto=historico.slice(-8).map(item=>(item.role==="user"?"Pessoa: ":"Inteligência: ")+item.content).join("\n\n");
-  const lang=lerPreferencia(LANGUAGE_KEY)||"pt-BR";
-  const languageInstruction=lang==="en"?"Respond in English.":lang==="es"?"Responde en español.":"Responda em português do Brasil.";
-  const question=languageInstruction+"\\n\\n"+texto;
+  if(frame.dataset.view!==target){
+   frame.dataset.view=target;
+   frame.src=routes[target];
+  }else if(view==="profile"){
+   openProfile();
+  }
+ }
+ function openProfile(){
   try{
-    const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:question,current_message:texto,session_id:sessionId,conversation_context:contexto,response_mode:modoResposta})});
-    const dados=await resposta.json();
-    if(!resposta.ok)throw new Error(dados.error||"Erro ao consultar a inteligência.");
-    const resultado=dados.synthesis||dados.answer||dados.responses?.gemini?.answer||dados.responses?.groq?.answer||"Não foi recebida uma resposta válida.";
-    mensagem(resultado,"ai");
-    historico.push({role:"user",content:texto},{role:"assistant",content:resultado});
-    historico=historico.slice(-16);
-  }catch(erro){
-    mensagem("Não consegui concluir sua solicitação.\n"+erro.message+"\nTente novamente.","ai");
-  }finally{
-    ocupado=false;send.disabled=false;statusEl.textContent="";pergunta.focus();
-  }
-}
-function limpar(){
-  if(ocupado)return;
-  historico=[];chat.innerHTML="";
-  mensagem((window.currentTranslations||{}).newChat||"Nova conversa iniciada! Qual oportunidade vamos explorar hoje?","ai");
-}
-
-/* Garantir que os comandos usados nos atributos onclick estejam disponíveis globalmente. */
-Object.assign(window,{
-  alternarConfiguracoes,
-  alterarAparencia,
-  alterarIdioma,
-  selecionarModo,
-  sugerir,
-  atalho,
-  enviar,
-  limpar
-});
-/* Exibir falhas de inicialização em vez de deixar a interface silenciosamente inativa. */
-window.addEventListener("error",event=>{
-  const status=document.getElementById("status");
-  if(status)status.textContent="Ocorreu um erro ao iniciar a página. Atualize e tente novamente.";
-});
-
+   const win=frame.contentWindow;
+   if(typeof win.abrirPerfil==="function")win.abrirPerfil();
+   else openProfileAfterLoad=true;
+  }catch{openProfileAfterLoad=true;}
+ }
+ function bindFrame(){
+  try{
+   const doc=frame.contentDocument;
+   if(!doc||doc.documentElement.dataset.icShellBound==="1")return;
+   doc.documentElement.dataset.icShellBound="1";
+   doc.addEventListener("click",event=>{
+    const link=event.target.closest&&event.target.closest("a[href]");
+    if(!link||link.target==="_blank"||event.defaultPrevented)return;
+    const href=link.getAttribute("href")||"";
+    if(href.startsWith("#")||href.startsWith("mailto:")||href.startsWith("tel:"))return;
+    let url;try{url=new URL(link.href,location.href)}catch{return;}
+    if(url.origin!==location.origin)return;
+    let next=null;
+    if(url.pathname.endsWith("/comunidade.html"))next="community";
+    else if(url.pathname.endsWith("/ic-studio.html"))next="studio";
+    else if(url.pathname.endsWith("/assistente.html")||url.pathname.endsWith("/index.html")||url.pathname.endsWith("/"))next="home";
+    if(next){event.preventDefault();setView(next);}
+   },true);
+  }catch{}
+ }
+ frame.addEventListener("load",()=>{
+  bindFrame();
+  applyShellPreferences();
+  if(openProfileAfterLoad){openProfileAfterLoad=false;setTimeout(openProfile,120);}
+ });
+ buttons.forEach(button=>button.addEventListener("click",()=>setView(button.dataset.view)));
+ window.addEventListener("popstate",()=>{
+  const view=(location.hash||"#home").slice(1);
+  setView(["home","community","studio","profile"].includes(view)?view:"home",false);
+ });
+ window.addEventListener("storage",event=>{
+  if(event.key==="ic_language"||event.key==="ic_appearance")applyShellPreferences();
+ });
+ window.addEventListener("pageshow",applyShellPreferences);
+ const initial=(location.hash||"#home").slice(1);
+ const valid=["home","community","studio","profile"].includes(initial)?initial:"home";
+ if(valid!=="home")setView(valid,false);else{frame.dataset.view="home";updateNavigation("home");}
+ applyShellPreferences();
+})();
 </script>
 </body>
 </html>
