@@ -271,7 +271,9 @@ async function enviar(){
   mensagem(texto,"user");
   statusEl.textContent="Preparando a melhor resposta...";
   const contexto=historico.slice(-8).map(item=>(item.role==="user"?"Pessoa: ":"Inteligência: ")+item.content).join("\n\n");
-  const lang=localStorage.getItem(LANGUAGE_KEY)||"pt-BR";\n  const languageInstruction=lang==="en"?"Respond in English.":lang==="es"?"Responde en español.":"Responda em português do Brasil.";\n  const question=languageInstruction+"\\n\\n"+(contexto?"CONTEXTO DA CONVERSA ANTERIOR:\\n"+contexto+"\\n\\nNOVA MENSAGEM:\\n"+texto:texto);
+  const lang=localStorage.getItem(LANGUAGE_KEY)||"pt-BR";
+  const languageInstruction=lang==="en"?"Respond in English.":lang==="es"?"Responde en español.":"Responda em português do Brasil.";
+  const question=languageInstruction+"\n\n"+(contexto?"CONTEXTO DA CONVERSA ANTERIOR:\n"+contexto+"\n\nNOVA MENSAGEM:\n"+texto:texto);
   try{
     const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:texto,session_id:sessionId,conversation_context:contexto,response_mode:modoResposta})});
     const dados=await resposta.json();
