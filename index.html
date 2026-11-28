@@ -73,6 +73,7 @@ body[data-theme="light"] .nav-item.create .icon{background:#202127;color:#fff}
    if(location.hash!==hash)history.pushState({view},"",hash);
   }
   if(frame.dataset.view!==target){
+   if(view==="profile")openProfileAfterLoad=true;
    frame.dataset.view=target;
    frame.src=routes[target];
   }else if(view==="profile"){
