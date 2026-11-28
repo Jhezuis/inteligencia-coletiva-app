@@ -240,7 +240,7 @@ function renderizarPublicacoes(posts){
     const title=document.createElement("h3");title.textContent=post.title;
     const body=document.createElement("p");body.className="community-post-body";body.textContent=post.body;
     const actions=document.createElement("div");actions.className="community-post-actions";
-    const follow=document.createElement("button");follow.type="button";follow.textContent=post.followed?"Acompanhando ✓":"Acompanhar projeto";
+    const follow=document.createElement("button");follow.type="button";follow.textContent=post.followed?"Acompanhando ✓":"Acompanhar";
     follow.classList.toggle("following",!!post.followed);
     follow.addEventListener("click",()=>alternarAcompanhamento(post.id));
     const share=document.createElement("button");share.type="button";share.textContent="Compartilhar";
