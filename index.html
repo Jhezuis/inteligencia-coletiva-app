@@ -51,7 +51,7 @@ body[data-theme="light"] .nav-item.create .icon{background:#202127;color:#fff}
  function applyShellPreferences(){
   const lang=language();
   document.documentElement.lang=lang;
-  const labels=lang==="en"?{home:"Home",community:"Community",studio:"Create",profile:"Profile"}:lang==="es"?{home:"Inicio",community:"Comunidad",studio:"Crear",profile:"Perfil"}:{home:"Início",community:"Comunidade",studio:"Criar",profile:"Perfil"};
+  const labels=lang==="en"?{home:"Home",community:"Community",studio:"Create",profile:"Profile"}:lang==="es"?{home:"Inicio",community:"Comunidad",studio:"Crear",profile:"Perfil"}:{home:"Início",community:"Feed",studio:"Criar",profile:"Perfil"};
   Object.entries(labels).forEach(([key,value])=>{const el=document.querySelector('[data-label="'+key+'"]');if(el)el.textContent=value;});
   document.body.dataset.theme=appearance()==="light"?"light":"dark";
  }
