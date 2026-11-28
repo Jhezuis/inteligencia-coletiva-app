@@ -200,6 +200,129 @@ body[data-theme="dark"] .settings-field select{background:#212121;color:#ededed;
 body[data-theme="dark"] .profile-trigger{background:#303030;color:#ededed;border-color:#505050}
 body[data-theme="dark"] .profile-box p,body[data-theme="dark"] .profile-box label{color:#c4c4c4}
 
+
+
+/* Redesign social: inspiração em redes sociais visuais, mantendo a identidade IC */
+:root{--bg:#101827;--panel:#17243a;--panel2:#1d2b42;--line:#30415b;--text:#f5f7fb;--muted:#aab6c8;--blue:#38bdf8;--cyan:#38bdf8;--soft:#26364d;--accent:#38bdf8}
+body{background:var(--bg);color:var(--text)}
+.topbar{height:66px;grid-template-columns:230px minmax(180px,1fr) auto;max-width:1500px;margin:0 auto;padding:0 26px;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line)}
+.brand{font-size:15px;letter-spacing:.1px}
+.brand-mark{border-radius:50%;width:36px;height:36px}
+.topnav{gap:34px}
+.topnav a{font-size:13px}
+.profile-trigger{border-radius:22px;background:var(--panel2);border-color:var(--line)}
+.layout{max-width:1320px;grid-template-columns:220px minmax(0,650px) 270px;justify-content:center;gap:26px;padding-top:25px}
+.sidebar{position:sticky;top:88px}
+.side-card,.panel,.post{background:var(--panel);border:1px solid var(--line);border-radius:17px}
+.side-menu{padding:12px 9px}
+.side-link{border-radius:11px;padding:13px 14px;font-size:13px}
+.side-link.active{background:var(--panel2);color:var(--blue);box-shadow:none}
+.side-link:hover{background:var(--panel2)}
+.side-cta{border-radius:24px;margin:12px 5px 5px}
+.side-info{padding:18px}
+.center{gap:17px}
+.page-heading{padding:0 3px 4px}
+.page-heading h1{font-size:25px;letter-spacing:-.5px}
+.page-heading p{font-size:13px}
+.online-pill{border-radius:20px;background:#12352f;border-color:#24634f}
+.discovery{padding:17px 18px 15px}
+.discovery-head{margin-bottom:15px}
+.discovery-head h2{font-size:15px}
+.community-search-wrap .search{height:42px;border-radius:24px;padding-left:17px;background:var(--panel2);border-color:var(--line);font-size:13px}
+.topic-row{display:flex;gap:17px;overflow-x:auto;padding:3px 2px 7px;scrollbar-width:thin}
+.topic{flex:0 0 82px;min-height:104px;padding:0 4px 4px;border:0;background:transparent;align-items:center;justify-content:flex-start;gap:8px;text-align:center}
+.topic:hover{background:transparent;transform:translateY(-2px)}
+.topic .topic-icon{width:65px;height:65px;display:grid;place-items:center;border-radius:50%;font-size:25px;background:linear-gradient(145deg,#263e5d,#17243a);border:2px solid #38bdf8;box-shadow:0 0 0 3px var(--panel)}
+.topic strong{font-size:11px;font-weight:650}
+.topic small{font-size:10px;line-height:1.2}
+.composer{padding:17px 18px}
+.composer-top{gap:12px}
+.avatar{border-radius:50%;background:linear-gradient(145deg,#0ea5e9,#2563eb)}
+.composer-fields input,.composer-fields textarea,.composer-fields select,.composer-tools select{background:var(--panel2);border-color:var(--line);border-radius:12px}
+.composer-fields input,.composer-fields textarea{font-size:13px;padding:12px 14px}
+.composer-fields textarea{min-height:90px}
+.primary{border-radius:22px;background:linear-gradient(100deg,#2563eb,#0ea5e9);padding:11px 19px;font-size:12px}
+.feed-head{padding:0 3px;align-items:center}
+.feed-head h2{font-size:16px}
+.feed-head button,.refresh{border-radius:20px;background:var(--panel2);border-color:var(--line)}
+.feed{gap:16px}
+.post{padding:17px 18px;border-radius:16px;box-shadow:0 8px 24px #00000012}
+.post-meta{gap:11px;margin-bottom:14px}
+.post-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#0ea5e9,#334b9b);color:white;font-size:15px}
+.post-by strong{font-size:13px}
+.post-by small{font-size:11px}
+.tag{border-radius:20px;background:#203957;border-color:#365779;color:#a9d7ff;font-size:9px}
+.post h3{font-size:17px;line-height:1.4;margin-bottom:9px}
+.post-body{font-size:13px;line-height:1.75;color:#d2dbea}
+.post-actions{display:flex;justify-content:space-between;gap:6px;border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.post-actions button{flex:1;border-radius:9px;padding:9px 5px;font-size:11px;color:var(--muted)}
+.post-actions button:hover,.post-actions button.following{background:var(--panel2);color:var(--blue)}
+.rightcol{gap:16px}
+.right-panel{padding:17px}
+.panel-title{font-size:14px}
+.trend,.community-tip{border-color:var(--line)}
+.trend-info strong,.community-tip strong{font-size:12px}
+.trend-info small,.community-tip p{font-size:11px}
+.guidelines{max-width:920px;margin:0 auto 12px;padding:18px 22px}
+footer{padding-bottom:28px}
+.empty{background:var(--panel);border-color:var(--line);border-radius:15px;padding:36px 20px}
+body[data-theme="light"]{--bg:#f4f6fa;--panel:#fff;--panel2:#f0f3f8;--line:#e0e5ed;--text:#202b3b;--muted:#69788d;--soft:#e9eef5}
+body[data-theme="light"] .topbar{background:#fffffff2;border-bottom-color:var(--line)}
+body[data-theme="light"] .side-link.active{background:#eaf3ff;color:#1769c2}
+body[data-theme="light"] .side-link:hover{background:#f0f4fa}
+body[data-theme="light"] .topic .topic-icon{background:linear-gradient(145deg,#f0f6ff,#e3efff);border-color:#38a7df;box-shadow:0 0 0 3px #fff}
+body[data-theme="light"] .post-body{color:#42546a}
+body[data-theme="light"] .post-actions button:hover{background:#eef4fb}
+body[data-theme="light"] .composer-fields input,body[data-theme="light"] .composer-fields textarea,body[data-theme="light"] .composer-fields select,body[data-theme="light"] .composer-tools select{background:#f8fafc;border-color:#d6deea}
+@media(max-width:1100px){
+ .layout{grid-template-columns:190px minmax(0,650px);gap:18px}
+ .rightcol{display:none}
+}
+@media(max-width:700px){
+ .topbar{height:58px;grid-template-columns:1fr auto;padding:0 12px;gap:8px}
+ .brand{font-size:12px;gap:7px}
+ .brand-mark{width:32px;height:32px;font-size:17px}
+ .topnav{display:none}
+ .profile-trigger{font-size:10px;padding:8px 11px;margin-right:43px}
+ .settings-wrap{right:8px;top:8px}
+ .layout{display:flex;flex-direction:column;gap:13px;padding:14px 10px 92px}
+ .sidebar{position:static;width:100%;display:block;order:3}
+ .side-menu{position:fixed;z-index:50;left:10px;right:10px;bottom:8px;display:flex;justify-content:space-around;gap:2px;padding:8px 5px;background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 28px #0005}
+ .side-link{display:flex;flex:1;flex-direction:column;justify-content:center;gap:4px;white-space:nowrap;padding:7px 2px;margin:0;font-size:9px;text-align:center}
+ .side-link .ico{width:auto;font-size:18px}
+ .side-link:nth-child(n+5),.side-cta,.side-info{display:none}
+ .center{width:100%;gap:13px}
+ .page-heading{padding:0 3px}
+ .page-heading h1{font-size:21px}
+ .page-heading p{font-size:11px}
+ .online-pill{font-size:9px;padding:6px 8px}
+ .discovery{padding:14px 12px}
+ .discovery-head h2{font-size:13px}
+ .discovery-head span{font-size:9px}
+ .topic-row{gap:12px}
+ .topic{flex-basis:70px;min-height:91px;gap:7px}
+ .topic .topic-icon{width:57px;height:57px;font-size:22px}
+ .topic strong{font-size:10px}
+ .topic small{display:none}
+ .composer{padding:13px 12px}
+ .composer-top{gap:9px}
+ .avatar{width:35px;height:35px;flex-basis:35px}
+ .composer-fields input,.composer-fields textarea{font-size:12px}
+ .composer-fields textarea{min-height:76px}
+ .composer-bottom{margin:11px 0 0;align-items:center}
+ .composer-tools{font-size:10px}
+ .consent,.status{margin-left:0}
+ .feed-head h2{font-size:14px}
+ .post{padding:14px 13px;border-radius:14px}
+ .post-meta{gap:9px}
+ .post-avatar{width:38px;height:38px}
+ .post h3{font-size:15px}
+ .post-body{font-size:12px}
+ .post-actions button{font-size:10px;padding:8px 2px}
+ .guidelines{margin:0 10px 12px;padding:15px}
+ footer{padding-bottom:100px}
+}
+
 </style>
 </head>
 <body>
