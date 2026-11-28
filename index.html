@@ -205,7 +205,7 @@ function alterarIdioma(value){
  const translations={
   "pt-BR":{
    settings:"Configurações",theme:"Aparência (tema)",language:"Linguagem",auto:"Automático (celular)",light:"Claro",dark:"Escuro",
-   siteName:"Inteligência Coletiva",siteName:"Inteligencia Colectiva",tagline:"Muchas inteligencias. Una construcción colectiva.",eyebrow:"Ideias que podem virar realidade",headline:"Transforme ideias em oportunidades.",
+   siteName:"Inteligencia Colectiva",tagline:"Muchas inteligencias. Una construcción colectiva.",eyebrow:"Ideas que pueden hacerse realidad",headline:"Transforme ideias em oportunidades.",
    intro:"Um espaço para explorar possibilidades, desenvolver projetos e encontrar caminhos para gerar renda e construir negócios com apoio de inteligência artificial.",
    ideas:["Ganhar dinheiro","Criar um negócio","Renda online"],assistant:"Assistente coletivo",ready:"Pronto para construir com você",
    greeting:"Olá! Sou a Inteligência Coletiva.\n\nVamos transformar conhecimento em oportunidades reais.\n\nO que você gostaria de construir hoje?",
@@ -242,7 +242,8 @@ function alterarIdioma(value){
  document.querySelector('label[for="appearance-mode"]').textContent=m.theme;
  document.querySelector('label[for="language-mode"]').textContent=m.language;
  appearanceSelect.options[0].text=m.auto;appearanceSelect.options[1].text=m.light;appearanceSelect.options[2].text=m.dark;
- document.querySelector("header .brand h1").textContent=m.siteName;\n  document.querySelector("header .brand + p").textContent=m.tagline;
+ document.querySelector("header .brand h1").textContent=m.siteName;
+  document.querySelector("header .brand + p").textContent=m.tagline;
  document.querySelector(".intro .eyebrow").textContent=m.eyebrow;
  document.querySelector(".intro h2").textContent=m.headline;
  document.querySelector(".intro > p").textContent=m.intro;
@@ -253,7 +254,8 @@ function alterarIdioma(value){
  document.querySelector("#response-mode option[value='quick']").textContent=m.quick;
  document.querySelector("#response-mode option[value='long']").textContent=m.long;
  pergunta.placeholder=m.placeholder;pergunta.setAttribute("aria-label",m.placeholder);
- send.textContent=m.send;document.querySelector("#clear").textContent=m.clear;\n  document.querySelector("footer").firstChild.textContent=m.siteName+" © 2026";
+ send.textContent=m.send;document.querySelector("#clear").textContent=m.clear;
+  document.querySelector("footer").firstChild.textContent=m.siteName+" © 2026";
  const footer=document.querySelector("footer");
  if(footer.childNodes[2])footer.childNodes[2].textContent=m.footer;
  const community=footer.querySelector("a");if(community)community.textContent=m.community;
