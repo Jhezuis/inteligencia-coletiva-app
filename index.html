@@ -172,18 +172,62 @@ function alterarAparencia(value){localStorage.setItem(APPEARANCE_KEY,value);apli
 function alterarIdioma(value){
  localStorage.setItem(LANGUAGE_KEY,value);
  document.documentElement.lang=value;
- const messages={
-  "pt-BR":{settings:"Configurações",theme:"Aparência (tema)",language:"Linguagem",auto:"Automático (celular)",light:"Claro",dark:"Escuro"},
-  "en":{settings:"Settings",theme:"Appearance (theme)",language:"Language",auto:"Automatic (device)",light:"Light",dark:"Dark"},
-  "es":{settings:"Configuración",theme:"Apariencia (tema)",language:"Idioma",auto:"Automático (dispositivo)",light:"Claro",dark:"Oscuro"}
+ const translations={
+  "pt-BR":{
+   settings:"Configurações",theme:"Aparência (tema)",language:"Linguagem",auto:"Automático (celular)",light:"Claro",dark:"Escuro",
+   tagline:"Várias inteligências. Uma construção coletiva.",eyebrow:"Ideias que podem virar realidade",headline:"Transforme ideias em oportunidades.",
+   intro:"Um espaço para explorar possibilidades, desenvolver projetos e encontrar caminhos para gerar renda e construir negócios com apoio de inteligência artificial.",
+   ideas:["Ganhar dinheiro","Criar um negócio","Renda online"],assistant:"Assistente coletivo",ready:"Pronto para construir com você",
+   greeting:"Olá! Sou a Inteligência Coletiva.\n\nVamos transformar conhecimento em oportunidades reais.\n\nO que você gostaria de construir hoje?",
+   quick:"Resposta rápida",long:"Resposta longa",placeholder:"Digite sua ideia ou pergunta...",send:"Enviar mensagem ↗",clear:"Nova conversa",
+   footer:"Conhecimento compartilhado. Oportunidades construídas.",community:"Conheça nossa Comunidade",
+   prompts:["Como posso começar a ganhar dinheiro com pouco investimento?","Quais pequenos negócios posso começar com pouco dinheiro?","Crie um plano para conseguir minha primeira renda pela internet."],
+   newChat:"Nova conversa iniciada! Qual oportunidade vamos explorar hoje?"
+  },
+  "en":{
+   settings:"Settings",theme:"Appearance (theme)",language:"Language",auto:"Automatic (device)",light:"Light",dark:"Dark",
+   tagline:"Many intelligences. One collective creation.",eyebrow:"Ideas that can become reality",headline:"Turn ideas into opportunities.",
+   intro:"A space to explore possibilities, develop projects, and find ways to generate income and build businesses with the support of artificial intelligence.",
+   ideas:["Make money","Start a business","Online income"],assistant:"Collective assistant",ready:"Ready to build with you",
+   greeting:"Hello! I'm Collective Intelligence.\n\nLet's turn knowledge into real opportunities.\n\nWhat would you like to build today?",
+   quick:"Quick answer",long:"Detailed answer",placeholder:"Type your idea or question...",send:"Send message ↗",clear:"New conversation",
+   footer:"Shared knowledge. Opportunities built together.",community:"Discover our Community",
+   prompts:["How can I start making money with little investment?","What small businesses can I start with little money?","Create a plan to earn my first income online."],
+   newChat:"New conversation started! What opportunity shall we explore today?"
+  },
+  "es":{
+   settings:"Configuración",theme:"Apariencia (tema)",language:"Idioma",auto:"Automático (dispositivo)",light:"Claro",dark:"Oscuro",
+   tagline:"Muchas inteligencias. Una construcción colectiva.",eyebrow:"Ideas que pueden hacerse realidad",headline:"Transforma ideas en oportunidades.",
+   intro:"Un espacio para explorar posibilidades, desarrollar proyectos y encontrar formas de generar ingresos y crear negocios con el apoyo de la inteligencia artificial.",
+   ideas:["Ganar dinero","Crear un negocio","Ingresos online"],assistant:"Asistente colectivo",ready:"Listo para construir contigo",
+   greeting:"¡Hola! Soy Inteligencia Colectiva.\n\nVamos a transformar el conocimiento en oportunidades reales.\n\n¿Qué te gustaría construir hoy?",
+   quick:"Respuesta rápida",long:"Respuesta detallada",placeholder:"Escribe tu idea o pregunta...",send:"Enviar mensaje ↗",clear:"Nueva conversación",
+   footer:"Conocimiento compartido. Oportunidades construidas.",community:"Conoce nuestra Comunidad",
+   prompts:["¿Cómo puedo empezar a ganar dinero con poca inversión?","¿Qué pequeños negocios puedo empezar con poco dinero?","Crea un plan para conseguir mis primeros ingresos por internet."],
+   newChat:"¡Nueva conversación iniciada! ¿Qué oportunidad exploramos hoy?"
+  }
  };
- const m=messages[value]||messages["pt-BR"];
+ const m=translations[value]||translations["pt-BR"];
  document.querySelector("#settings-panel h3").textContent=m.settings;
  document.querySelector('label[for="appearance-mode"]').textContent=m.theme;
  document.querySelector('label[for="language-mode"]').textContent=m.language;
- appearanceSelect.options[0].text=m.auto;
- appearanceSelect.options[1].text=m.light;
- appearanceSelect.options[2].text=m.dark;
+ appearanceSelect.options[0].text=m.auto;appearanceSelect.options[1].text=m.light;appearanceSelect.options[2].text=m.dark;
+ document.querySelector("header .brand + p").textContent=m.tagline;
+ document.querySelector(".intro .eyebrow").textContent=m.eyebrow;
+ document.querySelector(".intro h2").textContent=m.headline;
+ document.querySelector(".intro > p").textContent=m.intro;
+ document.querySelectorAll(".suggestions button").forEach((b,i)=>{b.textContent=m.ideas[i];b.onclick=()=>sugerir(m.prompts[i]);});
+ document.querySelector(".chat-head strong").textContent=m.assistant;
+ document.querySelector(".chat-head small").textContent=m.ready;
+ const greeting=chat.querySelector(".message.ai");if(greeting&&!historico.length)greeting.textContent=m.greeting;
+ document.querySelector("#response-mode option[value='quick']").textContent=m.quick;
+ document.querySelector("#response-mode option[value='long']").textContent=m.long;
+ pergunta.placeholder=m.placeholder;pergunta.setAttribute("aria-label",m.placeholder);
+ send.textContent=m.send;document.querySelector("#clear").textContent=m.clear;
+ const footer=document.querySelector("footer");
+ if(footer.childNodes[2])footer.childNodes[2].textContent=m.footer;
+ const community=footer.querySelector("a");if(community)community.textContent=m.community;
+ window.currentTranslations=m;
 }
 function carregarPreferencias(){
  aplicarAparencia();
@@ -227,7 +271,7 @@ async function enviar(){
   mensagem(texto,"user");
   statusEl.textContent="Preparando a melhor resposta...";
   const contexto=historico.slice(-8).map(item=>(item.role==="user"?"Pessoa: ":"Inteligência: ")+item.content).join("\n\n");
-  const question=contexto?"CONTEXTO DA CONVERSA ANTERIOR:\n"+contexto+"\n\nNOVA MENSAGEM:\n"+texto:texto;
+  const lang=localStorage.getItem(LANGUAGE_KEY)||"pt-BR";\n  const languageInstruction=lang==="en"?"Respond in English.":lang==="es"?"Responde en español.":"Responda em português do Brasil.";\n  const question=languageInstruction+"\\n\\n"+(contexto?"CONTEXTO DA CONVERSA ANTERIOR:\\n"+contexto+"\\n\\nNOVA MENSAGEM:\\n"+texto:texto);
   try{
     const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:texto,session_id:sessionId,conversation_context:contexto,response_mode:modoResposta})});
     const dados=await resposta.json();
@@ -245,7 +289,7 @@ async function enviar(){
 function limpar(){
   if(ocupado)return;
   historico=[];chat.innerHTML="";
-  mensagem("Nova conversa iniciada! Qual oportunidade vamos explorar hoje?","ai");
+  mensagem((window.currentTranslations||{}).newChat||"Nova conversa iniciada! Qual oportunidade vamos explorar hoje?","ai");
 }
 
 </script>
