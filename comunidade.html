@@ -3,101 +3,194 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#071326">
 <meta name="description" content="Comunidade da Inteligência Coletiva. Compartilhe ideias, projetos e conquistas.">
 <title>Comunidade | Inteligência Coletiva</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#17263b;--line:#263a54;--text:#edf4ff;--muted:#9aacc4;--accent:#55c5f2;--accent2:#8be0f8}
+:root{color-scheme:dark;--bg:#071326;--panel:#0d1b31;--panel2:#12233d;--line:#1d3554;--text:#edf4ff;--muted:#91a6c3;--blue:#2868f5;--cyan:#55c9ed;--soft:#132844}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#1d4260 0%,transparent 48%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-header{padding:23px 18px 19px;text-align:center;border-bottom:1px solid #ffffff12;background:#0b1220a8}
-.brand{display:flex;align-items:center;justify-content:center;gap:11px}
-.logo{width:42px;height:42px;display:grid;place-items:center;border:1px solid #55c5f255;border-radius:14px;background:linear-gradient(145deg,#1c4964,#13283d);font-size:22px}
-header h1{margin:0;font-size:clamp(21px,4vw,27px);letter-spacing:-.7px}
-header p{margin:8px 0 0;color:var(--muted);font-size:13px}
-main{width:min(820px,100%);margin:0 auto;padding:25px 17px 18px}
-.back-link{display:inline-flex;align-items:center;gap:7px;margin:0 0 17px;color:#aee7fb;text-decoration:none;font-size:13px;font-weight:700}
-.back-link:hover{text-decoration:underline}
-.community-panel{border:1px solid var(--line);border-radius:20px;background:#101b2b;padding:17px;box-shadow:0 18px 45px #0002}
-.community-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
-.community-heading h2{margin:0;font-size:21px;letter-spacing:-.5px}
-.community-heading p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
-.community-refresh{padding:9px 12px;border:1px solid #40536c;background:transparent;color:#c0cee0;font-size:12px;white-space:nowrap}
-.community-form{display:grid;gap:10px;padding:14px;border:1px solid #30445e;border-radius:15px;background:#142238;margin-bottom:16px}
-.community-form-title{font-size:13px;font-weight:750}
-.community-form input,.community-form textarea,.community-form select{width:100%;border:1px solid #354b66;outline:none;border-radius:10px;padding:11px 12px;font:inherit;font-size:13px;background:#0c1727;color:var(--text)}
-.community-form input:focus,.community-form textarea:focus,.community-form select:focus{border-color:var(--accent)}
-.community-form textarea{min-height:95px;resize:vertical}
-.community-form-row{display:grid;grid-template-columns:1fr 150px;gap:9px}
-.community-consent{display:flex;align-items:flex-start;gap:8px;color:#aebfd3;font-size:11px;line-height:1.45}
-.community-consent input{width:auto;margin:1px 0 0;accent-color:var(--accent)}
-.community-publish{padding:12px;background:linear-gradient(100deg,#55c5f2,#82d9f4);color:#092033;font-size:13px;font-weight:800}
-.community-status{min-height:16px;margin:0;color:var(--accent2);font-size:12px}
-.community-feed{display:grid;gap:11px}
-.community-empty{padding:22px 14px;text-align:center;color:var(--muted);border:1px dashed #40536c;border-radius:13px;font-size:13px;line-height:1.6}
-.community-post{padding:15px;border:1px solid #30445e;border-radius:15px;background:#17263b}
-.community-post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:#91a7c0;font-size:11px;margin-bottom:9px}
-.community-tag{padding:4px 8px;border:1px solid #45617d;border-radius:99px;color:#aee7fb;font-weight:700}
-.community-post h3{margin:0 0 8px;font-size:16px;line-height:1.35}
-.community-post-body{margin:0;color:#c4d2e3;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
-.community-post-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
-.community-post-actions button{padding:8px 11px;border:1px solid #40536c;background:#112137;color:#c7d7e9;font-size:11px}
-.community-post-actions button.following{border-color:#55c5f2;color:#8be0f8;background:#12344a}
-@media(max-width:520px){.community-panel{padding:12px}.community-form-row{grid-template-columns:1fr}.community-heading h2{font-size:19px}.community-post{padding:13px}}
-
-
-footer{text-align:center;color:#7488a2;font-size:11px;line-height:1.8;padding:22px 12px 28px}
-footer a{color:#aee7fb;text-decoration:none}
-footer a:hover{text-decoration:underline}
-@media(max-width:520px){main{padding:17px 12px}.community-panel{padding:12px}.community-form-row{grid-template-columns:1fr}.community-heading h2{font-size:19px}.community-post{padding:13px}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+a{color:inherit;text-decoration:none}
+.topbar{height:68px;position:sticky;top:0;z-index:5;display:grid;grid-template-columns:250px minmax(300px,1fr) minmax(220px,320px);align-items:center;gap:24px;padding:0 28px;background:#08152aee;border-bottom:1px solid #ffffff12;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.3px;font-size:17px}
+.brand-mark{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#2868f5,#21b8e8);font-size:19px;box-shadow:0 5px 20px #2868f544}
+.topnav{display:flex;align-items:center;justify-content:center;gap:30px;height:100%}
+.topnav a{height:100%;display:flex;align-items:center;gap:8px;color:#9eb0c9;font-size:13px;font-weight:650;border-bottom:2px solid transparent}
+.topnav a.active{color:#70b5ff;border-color:#3478ff}
+.search{width:100%;padding:11px 15px;border-radius:22px;border:1px solid #213958;background:#0e2039;color:var(--text);outline:none;font-size:12px}
+.search:focus{border-color:#4387ff}
+.layout{width:min(1440px,100%);margin:0 auto;padding:22px 22px 36px;display:grid;grid-template-columns:238px minmax(0,1fr) 300px;gap:17px;align-items:start}
+.sidebar,.rightcol{display:grid;gap:15px}
+.side-card,.panel{background:var(--panel);border:1px solid #1a304d;border-radius:15px;overflow:hidden}
+.side-menu{padding:12px}
+.side-link{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:9px;color:#a9bad1;font-size:13px;font-weight:600;margin:2px 0}
+.side-link.active{background:#174cba;color:white;box-shadow:0 6px 18px #174cba33}
+.side-link .ico{width:20px;text-align:center;font-size:16px}
+.side-cta{display:block;margin:10px 5px 4px;padding:12px;text-align:center;background:linear-gradient(110deg,#2465ed,#168fe8);border-radius:9px;font-size:12px;font-weight:800}
+.side-info{padding:17px}
+.side-info h3,.panel-title{margin:0 0 12px;font-size:14px;font-weight:800}
+.side-info p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+.side-info a{display:inline-block;margin-top:12px;color:#7dbaff;font-size:12px;font-weight:700}
+.center{min-width:0;display:grid;gap:15px}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:3px 2px}
+.page-heading h1{margin:0;font-size:23px;letter-spacing:-.7px}
+.page-heading p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.online-pill{padding:7px 10px;border:1px solid #1d624f;border-radius:20px;color:#7ce0b4;background:#0d302b;font-size:10px;font-weight:750;white-space:nowrap}
+.discovery{padding:17px}
+.discovery-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.discovery-head h2{margin:0;font-size:15px}
+.discovery-head span{color:var(--muted);font-size:11px}
+.topic-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.topic{min-height:91px;padding:13px 10px;border:1px solid #244365;border-radius:12px;background:linear-gradient(145deg,#142b49,#102039);display:flex;flex-direction:column;justify-content:space-between}
+.topic .topic-icon{font-size:21px}
+.topic strong{font-size:11px}
+.topic small{font-size:10px;color:#8ea7c6}
+.composer{padding:16px}
+.composer-top{display:flex;gap:11px;align-items:flex-start}
+.avatar{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#2468f5,#17a6ca);font-weight:850;color:white}
+.composer-fields{min-width:0;flex:1}
+.composer-fields input,.composer-fields textarea,.composer-fields select{width:100%;border:1px solid #263e5e;background:#10213a;color:var(--text);border-radius:9px;padding:11px 12px;outline:none;font-size:12px}
+.composer-fields input:focus,.composer-fields textarea:focus,.composer-fields select:focus{border-color:#4287ff}
+.composer-fields textarea{margin-top:9px;min-height:76px;resize:vertical;line-height:1.5}
+.composer-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 0 50px}
+.composer-tools{display:flex;gap:13px;align-items:center;flex-wrap:wrap;color:#9db1cb;font-size:11px}
+.composer-tools label{display:flex;align-items:center;gap:6px}
+.composer-tools select{max-width:120px;padding:7px 8px;border:1px solid #2a4261;border-radius:7px;background:#10213a;color:#c6d7ed;font-size:11px}
+.consent{display:flex;align-items:center;gap:6px;color:#91a6c3;font-size:10px;margin:11px 0 0 50px;line-height:1.4}
+.consent input{accent-color:#3478ff}
+.primary{border:0;border-radius:9px;padding:10px 17px;background:#2868f5;color:white;font-size:11px;font-weight:800;cursor:pointer}
+.primary:hover{filter:brightness(1.12)}
+.primary:disabled{opacity:.6;cursor:wait}
+.status{min-height:15px;margin:7px 0 0 50px;color:#83d8f5;font-size:11px}
+.feed-head{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 0}
+.feed-head h2{font-size:15px;margin:0}
+.feed-head button,.refresh{border:1px solid #294363;background:#10213a;color:#b8c9df;border-radius:8px;padding:8px 10px;font-size:10px;cursor:pointer}
+.feed{display:grid;gap:12px}
+.empty{padding:30px 18px;text-align:center;border:1px dashed #294363;border-radius:13px;color:var(--muted);font-size:12px;line-height:1.7;background:#0d1b31}
+.post{padding:16px;background:var(--panel);border:1px solid #1a304d;border-radius:14px}
+.post-meta{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.post-avatar{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#193e70;color:#b7d8ff;font-weight:800;font-size:13px}
+.post-by{min-width:0;flex:1}
+.post-by strong{display:block;font-size:12px}
+.post-by small{display:block;color:#8299b7;font-size:10px;margin-top:3px}
+.tag{padding:5px 8px;border-radius:20px;background:#142f53;border:1px solid #28517e;color:#8fc7ff;font-size:9px;font-weight:800;letter-spacing:.4px}
+.post h3{margin:0 0 8px;font-size:15px;line-height:1.4}
+.post-body{margin:0;color:#c0cee0;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-actions{display:flex;align-items:center;gap:8px;border-top:1px solid #1b304b;margin-top:14px;padding-top:11px}
+.post-actions button{border:0;background:transparent;color:#91a8c5;font-size:10px;padding:5px 8px;cursor:pointer}
+.post-actions button:hover,.post-actions button.following{color:#73caff}
+.right-panel{padding:16px}
+.trend{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #1a304b}
+.trend:last-child{border:0;padding-bottom:0}
+.trend-num{font-size:11px;color:#7189aa;width:15px}
+.trend-info{flex:1;min-width:0}
+.trend-info strong{display:block;font-size:11px}
+.trend-info small{display:block;color:#8097b5;font-size:10px;margin-top:4px}
+.trend-icon{font-size:17px}
+.community-tip{padding:12px 0;border-bottom:1px solid #1a304b}
+.community-tip:last-child{border:0;padding-bottom:0}
+.community-tip strong{display:block;font-size:11px}
+.community-tip p{margin:5px 0 0;color:#91a6c3;font-size:10px;line-height:1.55}
+.right-link{display:block;margin-top:13px;color:#79b9ff;font-size:11px;font-weight:750}
+footer{padding:22px 12px 30px;text-align:center;color:#7086a5;font-size:10px;line-height:1.8}
+footer a{color:#8fc7ff}
+@media(max-width:1100px){.layout{grid-template-columns:205px minmax(0,1fr)}.rightcol{grid-column:2;grid-template-columns:1fr 1fr}.topbar{grid-template-columns:205px 1fr}.search-wrap{display:none}}
+@media(max-width:700px){.topbar{height:60px;grid-template-columns:1fr auto;padding:0 14px}.topnav{gap:13px;justify-content:flex-end}.topnav a{font-size:0;gap:0}.topnav a span{font-size:16px}.layout{display:flex;flex-direction:column;padding:13px 10px 25px;gap:12px}.sidebar{width:100%;display:block}.side-menu{display:flex;gap:5px;overflow-x:auto;padding:7px}.side-link{white-space:nowrap;padding:10px;font-size:11px}.side-link .ico{width:auto}.side-link:nth-child(n+5),.side-cta,.side-info{display:none}.center,.rightcol{width:100%}.rightcol{display:grid;grid-template-columns:1fr 1fr}.page-heading h1{font-size:20px}.topic-row{grid-template-columns:repeat(2,minmax(0,1fr))}.topic{min-height:75px}.composer-bottom,.consent,.status{margin-left:0}.composer-bottom{align-items:flex-end}.composer-tools{gap:8px}.right-panel{padding:13px}.panel-title{font-size:12px}}
+@media(max-width:390px){.rightcol{grid-template-columns:1fr}.online-pill{font-size:9px}.composer-bottom{flex-direction:column;align-items:stretch}.composer-bottom .primary{width:100%}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand"><div class="logo" aria-hidden="true">🧠</div><h1>Inteligência Coletiva</h1></div>
-  <p>Várias inteligências. Uma construção coletiva.</p>
+<header class="topbar">
+  <a class="brand" href="./"><span class="brand-mark">🧠</span><span>INTELIGÊNCIA COLETIVA</span></a>
+  <nav class="topnav" aria-label="Navegação principal">
+    <a class="active" href="#feed"><span>⌂</span> Comunidade</a>
+    <a href="./"><span>✧</span> Assistente</a>
+  </nav>
+  <div class="search-wrap"><input class="search" type="search" placeholder="Compartilhe uma ideia com a comunidade" aria-label="Buscar na comunidade" onkeydown="if(event.key==='Enter'){document.getElementById('community-feed').scrollIntoView({behavior:'smooth'});}" ></div>
 </header>
-<main>
-  <a class="back-link" href="./">← Voltar ao assistente</a>
-  <section id="community-panel" class="community-panel">
-    <div class="community-heading">
-      <div><h2>Comunidade</h2><p>Compartilhe ideias, projetos e conquistas. Aprenda com o que outras pessoas estão construindo.</p></div>
-      <button class="community-refresh" type="button" onclick="carregarComunidade()">Atualizar ↻</button>
+<div class="layout">
+  <aside class="sidebar">
+    <section class="side-card side-menu" aria-label="Menu da comunidade">
+      <a class="side-link active" href="#feed"><span class="ico">⌂</span> Feed</a>
+      <a class="side-link" href="#descobrir"><span class="ico">⌕</span> Explorar</a>
+      <a class="side-link" href="#temas"><span class="ico">♧</span> Temas</a>
+      <a class="side-link" href="#publicar"><span class="ico">＋</span> Criar publicação</a>
+      <a class="side-link" href="./"><span class="ico">✧</span> Meu assistente</a>
+      <a class="side-cta" href="#publicar">＋ Compartilhar ideia</a>
+    </section>
+    <section class="side-card side-info">
+      <h3>Um espaço para construir</h3>
+      <p>Ideias, projetos e conquistas ganham força quando são compartilhados. Participe, acompanhe e contribua.</p>
+      <a href="#diretrizes">Como participar →</a>
+    </section>
+  </aside>
+  <main class="center">
+    <div class="page-heading">
+      <div><h1>Comunidade</h1><p>Várias ideias. Uma construção coletiva.</p></div>
+      <span class="online-pill">● ESPAÇO ABERTO</span>
     </div>
-    <form id="community-form" class="community-form" onsubmit="publicarNaComunidade(event)">
-      <div class="community-form-title">Compartilhe sua contribuição</div>
-      <input id="community-author" maxlength="60" placeholder="Como quer aparecer? (opcional)">
-      <div class="community-form-row">
-        <input id="community-title" maxlength="100" minlength="5" required placeholder="Título da sua publicação">
-        <select id="community-type" aria-label="Tipo de publicação">
-          <option value="idea">Ideia</option><option value="project">Projeto</option><option value="achievement">Conquista</option>
-        </select>
+    <section class="panel discovery" id="descobrir">
+      <div class="discovery-head"><h2>Explore possibilidades</h2><span>Escolha um tema para começar</span></div>
+      <div class="topic-row" id="temas">
+        <a class="topic" href="#publicar"><span class="topic-icon">💡</span><strong>Ideias</strong><small>Novas possibilidades</small></a>
+        <a class="topic" href="#publicar"><span class="topic-icon">🚀</span><strong>Projetos</strong><small>Em desenvolvimento</small></a>
+        <a class="topic" href="#publicar"><span class="topic-icon">🏆</span><strong>Conquistas</strong><small>Resultados e aprendizados</small></a>
+        <a class="topic" href="#publicar"><span class="topic-icon">🤝</span><strong>Colaboração</strong><small>Construa em conjunto</small></a>
       </div>
-      <textarea id="community-body" maxlength="3000" minlength="20" required placeholder="Conte sua ideia, projeto ou aprendizado..."></textarea>
-      <label class="community-consent"><input id="community-consent" type="checkbox" required><span>Entendo que esta publicação ficará visível publicamente para outras pessoas.</span></label>
-      <button id="community-publish" class="community-publish" type="submit">Publicar na comunidade ↗</button>
-      <p id="community-status" class="community-status" role="status" aria-live="polite"></p>
-    </form>
-    <div id="community-feed" class="community-feed" aria-live="polite"><div class="community-empty">Carregando publicações...</div></div>
-  </section>
-</main>
-<footer>Inteligência Coletiva © 2026<br>Conhecimento compartilhado. Oportunidades construídas.</footer>
+    </section>
+    <section class="panel composer" id="publicar">
+      <form id="community-form" onsubmit="publicarNaComunidade(event)">
+        <div class="composer-top">
+          <div class="avatar" aria-hidden="true">IC</div>
+          <div class="composer-fields">
+            <input id="community-author" maxlength="60" placeholder="Como quer aparecer? (opcional)">
+            <input id="community-title" maxlength="100" minlength="5" required placeholder="Dê um título à sua publicação" style="margin-top:9px">
+            <textarea id="community-body" maxlength="3000" minlength="20" required placeholder="O que você está pensando ou construindo? Compartilhe com a comunidade..."></textarea>
+          </div>
+        </div>
+        <div class="composer-bottom">
+          <div class="composer-tools">
+            <label>Tipo
+              <select id="community-type" aria-label="Tipo de publicação">
+                <option value="idea">💡 Ideia</option><option value="project">🚀 Projeto</option><option value="achievement">🏆 Conquista</option>
+              </select>
+            </label>
+            <span>🌐 Público</span>
+          </div>
+          <button id="community-publish" class="primary" type="submit">Publicar ↗</button>
+        </div>
+        <label class="consent"><input id="community-consent" type="checkbox" required><span>Confirmo que esta publicação ficará visível publicamente.</span></label>
+        <p id="community-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <div class="feed-head" id="feed"><h2>Publicações da comunidade</h2><button class="refresh" type="button" onclick="carregarComunidade()">Atualizar ↻</button></div>
+    <section id="community-feed" class="feed" aria-live="polite"><div class="empty">Carregando publicações...</div></section>
+  </main>
+  <aside class="rightcol">
+    <section class="panel right-panel">
+      <h2 class="panel-title">Em destaque</h2>
+      <div class="trend"><span class="trend-num">01</span><div class="trend-info"><strong>💡 Ideias que viram oportunidades</strong><small>Compartilhe uma possibilidade</small></div></div>
+      <div class="trend"><span class="trend-num">02</span><div class="trend-info"><strong>🚀 Construindo projetos</strong><small>Mostre o que está desenvolvendo</small></div></div>
+      <div class="trend"><span class="trend-num">03</span><div class="trend-info"><strong>🤝 Colaboração</strong><small>Encontre pessoas com interesses comuns</small></div></div>
+    </section>
+    <section class="panel right-panel" id="diretrizes">
+      <h2 class="panel-title">Como funciona</h2>
+      <div class="community-tip"><strong>1. Compartilhe</strong><p>Publique uma ideia, um projeto ou uma conquista.</p></div>
+      <div class="community-tip"><strong>2. Acompanhe</strong><p>Siga publicações que despertam seu interesse.</p></div>
+      <div class="community-tip"><strong>3. Colabore</strong><p>Contribua com respeito e ajude boas ideias a evoluir.</p></div>
+      <a class="right-link" href="./">Voltar ao assistente coletivo →</a>
+    </section>
+  </aside>
+</div>
+<footer>Inteligência Coletiva © 2026 · Conhecimento compartilhado. Oportunidades construídas.<br><a href="./">Voltar à página principal</a></footer>
 <script>
 const API="https://mnbwfmqgaejhfkghqsop.supabase.co/functions/v1/smart-api";
 const SESSION_KEY="ic_session_id";
 let sessionId=localStorage.getItem(SESSION_KEY);
 if(!sessionId){sessionId=crypto.randomUUID();localStorage.setItem(SESSION_KEY,sessionId);}
-let comunidadeCarregada=false;
 const communityFeed=document.getElementById("community-feed");
 const communityStatus=document.getElementById("community-status");
-function mostrarArea(area){
-  const comunidade=area==="community";
-  document.getElementById("assistant-panel").hidden=comunidade;
-  document.getElementById("community-panel").hidden=!comunidade;
-  document.getElementById("tab-assistant").classList.toggle("active",!comunidade);
-  document.getElementById("tab-community").classList.toggle("active",comunidade);
-  if(comunidade)carregarComunidade();
-}
 async function requisicaoComunidade(action,extra={}){
   const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,session_id:sessionId,...extra})});
   const data=await response.json();
@@ -110,35 +203,35 @@ function dataPublicacao(value){
 function renderizarPublicacoes(posts){
   communityFeed.innerHTML="";
   if(!posts.length){
-    const empty=document.createElement("div");empty.className="community-empty";
+    const empty=document.createElement("div");empty.className="empty";
     empty.textContent="A comunidade está começando. Seja uma das primeiras pessoas a compartilhar uma ideia!";
     communityFeed.appendChild(empty);return;
   }
   const labels={idea:"IDEIA",project:"PROJETO",achievement:"CONQUISTA"};
   posts.forEach(post=>{
-    const card=document.createElement("article");card.className="community-post";card.id="post-"+post.id;
-    const meta=document.createElement("div");meta.className="community-post-meta";
-    const tag=document.createElement("span");tag.className="community-tag";tag.textContent=labels[post.post_type]||"PUBLICAÇÃO";
-    const author=document.createElement("span");author.textContent=post.author_name||"Visitante";
-    const date=document.createElement("span");date.textContent="· "+dataPublicacao(post.created_at);
-    meta.append(tag,author,date);
+    const card=document.createElement("article");card.className="post";card.id="post-"+post.id;
+    const meta=document.createElement("div");meta.className="post-meta";
+    const avatar=document.createElement("div");avatar.className="post-avatar";avatar.textContent=(post.author_name||"V").trim().slice(0,1).toUpperCase();
+    const by=document.createElement("div");by.className="post-by";
+    const author=document.createElement("strong");author.textContent=post.author_name||"Visitante";
+    const date=document.createElement("small");date.textContent="Publicado em "+dataPublicacao(post.created_at);
+    by.append(author,date);
+    const tag=document.createElement("span");tag.className="tag";tag.textContent=labels[post.post_type]||"PUBLICAÇÃO";
+    meta.append(avatar,by,tag);
     const title=document.createElement("h3");title.textContent=post.title;
-    const body=document.createElement("p");body.className="community-post-body";body.textContent=post.body;
-    const actions=document.createElement("div");actions.className="community-post-actions";
-    const follow=document.createElement("button");follow.type="button";follow.textContent=post.followed?"Acompanhando ✓":"Acompanhar";
-    follow.classList.toggle("following",!!post.followed);
-    follow.addEventListener("click",()=>alternarAcompanhamento(post.id));
-    const share=document.createElement("button");share.type="button";share.textContent="Compartilhar";
-    share.addEventListener("click",()=>compartilharPublicacao(post.id));
-    const report=document.createElement("button");report.type="button";report.textContent="Sinalizar";
-    report.addEventListener("click",()=>sinalizarPublicacao(post.id));
+    const body=document.createElement("p");body.className="post-body";body.textContent=post.body;
+    const actions=document.createElement("div");actions.className="post-actions";
+    const follow=document.createElement("button");follow.type="button";follow.textContent=post.followed?"✓ Acompanhando":"＋ Acompanhar";
+    follow.classList.toggle("following",!!post.followed);follow.addEventListener("click",()=>alternarAcompanhamento(post.id));
+    const share=document.createElement("button");share.type="button";share.textContent="↗ Compartilhar";share.addEventListener("click",()=>compartilharPublicacao(post.id));
+    const report=document.createElement("button");report.type="button";report.textContent="⚑ Sinalizar";report.addEventListener("click",()=>sinalizarPublicacao(post.id));
     actions.append(follow,share,report);card.append(meta,title,body,actions);communityFeed.appendChild(card);
   });
 }
 async function carregarComunidade(){
-  communityFeed.innerHTML='<div class="community-empty">Carregando publicações...</div>';
-  try{const data=await requisicaoComunidade("community_list");renderizarPublicacoes(data.posts||[]);comunidadeCarregada=true;}
-  catch(error){communityFeed.innerHTML="";const box=document.createElement("div");box.className="community-empty";box.textContent="Não foi possível carregar a comunidade: "+error.message;communityFeed.appendChild(box);}
+  communityFeed.innerHTML='<div class="empty">Carregando publicações...</div>';
+  try{const data=await requisicaoComunidade("community_list");renderizarPublicacoes(data.posts||[]);}
+  catch(error){communityFeed.innerHTML="";const box=document.createElement("div");box.className="empty";box.textContent="Não foi possível carregar a comunidade: "+error.message;communityFeed.appendChild(box);}
 }
 async function publicarNaComunidade(event){
   event.preventDefault();
@@ -172,7 +265,6 @@ async function compartilharPublicacao(postId){
   try{await navigator.clipboard.writeText(url);communityStatus.textContent="Link da publicação copiado.";}
   catch{communityStatus.textContent="Copie o endereço da página para compartilhar.";}
 }
-
 carregarComunidade();
 </script>
 </body>
