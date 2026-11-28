@@ -697,7 +697,7 @@ body{min-height:100vh;background:#212121;color:#f5f5f5}
   <h2 id="profile-title">Seu perfil na comunidade</h2>
   <p>Crie seu acesso usando apenas um nome de usuário e uma senha numérica de 4 dígitos. Não é necessário e-mail ou telefone.</p>
   <form id="profile-form" onsubmit="enviarPerfil(event)">
-   <label for="profile-username">Nome de usuário</label><input id="profile-username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" required placeholder="Ex.: felipe_01">
+   <label for="profile-username">Nome de usuário</label><input id="profile-username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" required placeholder="Ex.: seu_nome">
    <label for="profile-pin">Senha de 4 dígitos</label><input id="profile-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="current-password" required placeholder="••••">
    <div class="profile-actions"><button class="primary" id="profile-submit" type="submit">Criar perfil</button><button class="profile-secondary" type="button" onclick="fecharPerfil()">Fechar</button></div>
    <div class="profile-message" id="profile-message" role="status" aria-live="polite"></div>
