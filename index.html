@@ -333,6 +333,23 @@ function limpar(){
   mensagem((window.currentTranslations||{}).newChat||"Nova conversa iniciada! Qual oportunidade vamos explorar hoje?","ai");
 }
 
+/* Garantir que os comandos usados nos atributos onclick estejam disponíveis globalmente. */
+Object.assign(window,{
+  alternarConfiguracoes,
+  alterarAparencia,
+  alterarIdioma,
+  selecionarModo,
+  sugerir,
+  atalho,
+  enviar,
+  limpar
+});
+/* Exibir falhas de inicialização em vez de deixar a interface silenciosamente inativa. */
+window.addEventListener("error",event=>{
+  const status=document.getElementById("status");
+  if(status)status.textContent="Ocorreu um erro ao iniciar a página. Atualize e tente novamente.";
+});
+
 </script>
 </body>
 </html>
