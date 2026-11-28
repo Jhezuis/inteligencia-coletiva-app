@@ -80,6 +80,17 @@ a{color:inherit;text-decoration:none}
 .post-actions{display:flex;align-items:center;gap:8px;border-top:1px solid #1b304b;margin-top:14px;padding-top:11px}
 .post-actions button{border:0;background:transparent;color:#91a8c5;font-size:10px;padding:5px 8px;cursor:pointer}
 .post-actions button:hover,.post-actions button.following{color:#73caff}
+.post-actions .owner-action{margin-left:auto;color:#c4b5fd;font-weight:750}
+.post-actions .delete-action{color:#fca5a5;margin-left:0}
+.post-edit-modal{position:fixed;inset:0;z-index:1000;background:#000b;display:none;place-items:center;padding:16px}
+.post-edit-modal.open{display:grid}
+.post-edit-box{width:min(100%,480px);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 20px 60px #0008}
+.post-edit-box h2{font-size:17px;margin:0 0 14px}
+.post-edit-box label{display:grid;gap:6px;margin:12px 0;color:var(--muted);font-size:12px}
+.post-edit-box input,.post-edit-box textarea,.post-edit-box select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}
+.post-edit-box textarea{min-height:120px;resize:vertical}
+.post-edit-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:15px}
+.post-edit-actions .danger{background:#7f1d1d;border-color:#991b1b}
 .right-panel{padding:16px}
 .trend{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #1a304b}
 .trend:last-child{border:0;padding-bottom:0}
@@ -832,7 +843,13 @@ function renderizarPublicacoes(posts){
     follow.classList.toggle("following",!!post.followed);follow.addEventListener("click",()=>alternarAcompanhamento(post.id));
     const share=document.createElement("button");share.type="button";share.textContent=textoIdioma("↗ Compartilhar","↗ Share","↗ Compartir");share.addEventListener("click",()=>compartilharPublicacao(post.id));
     const report=document.createElement("button");report.type="button";report.textContent=textoIdioma("⚑ Sinalizar","⚑ Report","⚑ Denunciar");report.addEventListener("click",()=>sinalizarPublicacao(post.id));
-    actions.append(follow,share,report);card.append(meta,title,body,actions);communityFeed.appendChild(card);
+    actions.append(follow,share,report);
+    if(accountToken&&accountName&&post.author_name===accountName){
+      const edit=document.createElement("button");edit.type="button";edit.className="owner-action";edit.textContent=textoIdioma("✎ Editar","✎ Edit","✎ Editar");edit.addEventListener("click",()=>abrirEdicaoPublicacao(post.id));
+      const remove=document.createElement("button");remove.type="button";remove.className="delete-action";remove.textContent=textoIdioma("Apagar","Delete","Eliminar");remove.addEventListener("click",()=>apagarPublicacao(post.id));
+      actions.append(edit,remove);
+    }
+    card.append(meta,title,body,actions);communityFeed.appendChild(card);
   });
 }
 async function carregarComunidade(){
@@ -859,6 +876,42 @@ async function publicarNaComunidade(event){
   }catch(error){communityStatus.textContent=error.message;}
   finally{button.disabled=false;}
 }
+let postEmEdicao=null;
+function abrirEdicaoPublicacao(postId){
+  if(!accountToken){abrirPerfil();return;}
+  const post=allCommunityPosts.find(item=>String(item.id)===String(postId));
+  if(!post||post.author_name!==accountName){communityStatus.textContent="Você só pode editar suas próprias publicações.";return;}
+  postEmEdicao=post;
+  document.getElementById("edit-post-title").value=post.title||"";
+  document.getElementById("edit-post-body").value=post.body||"";
+  document.getElementById("edit-post-type").value=post.post_type||"idea";
+  document.getElementById("post-edit-modal").classList.add("open");
+}
+function fecharEdicaoPublicacao(){document.getElementById("post-edit-modal").classList.remove("open");postEmEdicao=null;}
+async function salvarEdicaoPublicacao(event){
+  event.preventDefault();
+  if(!postEmEdicao)return;
+  const button=document.getElementById("save-post-edit");button.disabled=true;
+  try{
+    const title=document.getElementById("edit-post-title").value.trim();
+    const body=document.getElementById("edit-post-body").value.trim();
+    const post_type=document.getElementById("edit-post-type").value;
+    if(title.length<5||title.length>100)throw new Error("O título deve ter entre 5 e 100 caracteres.");
+    if(body.length<20||body.length>3000)throw new Error("O texto deve ter entre 20 e 3.000 caracteres.");
+    await requisicaoComunidade("community_update",{post_id:postEmEdicao.id,title,body,post_type});
+    fecharEdicaoPublicacao();communityStatus.textContent="Publicação atualizada.";await carregarComunidade();
+  }catch(error){communityStatus.textContent=error.message;}
+  finally{button.disabled=false;}
+}
+async function apagarPublicacao(postId){
+  const post=allCommunityPosts.find(item=>String(item.id)===String(postId));
+  if(!post||post.author_name!==accountName||!accountToken){communityStatus.textContent="Você só pode apagar suas próprias publicações.";return;}
+  if(!confirm("Tem certeza de que deseja apagar esta publicação? Esta ação não pode ser desfeita."))return;
+  try{
+    await requisicaoComunidade("community_delete",{post_id:postId});
+    communityStatus.textContent="Publicação apagada.";await carregarComunidade();
+  }catch(error){communityStatus.textContent=error.message;}
+}
 async function alternarAcompanhamento(postId){
   try{await requisicaoComunidade("community_follow",{post_id:postId});await carregarComunidade();}
   catch(error){communityStatus.textContent=error.message;}
@@ -878,5 +931,14 @@ document.getElementById("ic-official-view").addEventListener("click",event=>{if(
 document.getElementById("profile-modal").addEventListener("click",event=>{if(event.target.id==="profile-modal")fecharPerfil();});
 carregarComunidade();
 </script>
+<div class="post-edit-modal" id="post-edit-modal" role="dialog" aria-modal="true" aria-labelledby="post-edit-heading">
+ <form class="post-edit-box" onsubmit="salvarEdicaoPublicacao(event)">
+  <h2 id="post-edit-heading">Editar publicação</h2>
+  <label>Título<input id="edit-post-title" type="text" minlength="5" maxlength="100" required></label>
+  <label>Texto<textarea id="edit-post-body" minlength="20" maxlength="3000" required></textarea></label>
+  <label>Tipo<select id="edit-post-type"><option value="idea">Ideia</option><option value="project">Projeto</option><option value="achievement">Conquista</option></select></label>
+  <div class="post-edit-actions"><button type="button" onclick="fecharEdicaoPublicacao()">Cancelar</button><button class="primary" id="save-post-edit" type="submit">Salvar alterações</button></div>
+ </form>
+</div>
 </body>
 </html>
