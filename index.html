@@ -89,6 +89,9 @@ const statusEl=document.getElementById("status");
 const send=document.getElementById("send");
 let historico=[];
 let ocupado=false;
+const SESSION_KEY="ic_session_id";
+let sessionId=localStorage.getItem(SESSION_KEY);
+if(!sessionId){sessionId=crypto.randomUUID();localStorage.setItem(SESSION_KEY,sessionId);}
 function mensagem(texto,tipo){
   const div=document.createElement("div");
   div.className="message "+tipo;
@@ -105,11 +108,11 @@ async function enviar(){
   if(!texto||ocupado)return;
   ocupado=true;send.disabled=true;pergunta.value="";
   mensagem(texto,"user");
-  statusEl.textContent="Inteligência Coletiva analisando...";
+  statusEl.textContent="Preparando a melhor resposta...";
   const contexto=historico.slice(-8).map(item=>(item.role==="user"?"Pessoa: ":"Inteligência: ")+item.content).join("\n\n");
   const question=contexto?"CONTEXTO DA CONVERSA ANTERIOR:\n"+contexto+"\n\nNOVA MENSAGEM:\n"+texto:texto;
   try{
-    const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:question})});
+    const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:texto,session_id:sessionId,conversation_context:contexto})});
     const dados=await resposta.json();
     if(!resposta.ok)throw new Error(dados.error||"Erro ao consultar a inteligência.");
     const resultado=dados.synthesis||dados.answer||dados.responses?.gemini?.answer||dados.responses?.groq?.answer||"Não foi recebida uma resposta válida.";
