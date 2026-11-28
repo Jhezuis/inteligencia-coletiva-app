@@ -133,7 +133,7 @@ body[data-theme="dark"] .settings-field select{background:#212121;color:#ededed;
   <section class="settings-panel" id="settings-panel" aria-label="Configurações">
     <h3>Configurações</h3>
     <div class="settings-field"><label for="appearance-mode">Aparência (tema)</label><select id="appearance-mode" onchange="alterarAparencia(this.value)"><option value="auto">Automático (celular)</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
-    <div class="settings-field"><label for="language-mode">Linguagem</label><select id="language-mode" onchange="alterarIdioma(this.value)"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option></select></div>
+    <div class="settings-field"><label for="language-mode">Linguagem</label><select id="language-mode"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option></select></div>
   </section>
 </div>
 </header>
@@ -264,6 +264,8 @@ function alterarIdioma(value){
  document.getElementById("status").textContent="";
  window.currentTranslations=m;
 }
+languageSelect?.addEventListener("change",event=>alterarIdioma(event.target.value));
+window.alterarIdioma=alterarIdioma;
 function carregarPreferencias(){
  aplicarAparencia();
  const language=localStorage.getItem(LANGUAGE_KEY)||"pt-BR";
