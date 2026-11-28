@@ -114,6 +114,18 @@ body[data-theme="light"] footer a{color:#176aa5}
 </main>
 <footer>Inteligência Coletiva © 2026<br>Conhecimento compartilhado. Oportunidades construídas.<br><a href="./comunidade.html">Conheça nossa Comunidade</a></footer>
 <script>
+const APPEARANCE_KEY="ic_appearance";
+const appearanceSelect=document.getElementById("appearance-mode");
+function aplicarAparencia(){
+  const saved=localStorage.getItem(APPEARANCE_KEY)||"auto";
+  const resolved=saved==="auto"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):saved;
+  document.body.dataset.theme=resolved;
+  if(appearanceSelect)appearanceSelect.value=saved;
+}
+function alterarAparencia(value){localStorage.setItem(APPEARANCE_KEY,value);aplicarAparencia();}
+aplicarAparencia();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if((localStorage.getItem(APPEARANCE_KEY)||"auto")==="auto")aplicarAparencia();});
+window.addEventListener("storage",event=>{if(event.key===APPEARANCE_KEY)aplicarAparencia();});
 const API="https://mnbwfmqgaejhfkghqsop.supabase.co/functions/v1/smart-api";
 const chat=document.getElementById("chat");
 const pergunta=document.getElementById("pergunta");
