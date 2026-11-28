@@ -176,6 +176,8 @@ body[data-theme="dark"] .settings-field select{background:#212121;color:#ededed;
 
 const APPEARANCE_KEY="ic_appearance";
 const LANGUAGE_KEY="ic_language";
+function lerPreferencia(chave,padrao=null){try{return window.lerPreferencia(chave)??padrao;}catch{return padrao;}}
+function salvarPreferencia(chave,valor){try{window.salvarPreferencia(chave,valor);}catch{}}
 const appearanceSelect=document.getElementById("appearance-mode");
 const languageSelect=document.getElementById("language-mode");
 function alternarConfiguracoes(){
@@ -193,14 +195,14 @@ document.addEventListener("click",event=>{
  }
 });
 function aplicarAparencia(){
- const saved=localStorage.getItem(APPEARANCE_KEY)||"auto";
+ const saved=lerPreferencia(APPEARANCE_KEY)||"auto";
  const resolved=saved==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):saved;
  document.body.dataset.theme=resolved;
  if(appearanceSelect)appearanceSelect.value=saved;
 }
-function alterarAparencia(value){localStorage.setItem(APPEARANCE_KEY,value);aplicarAparencia();}
+function alterarAparencia(value){salvarPreferencia(APPEARANCE_KEY,value);aplicarAparencia();}
 function alterarIdioma(value){
- localStorage.setItem(LANGUAGE_KEY,value);
+ salvarPreferencia(LANGUAGE_KEY,value);
  document.documentElement.lang=value;
  const translations={
   "pt-BR":{
@@ -270,7 +272,7 @@ languageSelect?.addEventListener("change",event=>alterarIdioma(event.target.valu
 window.alterarIdioma=alterarIdioma;
 function carregarPreferencias(){
  aplicarAparencia();
- const language=localStorage.getItem(LANGUAGE_KEY)||"pt-BR";
+ const language=lerPreferencia(LANGUAGE_KEY)||"pt-BR";
  if(languageSelect)languageSelect.value=language;
  alterarIdioma(language);
 }
@@ -284,14 +286,14 @@ let ocupado=false;
 let modoResposta="quick";
 
 carregarPreferencias();
-matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if((localStorage.getItem(APPEARANCE_KEY)||"auto")==="auto")aplicarAparencia();});
+if(window.matchMedia){const mediaTema=window.matchMedia("(prefers-color-scheme: dark)");mediaTema.addEventListener?.("change",()=>{if((lerPreferencia(APPEARANCE_KEY)||"auto")==="auto")aplicarAparencia();});}
 window.addEventListener("storage",event=>{if(event.key===APPEARANCE_KEY)aplicarAparencia();if(event.key===LANGUAGE_KEY)carregarPreferencias();});
 function selecionarModo(modo){
   modoResposta=modo==="long"?"long":"quick";
 }
 const SESSION_KEY="ic_session_id";
-let sessionId=localStorage.getItem(SESSION_KEY);
-if(!sessionId){sessionId=crypto.randomUUID();localStorage.setItem(SESSION_KEY,sessionId);}
+let sessionId=lerPreferencia(SESSION_KEY,"");
+if(!sessionId){sessionId=window.crypto?.randomUUID?.()||("ic-"+Date.now()+"-"+Math.random().toString(36).slice(2));salvarPreferencia(SESSION_KEY,sessionId);}
 function mensagem(texto,tipo){
   const div=document.createElement("div");
   div.className="message "+tipo;
@@ -310,7 +312,7 @@ async function enviar(){
   mensagem(texto,"user");
   statusEl.textContent="Preparando a melhor resposta...";
   const contexto=historico.slice(-8).map(item=>(item.role==="user"?"Pessoa: ":"Inteligência: ")+item.content).join("\n\n");
-  const lang=localStorage.getItem(LANGUAGE_KEY)||"pt-BR";
+  const lang=lerPreferencia(LANGUAGE_KEY)||"pt-BR";
   const languageInstruction=lang==="en"?"Respond in English.":lang==="es"?"Responde en español.":"Responda em português do Brasil.";
   const question=languageInstruction+"\\n\\n"+texto;
   try{
