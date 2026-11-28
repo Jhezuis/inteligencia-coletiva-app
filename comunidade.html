@@ -169,6 +169,37 @@ body[data-theme="light"] .profile-box{background:#fff;border-color:#d5dfeb}
 body[data-theme="light"] .profile-box input{background:#f7f9fc;color:#1c2939;border-color:#cbd6e3}
 @media(max-width:700px){.topbar{grid-template-columns:1fr auto auto;gap:8px}.topnav{padding-right:0}.profile-trigger{padding:8px 9px;font-size:10px}}
 
+
+/* Tema escuro alinhado à página principal */
+body[data-theme="dark"]{color-scheme:dark;background:#212121;color:#ececec}
+body[data-theme="dark"] .topbar{background:#212121f2;border-bottom-color:#383838}
+body[data-theme="dark"] .brand,body[data-theme="dark"] .topnav a{color:#ededed}
+body[data-theme="dark"] .topnav a.active{color:#fff;border-color:#777}
+body[data-theme="dark"] .page-heading p,body[data-theme="dark"] .side-info p,body[data-theme="dark"] .discovery-head span,body[data-theme="dark"] .topic small,body[data-theme="dark"] .post-by small,body[data-theme="dark"] footer{color:#a1a1aa}
+body[data-theme="dark"] .side-card,body[data-theme="dark"] .panel,body[data-theme="dark"] .post,body[data-theme="dark"] .profile-box{background:#2b2b2b;border-color:#414141;box-shadow:none}
+body[data-theme="dark"] .side-link{color:#d4d4d4}
+body[data-theme="dark"] .side-link.active{background:#3a3a3a;color:#fff}
+body[data-theme="dark"] .search,body[data-theme="dark"] .composer-fields input,body[data-theme="dark"] .composer-fields textarea,body[data-theme="dark"] .composer-fields select,body[data-theme="dark"] .composer-tools select,body[data-theme="dark"] .profile-box input{background:#212121;color:#ededed;border-color:#505050}
+body[data-theme="dark"] .search::placeholder,body[data-theme="dark"] .composer-fields input::placeholder,body[data-theme="dark"] .composer-fields textarea::placeholder{color:#a1a1aa}
+body[data-theme="dark"] .topic{background:#343434;border-color:#505050;color:#ededed}
+body[data-theme="dark"] .topic.selected{background:#484848;border-color:#888}
+body[data-theme="dark"] .post-body{color:#d4d4d4}
+body[data-theme="dark"] .post-actions{border-color:#484848}
+body[data-theme="dark"] .post-actions button,body[data-theme="dark"] .feed-head button,body[data-theme="dark"] .refresh{background:#303030;color:#d4d4d4;border-color:#505050}
+body[data-theme="dark"] .post-avatar{background:#3a3a3a;color:#ededed}
+body[data-theme="dark"] .tag{background:#3a3a3a;border-color:#505050;color:#ededed}
+body[data-theme="dark"] .empty{background:#2b2b2b;border-color:#505050;color:#d4d4d4}
+body[data-theme="dark"] .community-tip,body[data-theme="dark"] .right-panel .trend{border-color:#484848}
+body[data-theme="dark"] .trend-info small,body[data-theme="dark"] .trend-num{color:#a1a1aa}
+body[data-theme="dark"] .right-link,body[data-theme="dark"] .side-info a,body[data-theme="dark"] footer a{color:#d4d4d4}
+body[data-theme="dark"] .settings-button{background:#303030;border-color:#505050}
+body[data-theme="dark"] .settings-button span{background:#ededed}
+body[data-theme="dark"] .settings-panel{background:#2b2b2b;border-color:#505050;box-shadow:0 16px 45px #0009}
+body[data-theme="dark"] .settings-panel h3{color:#ededed}
+body[data-theme="dark"] .settings-field select{background:#212121;color:#ededed;border-color:#505050}
+body[data-theme="dark"] .profile-trigger{background:#303030;color:#ededed;border-color:#505050}
+body[data-theme="dark"] .profile-box p,body[data-theme="dark"] .profile-box label{color:#c4c4c4}
+
 </style>
 </head>
 <body>
@@ -342,6 +373,9 @@ function carregarPreferencias(){
 carregarPreferencias();
 if(window.matchMedia){const mediaTema=window.matchMedia("(prefers-color-scheme: dark)");mediaTema.addEventListener?.("change",()=>{if((lerPreferencia(APPEARANCE_KEY)||"auto")==="auto")aplicarAparencia();});}
 window.addEventListener("storage",event=>{if(event.key===APPEARANCE_KEY)aplicarAparencia();if(event.key===LANGUAGE_KEY)carregarPreferencias();});
+/* Reaplicar preferências ao retornar à página pelo histórico/cache do navegador. */
+window.addEventListener("pageshow",()=>carregarPreferencias());
+window.addEventListener("focus",()=>carregarPreferencias());
 
 const API="https://mnbwfmqgaejhfkghqsop.supabase.co/functions/v1/smart-api";
 const SESSION_KEY="ic_session_id";
