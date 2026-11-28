@@ -285,6 +285,8 @@ body[data-theme="light"] .profile-box input{background:#f7f9fc;color:#1c2939;bor
 
 const APPEARANCE_KEY="ic_appearance";
 const LANGUAGE_KEY="ic_language";
+function lerPreferencia(chave,padrao=null){try{return window.localStorage.getItem(chave)??padrao;}catch{return padrao;}}
+function salvarPreferencia(chave,valor){try{window.localStorage.setItem(chave,valor);}catch{}}
 const appearanceSelect=document.getElementById("appearance-mode");
 const languageSelect=document.getElementById("language-mode");
 function alternarConfiguracoes(){
@@ -302,15 +304,17 @@ document.addEventListener("click",event=>{
  }
 });
 function aplicarAparencia(){
- const saved=localStorage.getItem(APPEARANCE_KEY)||"auto";
- const resolved=saved==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):saved;
+ const saved=lerPreferencia(APPEARANCE_KEY)||"auto";
+ const resolved=saved==="auto"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):saved;
  document.body.dataset.theme=resolved;
  if(appearanceSelect)appearanceSelect.value=saved;
 }
-function alterarAparencia(value){localStorage.setItem(APPEARANCE_KEY,value);aplicarAparencia();}
-function textoIdioma(pt,en,es){const l=localStorage.getItem(LANGUAGE_KEY)||"pt-BR";return l==="en"?en:l==="es"?es:pt;}
+function alterarAparencia(value){salvarPreferencia(APPEARANCE_KEY,value);aplicarAparencia();}
+function textoIdioma(pt,en,es){const l=lerPreferencia(LANGUAGE_KEY)||"pt-BR";return l==="en"?en:l==="es"?es:pt;}
 function alterarIdioma(value){
- localStorage.setItem(LANGUAGE_KEY,value);document.documentElement.lang=value;
+ value=["pt-BR","en","es"].includes(value)?value:"pt-BR";
+ salvarPreferencia(LANGUAGE_KEY,value);document.documentElement.lang=value;
+ if(languageSelect)languageSelect.value=value;
  const tr={
  "Configurações":["Configuración","Settings"],"Aparência (tema)":["Apariencia (tema)","Appearance (theme)"],"Linguagem":["Idioma","Language"],"Automático (celular)":["Automático (dispositivo)","Automatic (device)"],"Claro":["Claro","Light"],"Escuro":["Oscuro","Dark"],
  "Comunidade":["Comunidad","Community"],"Assistente":["Asistente","Assistant"],"Entrar / Criar perfil":["Entrar / Crear perfil","Log in / Create profile"],"Feed":["Publicaciones","Feed"],"Explorar":["Explorar","Explore"],"Temas":["Temas","Topics"],"Criar publicação":["Crear publicación","Create post"],"Meu assistente":["Mi asistente","My assistant"],"Compartilhar ideia":["Compartir idea","Share an idea"],"Um espaço para construir":["Un espacio para construir","A space to build"],"Como participar":["Cómo participar","How to participate"],"Várias ideias. Uma construção coletiva.":["Muchas ideas. Una construcción colectiva.","Many ideas. One collective creation."],"ESPAÇO ABERTO":["ESPACIO ABIERTO","OPEN SPACE"],"Explore possibilidades":["Explora posibilidades","Explore possibilities"],"Escolha um tema para começar":["Elige un tema para comenzar","Choose a topic to get started"],"Buscar publicações...":["Buscar publicaciones...","Search posts..."],"Buscar na comunidade":["Buscar en la comunidad","Search the community"],"Ideias":["Ideas","Ideas"],"Novas possibilidades":["Nuevas posibilidades","New possibilities"],"Projetos":["Proyectos","Projects"],"Em desenvolvimento":["En desarrollo","In development"],"Conquistas":["Logros","Achievements"],"Resultados e aprendizados":["Resultados y aprendizajes","Results and lessons"],"Colaboração":["Colaboración","Collaboration"],"Veja contribuições abertas":["Descubre contribuciones abiertas","See open contributions"],"Entre no seu perfil para publicar com seu nome.":["Entra en tu perfil para publicar con tu nombre.","Log in to publish under your name."],"Dê um título à sua publicação":["Pon un título a tu publicación","Give your post a title"],"O que você está pensando ou construindo? Compartilhe com a comunidade...":["¿Qué estás pensando o construyendo? Compártelo con la comunidad...","What are you thinking about or building? Share it with the community..."],"Tipo":["Tipo","Type"],"Público":["Público","Public"],"Publicar ↗":["Publicar ↗","Publish ↗"],"Confirmo que esta publicação ficará visível publicamente.":["Confirmo que esta publicación será visible públicamente.","I confirm this post will be publicly visible."],"Publicações da comunidade":["Publicaciones de la comunidad","Community posts"],"Atualizar ↻":["Actualizar ↻","Refresh ↻"],"Carregando publicações...":["Cargando publicaciones...","Loading posts..."],"Em destaque":["Destacados","Featured"],"Como funciona":["Cómo funciona","How it works"],"1. Compartilhe":["1. Comparte","1. Share"],"Publique uma ideia, um projeto ou uma conquista.":["Publica una idea, un proyecto o un logro.","Post an idea, a project, or an achievement."],"2. Acompanhe":["2. Sigue","2. Follow"],"Siga publicações que despertam seu interesse.":["Sigue publicaciones que despierten tu interés.","Follow posts that interest you."],"3. Colabore":["3. Colabora","3. Collaborate"],"Contribua com respeito e ajude boas ideias a evoluir.":["Contribuye con respeto y ayuda a que las buenas ideas evolucionen.","Contribute respectfully and help good ideas grow."],"Voltar ao assistente coletivo →":["Volver al asistente colectivo →","Back to the collective assistant →"],"Conhecimento compartilhado. Oportunidades construídas.":["Conocimiento compartido. Oportunidades construidas.","Shared knowledge. Opportunities built together."],"Voltar à página principal":["Volver a la página principal","Back to the home page"],"Seu perfil na comunidade":["Tu perfil en la comunidad","Your community profile"],"Nome de usuário":["Nombre de usuario","Username"],"Senha de 4 dígitos":["Contraseña de 4 dígitos","4-digit PIN"],"Criar perfil":["Crear perfil","Create profile"],"Fechar":["Cerrar","Close"],"Já tem perfil?":["¿Ya tienes un perfil?","Already have a profile?"],"Entrar":["Entrar","Log in"],"Sair do perfil":["Cerrar sesión","Log out"],
@@ -331,12 +335,12 @@ languageSelect?.addEventListener("change",event=>alterarIdioma(event.target.valu
 window.alterarIdioma=alterarIdioma;
 function carregarPreferencias(){
  aplicarAparencia();
- const language=localStorage.getItem(LANGUAGE_KEY)||"pt-BR";
+ const language=lerPreferencia(LANGUAGE_KEY)||"pt-BR";
  if(languageSelect)languageSelect.value=language;
  alterarIdioma(language);
 }
 carregarPreferencias();
-matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if((localStorage.getItem(APPEARANCE_KEY)||"auto")==="auto")aplicarAparencia();});
+if(window.matchMedia){const mediaTema=window.matchMedia("(prefers-color-scheme: dark)");mediaTema.addEventListener?.("change",()=>{if((lerPreferencia(APPEARANCE_KEY)||"auto")==="auto")aplicarAparencia();});}
 window.addEventListener("storage",event=>{if(event.key===APPEARANCE_KEY)aplicarAparencia();if(event.key===LANGUAGE_KEY)carregarPreferencias();});
 
 const API="https://mnbwfmqgaejhfkghqsop.supabase.co/functions/v1/smart-api";
