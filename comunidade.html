@@ -287,7 +287,7 @@ body[data-theme="dark"] .profile-box p,body[data-theme="dark"] .profile-box labe
       <div class="trend"><span class="trend-num">02</span><div class="trend-info"><strong>🚀 Construindo projetos</strong><small>Mostre o que está desenvolvendo</small></div></div>
       <div class="trend"><span class="trend-num">03</span><div class="trend-info"><strong>🤝 Colaboração</strong><small>Encontre pessoas com interesses comuns</small></div></div>
     </section>
-    <section class="panel right-panel" id="diretrizes">
+    <section class="panel right-panel" id="destaques">
       <h2 class="panel-title">Como funciona</h2>
       <div class="community-tip"><strong>1. Compartilhe</strong><p>Publique uma ideia, um projeto ou uma conquista.</p></div>
       <div class="community-tip"><strong>2. Acompanhe</strong><p>Siga publicações que despertam seu interesse.</p></div>
@@ -317,7 +317,8 @@ body[data-theme="dark"] .profile-box p,body[data-theme="dark"] .profile-box labe
 const APPEARANCE_KEY="ic_appearance";
 const LANGUAGE_KEY="ic_language";
 function lerPreferencia(chave,padrao=null){try{return window.localStorage.getItem(chave)??padrao;}catch{return padrao;}}
-function salvarPreferencia(chave,valor){try{window.localStorage.setItem(chave,valor);}catch{}}
+function salvarPreferencia(chave,valor){try{window.localStorage.setItem(chave,valor);return true;}catch{return false;}}
+function removerPreferencia(chave){try{window.localStorage.removeItem(chave);}catch{}}
 const appearanceSelect=document.getElementById("appearance-mode");
 const languageSelect=document.getElementById("language-mode");
 function alternarConfiguracoes(){
@@ -335,8 +336,9 @@ document.addEventListener("click",event=>{
  }
 });
 function aplicarAparencia(){
- const saved=lerPreferencia(APPEARANCE_KEY)||"auto";
- const resolved=saved==="auto"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):saved;
+ const stored=lerPreferencia(APPEARANCE_KEY)||"auto";
+ const saved=["auto","light","dark"].includes(stored)?stored:"auto";
+ const resolved=saved==="auto"?(window.matchMedia?.("(prefers-color-scheme: dark)")?.matches?"dark":"light"):saved;
  document.body.dataset.theme=resolved;
  if(appearanceSelect)appearanceSelect.value=saved;
 }
@@ -379,14 +381,14 @@ window.addEventListener("focus",()=>carregarPreferencias());
 
 const API="https://mnbwfmqgaejhfkghqsop.supabase.co/functions/v1/smart-api";
 const SESSION_KEY="ic_session_id";
-let sessionId=localStorage.getItem(SESSION_KEY);
-if(!sessionId){sessionId=crypto.randomUUID();localStorage.setItem(SESSION_KEY,sessionId);}
+let sessionId=lerPreferencia(SESSION_KEY,"");
+if(!sessionId){sessionId=window.crypto?.randomUUID?.()||("ic-"+Date.now()+"-"+Math.random().toString(36).slice(2));salvarPreferencia(SESSION_KEY,sessionId);}
 const communityFeed=document.getElementById("community-feed");
 const communityStatus=document.getElementById("community-status");
 const ACCOUNT_TOKEN_KEY="ic_community_auth_token";
 const ACCOUNT_NAME_KEY="ic_community_username";
-let accountToken=localStorage.getItem(ACCOUNT_TOKEN_KEY)||"";
-let accountName=localStorage.getItem(ACCOUNT_NAME_KEY)||"";
+let accountToken=lerPreferencia(ACCOUNT_TOKEN_KEY,"")||"";
+let accountName=lerPreferencia(ACCOUNT_NAME_KEY,"")||"";
 let profileMode="register";
 let allCommunityPosts=[];
 let activeTopic="all";
@@ -394,8 +396,8 @@ function abrirPerfil(){document.getElementById("profile-modal").classList.add("o
 function fecharPerfil(){document.getElementById("profile-modal").classList.remove("open");}
 function alternarModoPerfil(){profileMode=profileMode==="register"?"login":"register";document.getElementById("profile-title").textContent=profileMode==="register"?"Criar perfil":"Entrar na comunidade";document.getElementById("profile-submit").textContent=profileMode==="register"?"Criar perfil":"Entrar";document.getElementById("profile-switch-text").textContent=profileMode==="register"?"Já tem perfil?":"Ainda não tem perfil?";document.getElementById("profile-switch").textContent=profileMode==="register"?"Entrar":"Criar perfil";document.getElementById("profile-message").textContent="";}
 function atualizarPerfilUI(){const trigger=document.getElementById("profile-trigger");trigger.textContent=accountName?"@"+accountName:"Entrar / Criar perfil";trigger.classList.toggle("logged",!!accountName);document.getElementById("community-author-label").textContent=accountName?"Publicando como @"+accountName:"Entre no seu perfil para publicar com seu nome.";document.getElementById("profile-logged-actions").hidden=!accountName;document.getElementById("profile-form").hidden=!!accountName;document.querySelector(".profile-switch").hidden=!!accountName;document.getElementById("profile-title").textContent=accountName?"Perfil conectado":"Seu perfil na comunidade";document.querySelector(".profile-box p").textContent=accountName?"Você está conectado à comunidade.":"Crie seu acesso usando apenas um nome de usuário e uma senha numérica de 4 dígitos. Não é necessário e-mail ou telefone.";}
-async function enviarPerfil(event){event.preventDefault();const button=document.getElementById("profile-submit");const message=document.getElementById("profile-message");button.disabled=true;message.textContent=profileMode==="register"?"Criando perfil...":"Verificando acesso...";try{const username=document.getElementById("profile-username").value.trim();const pin=document.getElementById("profile-pin").value;const result=await requisicaoComunidade(profileMode==="register"?"community_register":"community_login",{username,pin});accountToken=result.token;accountName=result.username;localStorage.setItem(ACCOUNT_TOKEN_KEY,accountToken);localStorage.setItem(ACCOUNT_NAME_KEY,accountName);document.getElementById("profile-pin").value="";message.textContent=result.message;atualizarPerfilUI();await carregarComunidade();setTimeout(fecharPerfil,650);}catch(error){message.textContent=error.message;}finally{button.disabled=false;}}
-function sairPerfil(){accountToken="";accountName="";localStorage.removeItem(ACCOUNT_TOKEN_KEY);localStorage.removeItem(ACCOUNT_NAME_KEY);atualizarPerfilUI();fecharPerfil();}
+async function enviarPerfil(event){event.preventDefault();const button=document.getElementById("profile-submit");const message=document.getElementById("profile-message");button.disabled=true;message.textContent=profileMode==="register"?"Criando perfil...":"Verificando acesso...";try{const username=document.getElementById("profile-username").value.trim();const pin=document.getElementById("profile-pin").value;const result=await requisicaoComunidade(profileMode==="register"?"community_register":"community_login",{username,pin});accountToken=result.token;accountName=result.username;salvarPreferencia(ACCOUNT_TOKEN_KEY,accountToken);salvarPreferencia(ACCOUNT_NAME_KEY,accountName);document.getElementById("profile-pin").value="";message.textContent=result.message;atualizarPerfilUI();await carregarComunidade();setTimeout(fecharPerfil,650);}catch(error){message.textContent=error.message;}finally{button.disabled=false;}}
+function sairPerfil(){accountToken="";accountName="";removerPreferencia(ACCOUNT_TOKEN_KEY);removerPreferencia(ACCOUNT_NAME_KEY);atualizarPerfilUI();fecharPerfil();}
 function filtrarComunidade(){const q=(document.getElementById("community-search")?.value||"").trim().toLocaleLowerCase("pt-BR");const posts=allCommunityPosts.filter(p=>(activeTopic==="all"||p.post_type===activeTopic)&&(!q||[p.title,p.body,p.author_name].some(v=>(v||"").toLocaleLowerCase("pt-BR").includes(q))));renderizarPublicacoes(posts);}
 function selecionarTema(topic,button){activeTopic=topic;document.querySelectorAll(".topic").forEach(el=>el.classList.toggle("selected",el===button));filtrarComunidade();document.getElementById("feed").scrollIntoView({behavior:"smooth",block:"start"});}
 async function requisicaoComunidade(action,extra={}){
