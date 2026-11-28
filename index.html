@@ -77,6 +77,8 @@ body[data-theme="light"] .nav-item.create .icon{background:#202127;color:#fff}
    frame.src=routes[target];
   }else if(view==="profile"){
    openProfile();
+  }else{
+   try{const win=frame.contentWindow;if(typeof win.fecharPerfil==="function")win.fecharPerfil();}catch{}
   }
  }
  function openProfile(){
