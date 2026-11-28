@@ -147,6 +147,28 @@ body[data-theme="light"] .settings-panel h3{color:#1c2939}
 body[data-theme="light"] .settings-field select{background:#f7f9fc;color:#1c2939;border-color:#cbd6e3}
 @media(max-width:700px){.settings-wrap{right:12px;top:9px}.settings-button{width:40px;height:40px}.settings-panel{top:48px;right:0;width:min(245px,calc(100vw - 24px))}}
 
+
+.profile-trigger{border:1px solid #294363;background:#10213a;color:#dce9f8;border-radius:9px;padding:9px 13px;font-size:11px;font-weight:750;cursor:pointer;white-space:nowrap}
+.profile-trigger.logged{border-color:#1d624f;color:#8be0b8}
+.profile-modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:18px;background:#020817bb;backdrop-filter:blur(5px)}
+.profile-modal.open{display:grid}
+.profile-box{width:min(420px,100%);padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 22px 70px #0008}
+.profile-box h2{margin:0 0 7px;font-size:19px}.profile-box p{margin:0 0 17px;color:var(--muted);font-size:12px;line-height:1.6}
+.profile-box label{display:block;margin:12px 0 6px;color:var(--muted);font-size:11px;font-weight:700}
+.profile-box input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font-size:14px;outline:none}
+.profile-actions{display:flex;gap:9px;margin-top:17px}.profile-actions button{flex:1}
+.profile-secondary{border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--text);padding:10px;font-size:11px;font-weight:700;cursor:pointer}
+.profile-switch{margin-top:14px;text-align:center;color:var(--muted);font-size:11px}
+.profile-switch button{border:0;background:none;color:#79b9ff;font-weight:800;cursor:pointer}
+.profile-message{min-height:16px;margin-top:10px;color:#83d8f5;font-size:11px}
+.topic{cursor:pointer;text-align:left;color:var(--text);font:inherit}
+.topic.selected{border-color:#5795ff;box-shadow:0 0 0 2px #3478ff33}
+.guidelines{padding:17px}.guidelines h2{margin:0 0 8px;font-size:14px}.guidelines p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+body[data-theme="light"] .profile-trigger{background:#fff;color:#1c2939;border-color:#cbd6e3}
+body[data-theme="light"] .profile-box{background:#fff;border-color:#d5dfeb}
+body[data-theme="light"] .profile-box input{background:#f7f9fc;color:#1c2939;border-color:#cbd6e3}
+@media(max-width:700px){.topbar{grid-template-columns:1fr auto auto;gap:8px}.topnav{padding-right:0}.profile-trigger{padding:8px 9px;font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -156,7 +178,8 @@ body[data-theme="light"] .settings-field select{background:#f7f9fc;color:#1c2939
     <a class="active" href="#feed"><span>⌂</span> Comunidade</a>
     <a href="./"><span>✧</span> Assistente</a>
   </nav>
-  <div class="search-wrap"><input class="search" type="search" placeholder="Compartilhe uma ideia com a comunidade" aria-label="Buscar na comunidade" onkeydown="if(event.key==='Enter'){document.getElementById('community-feed').scrollIntoView({behavior:'smooth'});}" ></div>
+  <div class="search-wrap"><input id="community-search" class="search" type="search" placeholder="Buscar publicações..." aria-label="Buscar na comunidade" oninput="filtrarComunidade()"></div>
+  <button class="profile-trigger" id="profile-trigger" type="button" onclick="abrirPerfil()">Entrar / Criar perfil</button>
 
 <div class="settings-wrap">
   <button class="settings-button" id="settings-toggle" type="button" aria-label="Abrir configurações" aria-expanded="false" onclick="alternarConfiguracoes()"><span></span><span></span><span></span></button>
@@ -191,10 +214,10 @@ body[data-theme="light"] .settings-field select{background:#f7f9fc;color:#1c2939
     <section class="panel discovery" id="descobrir">
       <div class="discovery-head"><h2>Explore possibilidades</h2><span>Escolha um tema para começar</span></div>
       <div class="topic-row" id="temas">
-        <a class="topic" href="#publicar"><span class="topic-icon">💡</span><strong>Ideias</strong><small>Novas possibilidades</small></a>
-        <a class="topic" href="#publicar"><span class="topic-icon">🚀</span><strong>Projetos</strong><small>Em desenvolvimento</small></a>
-        <a class="topic" href="#publicar"><span class="topic-icon">🏆</span><strong>Conquistas</strong><small>Resultados e aprendizados</small></a>
-        <a class="topic" href="#publicar"><span class="topic-icon">🤝</span><strong>Colaboração</strong><small>Construa em conjunto</small></a>
+        <button class="topic" type="button" data-topic="idea" onclick="selecionarTema('idea',this)"><span class="topic-icon">💡</span><strong>Ideias</strong><small>Novas possibilidades</small></button>
+        <button class="topic" type="button" data-topic="project" onclick="selecionarTema('project',this)"><span class="topic-icon">🚀</span><strong>Projetos</strong><small>Em desenvolvimento</small></button>
+        <button class="topic" type="button" data-topic="achievement" onclick="selecionarTema('achievement',this)"><span class="topic-icon">🏆</span><strong>Conquistas</strong><small>Resultados e aprendizados</small></button>
+        <button class="topic" type="button" data-topic="all" onclick="selecionarTema('all',this)"><span class="topic-icon">🤝</span><strong>Colaboração</strong><small>Veja contribuições abertas</small></button>
       </div>
     </section>
     <section class="panel composer" id="publicar">
@@ -202,7 +225,7 @@ body[data-theme="light"] .settings-field select{background:#f7f9fc;color:#1c2939
         <div class="composer-top">
           <div class="avatar" aria-hidden="true">IC</div>
           <div class="composer-fields">
-            <input id="community-author" maxlength="60" placeholder="Como quer aparecer? (opcional)">
+            <div id="community-author-label" style="font-size:12px;color:var(--muted);padding:9px 2px">Entre no seu perfil para publicar com seu nome.</div>
             <input id="community-title" maxlength="100" minlength="5" required placeholder="Dê um título à sua publicação" style="margin-top:9px">
             <textarea id="community-body" maxlength="3000" minlength="20" required placeholder="O que você está pensando ou construindo? Compartilhe com a comunidade..."></textarea>
           </div>
@@ -241,7 +264,22 @@ body[data-theme="light"] .settings-field select{background:#f7f9fc;color:#1c2939
     </section>
   </aside>
 </div>
+<section class="panel guidelines" id="diretrizes"><h2>Como participar</h2><p>Crie seu perfil com um nome de usuário e PIN de 4 dígitos. Compartilhe ideias, projetos e conquistas com respeito. Não publique dados pessoais, senhas ou conteúdo de terceiros sem autorização. As publicações são públicas e podem ser sinalizadas para revisão.</p></section>
 <footer>Inteligência Coletiva © 2026 · Conhecimento compartilhado. Oportunidades construídas.<br><a href="./">Voltar à página principal</a></footer>
+<div class="profile-modal" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+ <div class="profile-box">
+  <h2 id="profile-title">Seu perfil na comunidade</h2>
+  <p>Crie seu acesso usando apenas um nome de usuário e uma senha numérica de 4 dígitos. Não é necessário e-mail ou telefone.</p>
+  <form id="profile-form" onsubmit="enviarPerfil(event)">
+   <label for="profile-username">Nome de usuário</label><input id="profile-username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" required placeholder="Ex.: felipe_01">
+   <label for="profile-pin">Senha de 4 dígitos</label><input id="profile-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="current-password" required placeholder="••••">
+   <div class="profile-actions"><button class="primary" id="profile-submit" type="submit">Criar perfil</button><button class="profile-secondary" type="button" onclick="fecharPerfil()">Fechar</button></div>
+   <div class="profile-message" id="profile-message" role="status" aria-live="polite"></div>
+  </form>
+  <div class="profile-switch"><span id="profile-switch-text">Já tem perfil?</span> <button type="button" id="profile-switch" onclick="alternarModoPerfil()">Entrar</button></div>
+  <div id="profile-logged-actions" hidden><button class="profile-secondary" type="button" onclick="sairPerfil()">Sair do perfil</button></div>
+ </div>
+</div>
 <script>
 
 const APPEARANCE_KEY="ic_appearance";
@@ -301,8 +339,23 @@ let sessionId=localStorage.getItem(SESSION_KEY);
 if(!sessionId){sessionId=crypto.randomUUID();localStorage.setItem(SESSION_KEY,sessionId);}
 const communityFeed=document.getElementById("community-feed");
 const communityStatus=document.getElementById("community-status");
+const ACCOUNT_TOKEN_KEY="ic_community_auth_token";
+const ACCOUNT_NAME_KEY="ic_community_username";
+let accountToken=localStorage.getItem(ACCOUNT_TOKEN_KEY)||"";
+let accountName=localStorage.getItem(ACCOUNT_NAME_KEY)||"";
+let profileMode="register";
+let allCommunityPosts=[];
+let activeTopic="all";
+function abrirPerfil(){document.getElementById("profile-modal").classList.add("open");atualizarPerfilUI();}
+function fecharPerfil(){document.getElementById("profile-modal").classList.remove("open");}
+function alternarModoPerfil(){profileMode=profileMode==="register"?"login":"register";document.getElementById("profile-title").textContent=profileMode==="register"?"Criar perfil":"Entrar na comunidade";document.getElementById("profile-submit").textContent=profileMode==="register"?"Criar perfil":"Entrar";document.getElementById("profile-switch-text").textContent=profileMode==="register"?"Já tem perfil?":"Ainda não tem perfil?";document.getElementById("profile-switch").textContent=profileMode==="register"?"Entrar":"Criar perfil";document.getElementById("profile-message").textContent="";}
+function atualizarPerfilUI(){const trigger=document.getElementById("profile-trigger");trigger.textContent=accountName?"@"+accountName:"Entrar / Criar perfil";trigger.classList.toggle("logged",!!accountName);document.getElementById("community-author-label").textContent=accountName?"Publicando como @"+accountName:"Entre no seu perfil para publicar com seu nome.";document.getElementById("profile-logged-actions").hidden=!accountName;document.getElementById("profile-form").hidden=!!accountName;document.querySelector(".profile-switch").hidden=!!accountName;document.getElementById("profile-title").textContent=accountName?"Perfil conectado":"Seu perfil na comunidade";document.querySelector(".profile-box p").textContent=accountName?"Você está conectado à comunidade.":"Crie seu acesso usando apenas um nome de usuário e uma senha numérica de 4 dígitos. Não é necessário e-mail ou telefone.";}
+async function enviarPerfil(event){event.preventDefault();const button=document.getElementById("profile-submit");const message=document.getElementById("profile-message");button.disabled=true;message.textContent=profileMode==="register"?"Criando perfil...":"Verificando acesso...";try{const username=document.getElementById("profile-username").value.trim();const pin=document.getElementById("profile-pin").value;const result=await requisicaoComunidade(profileMode==="register"?"community_register":"community_login",{username,pin});accountToken=result.token;accountName=result.username;localStorage.setItem(ACCOUNT_TOKEN_KEY,accountToken);localStorage.setItem(ACCOUNT_NAME_KEY,accountName);document.getElementById("profile-pin").value="";message.textContent=result.message;atualizarPerfilUI();await carregarComunidade();setTimeout(fecharPerfil,650);}catch(error){message.textContent=error.message;}finally{button.disabled=false;}}
+function sairPerfil(){accountToken="";accountName="";localStorage.removeItem(ACCOUNT_TOKEN_KEY);localStorage.removeItem(ACCOUNT_NAME_KEY);atualizarPerfilUI();fecharPerfil();}
+function filtrarComunidade(){const q=(document.getElementById("community-search")?.value||"").trim().toLocaleLowerCase("pt-BR");const posts=allCommunityPosts.filter(p=>(activeTopic==="all"||p.post_type===activeTopic)&&(!q||[p.title,p.body,p.author_name].some(v=>(v||"").toLocaleLowerCase("pt-BR").includes(q))));renderizarPublicacoes(posts);}
+function selecionarTema(topic,button){activeTopic=topic;document.querySelectorAll(".topic").forEach(el=>el.classList.toggle("selected",el===button));filtrarComunidade();document.getElementById("feed").scrollIntoView({behavior:"smooth",block:"start"});}
 async function requisicaoComunidade(action,extra={}){
-  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,session_id:sessionId,...extra})});
+  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,session_id:sessionId,auth_token:accountToken,...extra})});
   const data=await response.json();
   if(!response.ok||!data.success)throw new Error(data.error||"Não foi possível concluir a ação.");
   return data;
@@ -340,12 +393,13 @@ function renderizarPublicacoes(posts){
 }
 async function carregarComunidade(){
   communityFeed.innerHTML='<div class="empty">Carregando publicações...</div>';
-  try{const data=await requisicaoComunidade("community_list");renderizarPublicacoes(data.posts||[]);}
+  try{const data=await requisicaoComunidade("community_list");allCommunityPosts=data.posts||[];filtrarComunidade();}
   catch(error){communityFeed.innerHTML="";const box=document.createElement("div");box.className="empty";box.textContent="Não foi possível carregar a comunidade: "+error.message;communityFeed.appendChild(box);}
 }
 async function publicarNaComunidade(event){
   event.preventDefault();
   const button=document.getElementById("community-publish");
+  if(!accountToken){communityStatus.textContent="Entre ou crie seu perfil antes de publicar.";abrirPerfil();return;}
   if(!document.getElementById("community-consent").checked)return;
   button.disabled=true;communityStatus.textContent="Publicando...";
   try{
@@ -353,7 +407,7 @@ async function publicarNaComunidade(event){
       title:document.getElementById("community-title").value,
       body:document.getElementById("community-body").value,
       post_type:document.getElementById("community-type").value,
-      author_name:document.getElementById("community-author").value
+      author_name:accountName
     });
     document.getElementById("community-form").reset();
     communityStatus.textContent=data.message||"Publicação criada.";
@@ -375,6 +429,8 @@ async function compartilharPublicacao(postId){
   try{await navigator.clipboard.writeText(url);communityStatus.textContent="Link da publicação copiado.";}
   catch{communityStatus.textContent="Copie o endereço da página para compartilhar.";}
 }
+atualizarPerfilUI();
+document.getElementById("profile-modal").addEventListener("click",event=>{if(event.target.id==="profile-modal")fecharPerfil();});
 carregarComunidade();
 </script>
 </body>
