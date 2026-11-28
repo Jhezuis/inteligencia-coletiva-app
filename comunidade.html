@@ -393,7 +393,7 @@ let accountName=lerPreferencia(ACCOUNT_NAME_KEY,"")||"";
 let profileMode="register";
 let allCommunityPosts=[];
 let activeTopic="all";
-window.addEventListener("ic-language-change",()=>filtrarComunidade());
+window.addEventListener("ic-language-change",()=>{filtrarComunidade();atualizarPerfilUI();});
 function abrirPerfil(){document.getElementById("profile-modal").classList.add("open");atualizarPerfilUI();}
 function fecharPerfil(){document.getElementById("profile-modal").classList.remove("open");}
 function alternarModoPerfil(){profileMode=profileMode==="register"?"login":"register";document.getElementById("profile-title").textContent=profileMode==="register"?textoIdioma("Criar perfil","Create profile","Crear perfil"):textoIdioma("Entrar na comunidade","Log in to the community","Entrar en la comunidad");document.getElementById("profile-submit").textContent=profileMode==="register"?textoIdioma("Criar perfil","Create profile","Crear perfil"):textoIdioma("Entrar","Log in","Entrar");document.getElementById("profile-switch-text").textContent=profileMode==="register"?textoIdioma("Já tem perfil?","Already have a profile?","¿Ya tienes un perfil?"):textoIdioma("Ainda não tem perfil?","Need to create a profile?","¿Aún no tienes perfil?");document.getElementById("profile-switch").textContent=profileMode==="register"?textoIdioma("Entrar","Log in","Entrar"):textoIdioma("Criar perfil","Create profile","Crear perfil");document.getElementById("profile-message").textContent="";}
