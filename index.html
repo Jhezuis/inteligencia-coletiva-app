@@ -34,6 +34,10 @@ main{width:min(820px,100%);margin:0 auto;padding:25px 17px 18px}
 .user{margin-left:auto;background:linear-gradient(135deg,#145477,#124563);border-color:#3b91b755;border-bottom-right-radius:5px}
 .ai{margin-right:auto;background:#1b2b40;border-color:#30445e;border-bottom-left-radius:5px}
 #status{min-height:20px;padding:0 18px;color:var(--accent2);font-size:12px}
+.response-modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.mode-btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px;border:1px solid #40536c;background:#0e1a2a;color:#d6e5f5;text-align:left;border-radius:12px;font-size:12px;font-weight:750}
+.mode-btn small{color:#9aacc4;font-size:10px;font-weight:500}
+.mode-btn.active{border-color:var(--accent);background:#17364c;box-shadow:0 0 0 2px #55c5f21a}
 .composer{padding:14px 16px 16px;border-top:1px solid var(--line);background:#142238}
 textarea{display:block;width:100%;min-height:82px;max-height:190px;resize:vertical;border:1px solid #354b66;outline:none;border-radius:13px;padding:13px 14px;font:inherit;font-size:14px;line-height:1.5;background:#0c1727;color:var(--text);transition:border-color .2s,box-shadow .2s}
 textarea::placeholder{color:#7f93ac}
@@ -72,6 +76,10 @@ footer{text-align:center;color:#7488a2;font-size:11px;line-height:1.8;padding:22
   </section>
   <div id="status" role="status" aria-live="polite"></div>
   <section class="composer">
+    <div class="response-modes" role="group" aria-label="Tipo de resposta">
+      <button type="button" id="mode-quick" class="mode-btn active" aria-pressed="true" onclick="selecionarModo('quick')">Resposta rápida<small>Até 20 linhas · mais ágil</small></button>
+      <button type="button" id="mode-long" class="mode-btn" aria-pressed="false" onclick="selecionarModo('long')">Resposta longa<small>Até 100 linhas · pesquisa e memória</small></button>
+    </div>
     <textarea id="pergunta" aria-label="Sua mensagem" placeholder="Digite sua ideia ou pergunta..." onkeydown="atalho(event)"></textarea>
     <div class="composer-actions">
       <button id="send" onclick="enviar()">Enviar mensagem ↗</button>
@@ -89,6 +97,14 @@ const statusEl=document.getElementById("status");
 const send=document.getElementById("send");
 let historico=[];
 let ocupado=false;
+let modoResposta="quick";
+function selecionarModo(modo){
+  modoResposta=modo==="long"?"long":"quick";
+  document.getElementById("mode-quick").classList.toggle("active",modoResposta==="quick");
+  document.getElementById("mode-long").classList.toggle("active",modoResposta==="long");
+  document.getElementById("mode-quick").setAttribute("aria-pressed",String(modoResposta==="quick"));
+  document.getElementById("mode-long").setAttribute("aria-pressed",String(modoResposta==="long"));
+}
 const SESSION_KEY="ic_session_id";
 let sessionId=localStorage.getItem(SESSION_KEY);
 if(!sessionId){sessionId=crypto.randomUUID();localStorage.setItem(SESSION_KEY,sessionId);}
@@ -112,7 +128,7 @@ async function enviar(){
   const contexto=historico.slice(-8).map(item=>(item.role==="user"?"Pessoa: ":"Inteligência: ")+item.content).join("\n\n");
   const question=contexto?"CONTEXTO DA CONVERSA ANTERIOR:\n"+contexto+"\n\nNOVA MENSAGEM:\n"+texto:texto;
   try{
-    const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:texto,session_id:sessionId,conversation_context:contexto})});
+    const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:texto,session_id:sessionId,conversation_context:contexto,response_mode:modoResposta})});
     const dados=await resposta.json();
     if(!resposta.ok)throw new Error(dados.error||"Erro ao consultar a inteligência.");
     const resultado=dados.synthesis||dados.answer||dados.responses?.gemini?.answer||dados.responses?.groq?.answer||"Não foi recebida uma resposta válida.";
