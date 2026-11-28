@@ -12,7 +12,7 @@
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 #app{height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
 #view{display:block;width:100%;height:calc(100dvh - var(--nav-height));flex:1;border:0;background:var(--bg)}
-.bottom-nav{height:var(--nav-height);min-height:var(--nav-height);display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:5px max(10px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:#181818;border-top:1px solid #383838;z-index:100}
+.bottom-nav{height:var(--nav-height);min-height:var(--nav-height);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:5px max(10px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:#181818;border-top:1px solid #383838;z-index:100}
 .nav-item{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:transparent;color:#a1a1aa;font-size:10px;font-weight:650;cursor:pointer;border-radius:12px}
 .nav-item .icon{font-size:21px;line-height:1.1}
 .nav-item.active{color:#fff}
@@ -42,7 +42,7 @@ body[data-theme="light"] .nav-item.create .icon{background:#202127;color:#fff}
 (function(){
  const frame=document.getElementById("view");
  const buttons=[...document.querySelectorAll(".nav-item")];
- const routes={home:"./assistente.html",community:"./comunidade.html",studio:"./ic-studio.html"};
+ const routes={home:"./assistente.html",community:"./comunidade.html",studio:"./ic-studio.html",ads:"./anuncios.html"};
  let currentView="home";
  let activeView="home";
  let openProfileAfterLoad=false;
@@ -51,7 +51,7 @@ body[data-theme="light"] .nav-item.create .icon{background:#202127;color:#fff}
  function applyShellPreferences(){
   const lang=language();
   document.documentElement.lang=lang;
-  const labels=lang==="en"?{home:"Home",community:"Community",studio:"Create",profile:"Profile"}:lang==="es"?{home:"Inicio",community:"Comunidad",studio:"Crear",profile:"Perfil"}:{home:"Início",community:"Feed",studio:"Criar",profile:"Perfil"};
+  const labels=lang==="en"?{home:"Home",community:"Community",studio:"Create",ads:"Ads",profile:"Profile"}:lang==="es"?{home:"Inicio",community:"Comunidad",studio:"Crear",ads:"Anuncios",profile:"Perfil"}:{home:"Início",community:"Feed",studio:"Criar",ads:"Anúncios",profile:"Perfil"};
   Object.entries(labels).forEach(([key,value])=>{const el=document.querySelector('[data-label="'+key+'"]');if(el)el.textContent=value;});
   document.body.dataset.theme=appearance()==="light"?"light":"dark";
  }
@@ -104,6 +104,7 @@ body[data-theme="light"] .nav-item.create .icon{background:#202127;color:#fff}
     let next=null;
     if(url.pathname.endsWith("/comunidade.html"))next="community";
     else if(url.pathname.endsWith("/ic-studio.html"))next="studio";
+    else if(url.pathname.endsWith("/anuncios.html"))next="ads";
     else if(url.pathname.endsWith("/assistente.html")||url.pathname.endsWith("/index.html")||url.pathname.endsWith("/"))next="home";
     if(next){event.preventDefault();setView(next);}
    },true);
@@ -117,14 +118,14 @@ body[data-theme="light"] .nav-item.create .icon{background:#202127;color:#fff}
  buttons.forEach(button=>button.addEventListener("click",()=>setView(button.dataset.view)));
  window.addEventListener("popstate",()=>{
   const view=(location.hash||"#home").slice(1);
-  setView(["home","community","studio","profile"].includes(view)?view:"home",false);
+  setView(["home","community","studio","ads","profile"].includes(view)?view:"home",false);
  });
  window.addEventListener("storage",event=>{
   if(event.key==="ic_language"||event.key==="ic_appearance")applyShellPreferences();
  });
  window.addEventListener("pageshow",applyShellPreferences);
  const initial=(location.hash||"#home").slice(1);
- const valid=["home","community","studio","profile"].includes(initial)?initial:"home";
+ const valid=["home","community","studio","ads","profile"].includes(initial)?initial:"home";
  if(valid!=="home")setView(valid,false);else{frame.dataset.view="home";updateNavigation("home");}
  applyShellPreferences();
 })();
