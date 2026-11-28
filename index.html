@@ -71,12 +71,41 @@ body[data-theme="light"] textarea::placeholder{color:#8291a3}
 body[data-theme="light"] #clear{color:#41536a;border-color:#cbd6e3}
 body[data-theme="light"] footer a{color:#176aa5}
 @media(max-width:520px){.appearance-control{margin-top:10px}}
-\n</style>
+
+
+/* Menu de configurações */
+.settings-wrap{position:absolute;right:22px;top:16px;z-index:20}
+.settings-button{width:42px;height:42px;display:grid;place-content:center;gap:5px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer}
+.settings-button span{display:block;width:18px;height:2px;border-radius:2px;background:var(--text)}
+.settings-button:hover{border-color:var(--accent)}
+.settings-panel{position:absolute;right:0;top:50px;width:245px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 16px 45px #0005;display:none;text-align:left}
+.settings-panel.open{display:block}
+.settings-panel h3{margin:0 0 13px;font-size:14px;color:var(--text)}
+.settings-field{display:grid;gap:6px;margin-top:12px}
+.settings-field label{font-size:11px;color:var(--muted);font-weight:650}
+.settings-field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font-size:12px}
+body[data-theme="light"] .settings-button{background:#fff;border-color:#d5dfeb}
+body[data-theme="light"] .settings-button span{background:#25364a}
+body[data-theme="light"] .settings-panel{background:#fff;border-color:#d5dfeb}
+body[data-theme="light"] .settings-panel h3{color:#1c2939}
+body[data-theme="light"] .settings-field select{background:#f7f9fc;color:#1c2939;border-color:#cbd6e3}
+@media(max-width:700px){.settings-wrap{right:12px;top:9px}.settings-button{width:40px;height:40px}}
+
+</style>
 </head>
 <body>
 <header>
   <div class="brand"><div class="logo" aria-hidden="true">🧠</div><h1>Inteligência Coletiva</h1></div>
-  <p>Várias inteligências. Uma construção coletiva.</p>\n  <div class="appearance-control"><label for="appearance-mode">Aparência</label><select id="appearance-mode" onchange="alterarAparencia(this.value)"><option value="auto">Automático</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
+  <p>Várias inteligências. Uma construção coletiva.</p>
+
+<div class="settings-wrap">
+  <button class="settings-button" id="settings-toggle" type="button" aria-label="Abrir configurações" aria-expanded="false" onclick="alternarConfiguracoes()"><span></span><span></span><span></span></button>
+  <section class="settings-panel" id="settings-panel" aria-label="Configurações">
+    <h3>Configurações</h3>
+    <div class="settings-field"><label for="appearance-mode">Aparência (tema)</label><select id="appearance-mode" onchange="alterarAparencia(this.value)"><option value="auto">Automático (celular)</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
+    <div class="settings-field"><label for="language-mode">Linguagem</label><select id="language-mode" onchange="alterarIdioma(this.value)"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option></select></div>
+  </section>
+</div>
 </header>
 <main>
 <section class="intro">
@@ -114,18 +143,57 @@ body[data-theme="light"] footer a{color:#176aa5}
 </main>
 <footer>Inteligência Coletiva © 2026<br>Conhecimento compartilhado. Oportunidades construídas.<br><a href="./comunidade.html">Conheça nossa Comunidade</a></footer>
 <script>
+
 const APPEARANCE_KEY="ic_appearance";
+const LANGUAGE_KEY="ic_language";
 const appearanceSelect=document.getElementById("appearance-mode");
+const languageSelect=document.getElementById("language-mode");
+function alternarConfiguracoes(){
+ const panel=document.getElementById("settings-panel");
+ const button=document.getElementById("settings-toggle");
+ const open=panel.classList.toggle("open");
+ button.setAttribute("aria-expanded",String(open));
+}
+document.addEventListener("click",event=>{
+ const wrap=document.querySelector(".settings-wrap");
+ if(wrap&&!wrap.contains(event.target)){
+  document.getElementById("settings-panel")?.classList.remove("open");
+  document.getElementById("settings-toggle")?.setAttribute("aria-expanded","false");
+ }
+});
 function aplicarAparencia(){
-  const saved=localStorage.getItem(APPEARANCE_KEY)||"auto";
-  const resolved=saved==="auto"?(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):saved;
-  document.body.dataset.theme=resolved;
-  if(appearanceSelect)appearanceSelect.value=saved;
+ const saved=localStorage.getItem(APPEARANCE_KEY)||"auto";
+ const resolved=saved==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):saved;
+ document.body.dataset.theme=resolved;
+ if(appearanceSelect)appearanceSelect.value=saved;
 }
 function alterarAparencia(value){localStorage.setItem(APPEARANCE_KEY,value);aplicarAparencia();}
-aplicarAparencia();
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if((localStorage.getItem(APPEARANCE_KEY)||"auto")==="auto")aplicarAparencia();});
-window.addEventListener("storage",event=>{if(event.key===APPEARANCE_KEY)aplicarAparencia();});
+function alterarIdioma(value){
+ localStorage.setItem(LANGUAGE_KEY,value);
+ document.documentElement.lang=value;
+ const messages={
+  "pt-BR":{settings:"Configurações",theme:"Aparência (tema)",language:"Linguagem",auto:"Automático (celular)",light:"Claro",dark:"Escuro"},
+  "en":{settings:"Settings",theme:"Appearance (theme)",language:"Language",auto:"Automatic (device)",light:"Light",dark:"Dark"},
+  "es":{settings:"Configuración",theme:"Apariencia (tema)",language:"Idioma",auto:"Automático (dispositivo)",light:"Claro",dark:"Oscuro"}
+ };
+ const m=messages[value]||messages["pt-BR"];
+ document.querySelector("#settings-panel h3").textContent=m.settings;
+ document.querySelector('label[for="appearance-mode"]').textContent=m.theme;
+ document.querySelector('label[for="language-mode"]').textContent=m.language;
+ appearanceSelect.options[0].text=m.auto;
+ appearanceSelect.options[1].text=m.light;
+ appearanceSelect.options[2].text=m.dark;
+}
+function carregarPreferencias(){
+ aplicarAparencia();
+ const language=localStorage.getItem(LANGUAGE_KEY)||"pt-BR";
+ if(languageSelect)languageSelect.value=language;
+ alterarIdioma(language);
+}
+carregarPreferencias();
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if((localStorage.getItem(APPEARANCE_KEY)||"auto")==="auto")aplicarAparencia();});
+window.addEventListener("storage",event=>{if(event.key===APPEARANCE_KEY)aplicarAparencia();if(event.key===LANGUAGE_KEY)carregarPreferencias();});
+
 const API="https://mnbwfmqgaejhfkghqsop.supabase.co/functions/v1/smart-api";
 const chat=document.getElementById("chat");
 const pergunta=document.getElementById("pergunta");
