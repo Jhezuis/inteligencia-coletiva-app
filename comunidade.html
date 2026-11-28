@@ -325,8 +325,8 @@ function alterarIdioma(value){
  };
  const n=value==="es"?0:value==="en"?1:-1,tx=x=>{const e=Object.entries(tr).find(([pt,vals])=>pt===x||vals.includes(x));return e?(n<0?e[0]:e[1][n]):x;};
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
- ns.forEach(x=>{const raw=x.nodeValue,t=raw.trim();if(tr[t])x.nodeValue=raw.replace(t,tx(t));});
- ["placeholder","aria-label","title"].forEach(k=>document.querySelectorAll("input,textarea,button,[aria-label]").forEach(e=>{const v=e.getAttribute(k);if(v&&tr[v])e.setAttribute(k,tx(v));}));
+ ns.forEach(x=>{const raw=x.nodeValue,t=raw.trim();const entry=Object.entries(tr).find(([pt,vals])=>pt===t||vals.includes(t));if(entry)x.nodeValue=raw.replace(t,value==="pt-BR"?entry[0]:entry[1][value==="es"?0:1]);});
+ ["placeholder","aria-label","title"].forEach(k=>document.querySelectorAll("input,textarea,button,[aria-label]").forEach(e=>{const v=e.getAttribute(k);if(!v)return;const entry=Object.entries(tr).find(([pt,vals])=>pt===v||vals.includes(v));if(entry)e.setAttribute(k,value==="pt-BR"?entry[0]:entry[1][value==="es"?0:1]);}));
  const o=document.querySelectorAll("#community-type option");if(o.length===3){o[0].textContent="💡 "+tx("Ideias");o[1].textContent="🚀 "+tx("Projetos");o[2].textContent="🏆 "+tx("Conquistas");}
  appearanceSelect.options[0].text=tx("Automático (celular)");appearanceSelect.options[1].text=tx("Claro");appearanceSelect.options[2].text=tx("Escuro");
  document.title=value==="es"?"Comunidad | Inteligencia Colectiva":value==="en"?"Community | Collective Intelligence":"Comunidade | Inteligência Coletiva";
