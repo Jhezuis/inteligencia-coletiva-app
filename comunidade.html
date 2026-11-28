@@ -98,7 +98,36 @@ footer a{color:#8fc7ff}
 @media(max-width:1100px){.layout{grid-template-columns:205px minmax(0,1fr)}.rightcol{grid-column:2;grid-template-columns:1fr 1fr}.topbar{grid-template-columns:205px 1fr}.search-wrap{display:none}}
 @media(max-width:700px){.topbar{height:60px;grid-template-columns:1fr auto;padding:0 14px}.topnav{gap:13px;justify-content:flex-end}.topnav a{font-size:0;gap:0}.topnav a span{font-size:16px}.layout{display:flex;flex-direction:column;padding:13px 10px 25px;gap:12px}.sidebar{width:100%;display:block}.side-menu{display:flex;gap:5px;overflow-x:auto;padding:7px}.side-link{white-space:nowrap;padding:10px;font-size:11px}.side-link .ico{width:auto}.side-link:nth-child(n+5),.side-cta,.side-info{display:none}.center,.rightcol{width:100%}.rightcol{display:grid;grid-template-columns:1fr 1fr}.page-heading h1{font-size:20px}.topic-row{grid-template-columns:repeat(2,minmax(0,1fr))}.topic{min-height:75px}.composer-bottom,.consent,.status{margin-left:0}.composer-bottom{align-items:flex-end}.composer-tools{gap:8px}.right-panel{padding:13px}.panel-title{font-size:12px}}
 @media(max-width:390px){.rightcol{grid-template-columns:1fr}.online-pill{font-size:9px}.composer-bottom{flex-direction:column;align-items:stretch}.composer-bottom .primary{width:100%}}
-</style>
+
+/* Personalização de aparência */
+.appearance-control{display:flex;align-items:center;gap:7px;color:#9eb0c9;font-size:11px}
+.appearance-control select{border:1px solid #294363;border-radius:8px;background:#10213a;color:#dce9f8;padding:7px 25px 7px 9px;font-size:11px}
+body[data-theme="light"]{color-scheme:light;background:#f3f6fb;color:#1c2939}
+body[data-theme="light"] .topbar{background:#fffffff2;border-bottom-color:#dce4ef}
+body[data-theme="light"] .topnav a{color:#52647a}
+body[data-theme="light"] .topnav a.active{color:#1769c2;border-color:#3478ff}
+body[data-theme="light"] .search{background:#f7f9fc;color:#1c2939;border-color:#d2dce8}
+body[data-theme="light"] .side-card,body[data-theme="light"] .panel,body[data-theme="light"] .post{background:#fff;border-color:#dce4ed;box-shadow:0 5px 18px #1d355708}
+body[data-theme="light"] .side-link{color:#52647a}
+body[data-theme="light"] .side-link.active{color:#fff}
+body[data-theme="light"] .side-info p,body[data-theme="light"] .page-heading p,body[data-theme="light"] .discovery-head span,body[data-theme="light"] .topic small,body[data-theme="light"] .post-by small,body[data-theme="light"] .community-tip p,body[data-theme="light"] footer{color:#64748b}
+body[data-theme="light"] .topic{background:linear-gradient(145deg,#f3f7fc,#eaf1f9);border-color:#d7e2ee}
+body[data-theme="light"] .composer-fields input,body[data-theme="light"] .composer-fields textarea,body[data-theme="light"] .composer-fields select,body[data-theme="light"] .composer-tools select{background:#fff;color:#1c2939;border-color:#cbd6e3}
+body[data-theme="light"] .composer-fields input::placeholder,body[data-theme="light"] .composer-fields textarea::placeholder{color:#8291a3}
+body[data-theme="light"] .composer-tools,body[data-theme="light"] .consent{color:#64748b}
+body[data-theme="light"] .post-body{color:#42546a}
+body[data-theme="light"] .post-actions{border-color:#e2e8f0}
+body[data-theme="light"] .post-actions button{color:#52677f}
+body[data-theme="light"] .post-avatar{background:#e2efff;color:#205a9d}
+body[data-theme="light"] .tag{background:#e8f2ff;border-color:#cbdff8;color:#245d9c}
+body[data-theme="light"] .right-panel .trend,body[data-theme="light"] .community-tip{border-color:#e2e8f0}
+body[data-theme="light"] .trend-info small,body[data-theme="light"] .trend-num{color:#718096}
+body[data-theme="light"] .empty{background:#fff;border-color:#cbd6e3;color:#64748b}
+body[data-theme="light"] .feed-head button,body[data-theme="light"] .refresh{background:#f7f9fc;border-color:#cbd6e3;color:#42546a}
+body[data-theme="light"] .appearance-control{color:#52647a}
+body[data-theme="light"] .appearance-control select{background:#fff;color:#1c2939;border-color:#cbd6e3}
+body[data-theme="light"] .right-link,body[data-theme="light"] .side-info a,body[data-theme="light"] footer a{color:#1769b2}
+\n</style>
 </head>
 <body>
 <header class="topbar">
