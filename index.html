@@ -195,8 +195,9 @@ document.addEventListener("click",event=>{
  }
 });
 function aplicarAparencia(){
- const saved=lerPreferencia(APPEARANCE_KEY)||"auto";
- const resolved=saved==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):saved;
+ const stored=lerPreferencia(APPEARANCE_KEY)||"auto";
+ const saved=["auto","light","dark"].includes(stored)?stored:"auto";
+ const resolved=saved==="auto"?(window.matchMedia?.("(prefers-color-scheme: dark)")?.matches?"dark":"light"):saved;
  document.body.dataset.theme=resolved;
  if(appearanceSelect)appearanceSelect.value=saved;
 }
@@ -288,6 +289,8 @@ let modoResposta="quick";
 carregarPreferencias();
 if(window.matchMedia){const mediaTema=window.matchMedia("(prefers-color-scheme: dark)");mediaTema.addEventListener?.("change",()=>{if((lerPreferencia(APPEARANCE_KEY)||"auto")==="auto")aplicarAparencia();});}
 window.addEventListener("storage",event=>{if(event.key===APPEARANCE_KEY)aplicarAparencia();if(event.key===LANGUAGE_KEY)carregarPreferencias();});
+window.addEventListener("pageshow",()=>carregarPreferencias());
+window.addEventListener("focus",()=>carregarPreferencias());
 function selecionarModo(modo){
   modoResposta=modo==="long"?"long":"quick";
 }
