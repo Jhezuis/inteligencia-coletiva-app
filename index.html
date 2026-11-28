@@ -227,6 +227,11 @@ function alterarIdioma(value){
  const footer=document.querySelector("footer");
  if(footer.childNodes[2])footer.childNodes[2].textContent=m.footer;
  const community=footer.querySelector("a");if(community)community.textContent=m.community;
+ document.title=value==="en"?"Collective Intelligence":value==="es"?"Inteligencia Colectiva":"Inteligência Coletiva";
+ document.querySelector(".brand .logo").setAttribute("aria-label",value==="en"?"Collective Intelligence":value==="es"?"Inteligencia Colectiva":"Inteligência Coletiva");
+ document.getElementById("settings-toggle").setAttribute("aria-label",value==="en"?"Open settings":value==="es"?"Abrir configuración":"Abrir configurações");
+ document.getElementById("chat").setAttribute("aria-label",value==="en"?"Conversation with Collective Intelligence":value==="es"?"Conversación con Inteligencia Colectiva":"Conversa com a Inteligência Coletiva");
+ document.getElementById("status").textContent="";
  window.currentTranslations=m;
 }
 function carregarPreferencias(){
