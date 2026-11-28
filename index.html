@@ -49,37 +49,6 @@ button{border:0;border-radius:11px;cursor:pointer;transition:transform .18s,back
 button:active{transform:scale(.98)}
 button:disabled{opacity:.55;cursor:not-allowed}
 footer{text-align:center;color:#7488a2;font-size:11px;line-height:1.8;padding:22px 12px 28px}
-.section-tabs{display:flex;gap:8px;margin:0 0 14px;padding:5px;border:1px solid var(--line);border-radius:14px;background:#101b2b}
-.section-tabs button{flex:1;padding:11px 14px;background:transparent;color:var(--muted);font-size:13px;font-weight:700}
-.section-tabs button.active{background:#1b344d;color:#e7f5ff;border:1px solid #49627e}
-.community-panel{border:1px solid var(--line);border-radius:20px;background:#101b2b;padding:17px;box-shadow:0 18px 45px #0002}
-.community-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
-.community-heading h2{margin:0;font-size:21px;letter-spacing:-.5px}
-.community-heading p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
-.community-refresh{padding:9px 12px;border:1px solid #40536c;background:transparent;color:#c0cee0;font-size:12px;white-space:nowrap}
-.community-form{display:grid;gap:10px;padding:14px;border:1px solid #30445e;border-radius:15px;background:#142238;margin-bottom:16px}
-.community-form-title{font-size:13px;font-weight:750}
-.community-form input,.community-form textarea,.community-form select{width:100%;border:1px solid #354b66;outline:none;border-radius:10px;padding:11px 12px;font:inherit;font-size:13px;background:#0c1727;color:var(--text)}
-.community-form input:focus,.community-form textarea:focus,.community-form select:focus{border-color:var(--accent)}
-.community-form textarea{min-height:95px;resize:vertical}
-.community-form-row{display:grid;grid-template-columns:1fr 150px;gap:9px}
-.community-consent{display:flex;align-items:flex-start;gap:8px;color:#aebfd3;font-size:11px;line-height:1.45}
-.community-consent input{width:auto;margin:1px 0 0;accent-color:var(--accent)}
-.community-publish{padding:12px;background:linear-gradient(100deg,#55c5f2,#82d9f4);color:#092033;font-size:13px;font-weight:800}
-.community-status{min-height:16px;margin:0;color:var(--accent2);font-size:12px}
-.community-feed{display:grid;gap:11px}
-.community-empty{padding:22px 14px;text-align:center;color:var(--muted);border:1px dashed #40536c;border-radius:13px;font-size:13px;line-height:1.6}
-.community-post{padding:15px;border:1px solid #30445e;border-radius:15px;background:#17263b}
-.community-post-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;color:#91a7c0;font-size:11px;margin-bottom:9px}
-.community-tag{padding:4px 8px;border:1px solid #45617d;border-radius:99px;color:#aee7fb;font-weight:700}
-.community-post h3{margin:0 0 8px;font-size:16px;line-height:1.35}
-.community-post-body{margin:0;color:#c4d2e3;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
-.community-post-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
-.community-post-actions button{padding:8px 11px;border:1px solid #40536c;background:#112137;color:#c7d7e9;font-size:11px}
-.community-post-actions button.following{border-color:#55c5f2;color:#8be0f8;background:#12344a}
-[hidden]{display:none!important}
-@media(max-width:520px){.community-panel{padding:12px}.community-form-row{grid-template-columns:1fr}.community-heading h2{font-size:19px}.community-post{padding:13px}}
-
 @media(max-width:520px){main{padding:17px 12px}.intro{padding:21px 18px;border-radius:18px}.suggestions{gap:7px}.suggestions button{font-size:11px;padding:9px 11px}#chat{padding:12px;min-height:230px}.message{max-width:94%;font-size:13px}.composer{padding:12px}.chat-head small{font-size:10px}}
 </style>
 </head>
@@ -99,10 +68,6 @@ footer{text-align:center;color:#7488a2;font-size:11px;line-height:1.8;padding:22
     <button onclick="sugerir('Crie um plano para conseguir minha primeira renda pela internet.')">Renda online</button>
   </div>
 </section>
-<nav class="section-tabs" aria-label="Áreas da Inteligência Coletiva">
-  <button id="tab-assistant" class="active" type="button" onclick="mostrarArea('assistant')">Assistente</button>
-  <button id="tab-community" type="button" onclick="mostrarArea('community')">Comunidade</button>
-</nav>
 <section id="assistant-panel">
 <section class="chat-shell" aria-label="Conversa com a Inteligência Coletiva">
   <div class="chat-head"><span class="status-dot"></span><strong>Assistente coletivo</strong><small>Pronto para construir com você</small></div>
@@ -125,29 +90,8 @@ footer{text-align:center;color:#7488a2;font-size:11px;line-height:1.8;padding:22
   </section>
 </section>
 </section>
-<section id="community-panel" class="community-panel" hidden>
-  <div class="community-heading">
-    <div><h2>Comunidade</h2><p>Compartilhe ideias, projetos e conquistas. Aprenda com o que outras pessoas estão construindo.</p></div>
-    <button class="community-refresh" type="button" onclick="carregarComunidade()">Atualizar ↻</button>
-  </div>
-  <form id="community-form" class="community-form" onsubmit="publicarNaComunidade(event)">
-    <div class="community-form-title">Compartilhe sua contribuição</div>
-    <input id="community-author" maxlength="60" placeholder="Como quer aparecer? (opcional)">
-    <div class="community-form-row">
-      <input id="community-title" maxlength="100" minlength="5" required placeholder="Título da sua publicação">
-      <select id="community-type" aria-label="Tipo de publicação">
-        <option value="idea">Ideia</option><option value="project">Projeto</option><option value="achievement">Conquista</option>
-      </select>
-    </div>
-    <textarea id="community-body" maxlength="3000" minlength="20" required placeholder="Conte sua ideia, projeto ou aprendizado..."></textarea>
-    <label class="community-consent"><input id="community-consent" type="checkbox" required><span>Entendo que esta publicação ficará visível publicamente para outras pessoas.</span></label>
-    <button id="community-publish" class="community-publish" type="submit">Publicar na comunidade ↗</button>
-    <p id="community-status" class="community-status" role="status" aria-live="polite"></p>
-  </form>
-  <div id="community-feed" class="community-feed" aria-live="polite"><div class="community-empty">Carregue a comunidade para ver as primeiras contribuições.</div></div>
-</section>
 </main>
-<footer>Inteligência Coletiva © 2026<br>Conhecimento compartilhado. Oportunidades construídas.</footer>
+<footer>Inteligência Coletiva © 2026<br>Conhecimento compartilhado. Oportunidades construídas.<br><a href="./comunidade.html">Conheça nossa Comunidade</a></footer>
 <script>
 const API="https://mnbwfmqgaejhfkghqsop.supabase.co/functions/v1/smart-api";
 const chat=document.getElementById("chat");
@@ -202,91 +146,6 @@ function limpar(){
   mensagem("Nova conversa iniciada! Qual oportunidade vamos explorar hoje?","ai");
 }
 
-let comunidadeCarregada=false;
-const communityFeed=document.getElementById("community-feed");
-const communityStatus=document.getElementById("community-status");
-function mostrarArea(area){
-  const comunidade=area==="community";
-  document.getElementById("assistant-panel").hidden=comunidade;
-  document.getElementById("community-panel").hidden=!comunidade;
-  document.getElementById("tab-assistant").classList.toggle("active",!comunidade);
-  document.getElementById("tab-community").classList.toggle("active",comunidade);
-  if(comunidade)carregarComunidade();
-}
-async function requisicaoComunidade(action,extra={}){
-  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,session_id:sessionId,...extra})});
-  const data=await response.json();
-  if(!response.ok||!data.success)throw new Error(data.error||"Não foi possível concluir a ação.");
-  return data;
-}
-function dataPublicacao(value){
-  try{return new Date(value).toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"});}catch{return "";}
-}
-function renderizarPublicacoes(posts){
-  communityFeed.innerHTML="";
-  if(!posts.length){
-    const empty=document.createElement("div");empty.className="community-empty";
-    empty.textContent="A comunidade está começando. Seja uma das primeiras pessoas a compartilhar uma ideia!";
-    communityFeed.appendChild(empty);return;
-  }
-  const labels={idea:"IDEIA",project:"PROJETO",achievement:"CONQUISTA"};
-  posts.forEach(post=>{
-    const card=document.createElement("article");card.className="community-post";card.id="post-"+post.id;
-    const meta=document.createElement("div");meta.className="community-post-meta";
-    const tag=document.createElement("span");tag.className="community-tag";tag.textContent=labels[post.post_type]||"PUBLICAÇÃO";
-    const author=document.createElement("span");author.textContent=post.author_name||"Visitante";
-    const date=document.createElement("span");date.textContent="· "+dataPublicacao(post.created_at);
-    meta.append(tag,author,date);
-    const title=document.createElement("h3");title.textContent=post.title;
-    const body=document.createElement("p");body.className="community-post-body";body.textContent=post.body;
-    const actions=document.createElement("div");actions.className="community-post-actions";
-    const follow=document.createElement("button");follow.type="button";follow.textContent=post.followed?"Acompanhando ✓":"Acompanhar";
-    follow.classList.toggle("following",!!post.followed);
-    follow.addEventListener("click",()=>alternarAcompanhamento(post.id));
-    const share=document.createElement("button");share.type="button";share.textContent="Compartilhar";
-    share.addEventListener("click",()=>compartilharPublicacao(post.id));
-    const report=document.createElement("button");report.type="button";report.textContent="Sinalizar";
-    report.addEventListener("click",()=>sinalizarPublicacao(post.id));
-    actions.append(follow,share,report);card.append(meta,title,body,actions);communityFeed.appendChild(card);
-  });
-}
-async function carregarComunidade(){
-  communityFeed.innerHTML='<div class="community-empty">Carregando publicações...</div>';
-  try{const data=await requisicaoComunidade("community_list");renderizarPublicacoes(data.posts||[]);comunidadeCarregada=true;}
-  catch(error){communityFeed.innerHTML="";const box=document.createElement("div");box.className="community-empty";box.textContent="Não foi possível carregar a comunidade: "+error.message;communityFeed.appendChild(box);}
-}
-async function publicarNaComunidade(event){
-  event.preventDefault();
-  const button=document.getElementById("community-publish");
-  if(!document.getElementById("community-consent").checked)return;
-  button.disabled=true;communityStatus.textContent="Publicando...";
-  try{
-    const data=await requisicaoComunidade("community_create",{
-      title:document.getElementById("community-title").value,
-      body:document.getElementById("community-body").value,
-      post_type:document.getElementById("community-type").value,
-      author_name:document.getElementById("community-author").value
-    });
-    document.getElementById("community-form").reset();
-    communityStatus.textContent=data.message||"Publicação criada.";
-    await carregarComunidade();
-  }catch(error){communityStatus.textContent=error.message;}
-  finally{button.disabled=false;}
-}
-async function alternarAcompanhamento(postId){
-  try{await requisicaoComunidade("community_follow",{post_id:postId});await carregarComunidade();}
-  catch(error){communityStatus.textContent=error.message;}
-}
-async function sinalizarPublicacao(postId){
-  if(!confirm("Deseja sinalizar esta publicação para revisão?"))return;
-  try{const data=await requisicaoComunidade("community_report",{post_id:postId,reason:"Conteúdo inadequado"});communityStatus.textContent=data.message;await carregarComunidade();}
-  catch(error){communityStatus.textContent=error.message;}
-}
-async function compartilharPublicacao(postId){
-  const url=location.origin+location.pathname+"#post-"+postId;
-  try{await navigator.clipboard.writeText(url);communityStatus.textContent="Link da publicação copiado.";}
-  catch{communityStatus.textContent="Copie o endereço da página para compartilhar.";}
-}
 </script>
 </body>
 </html>
