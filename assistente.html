@@ -141,6 +141,32 @@ body[data-theme="light"] .chat-shell,body[data-theme="light"] .chat-head,body[da
 body[data-theme="light"] textarea{background:#f7faff;border-color:#d4e1ed;color:#1b2b3e}
 body[data-theme="light"] .suggestions button{background:#edf8ff;border-color:#cfe5f3;color:#1b4663}
 
+
+/* IC REDESIGN 2026 — assistente */
+:root{--bg:#07111f;--panel:#0d2033;--line:#23435f;--text:#f1f7fc;--muted:#9bb0c4;--accent:#35cafa}
+html,body{min-height:100%;background:radial-gradient(ellipse at 50% -12%,#174263 0%,transparent 46%),#07111f!important;color:#f1f7fc}
+header{position:sticky;top:0;z-index:30;padding:16px clamp(16px,4vw,42px)!important;background:rgba(7,17,31,.88)!important;border-bottom:1px solid #203e59!important;backdrop-filter:blur(22px)}
+header .brand{gap:12px}header .logo{width:42px;height:42px;border-radius:15px}
+header h1{font-size:clamp(18px,3vw,23px);letter-spacing:-.035em}
+main{width:min(900px,100%)!important;padding:28px clamp(14px,4vw,36px) 42px!important;margin:0 auto}
+.intro{padding:clamp(24px,5vw,42px)!important;border-radius:26px!important;background:radial-gradient(circle at 90% 10%,#20c8f444,transparent 32%),linear-gradient(135deg,#123653,#0b1d30 72%)!important;border:1px solid #28516d!important;box-shadow:0 22px 60px #02091488!important}
+.intro h2{font-size:clamp(29px,5vw,46px)!important;line-height:1.08;letter-spacing:-.05em;max-width:700px}
+.intro p{font-size:15px!important;line-height:1.7;color:#b6c9d9!important;max-width:660px}
+.eyebrow{color:#5cddff!important;font-weight:800;letter-spacing:.12em}
+.suggestions{gap:9px!important}.suggestions button{border:1px solid #315a76!important;background:#102d46!important;border-radius:999px!important;padding:10px 15px!important;color:#dff6ff!important}
+.chat-shell{margin-top:22px!important;border-radius:24px!important;overflow:hidden;background:#0b1d30!important;border:1px solid #24445f!important;box-shadow:0 22px 60px #02091488!important}
+.chat-head{padding:17px 20px!important;background:#102941!important;border-bottom:1px solid #24445f!important}
+#chat{padding:20px!important;min-height:250px!important;max-height:54vh;overflow:auto}
+.message{border-radius:18px!important;padding:14px 17px!important;line-height:1.55!important}
+.message.ai{background:#15334d!important;border:1px solid #28516d!important}
+.message.user{background:linear-gradient(120deg,#0e78ae,#1769bd)!important}
+.composer{padding:14px!important;background:#10253a!important;border-top:1px solid #24445f!important}
+textarea{min-height:90px;border-radius:16px!important;background:#081a2b!important;border:1px solid #31516f!important;padding:14px!important}
+#send{border-radius:13px!important;background:linear-gradient(110deg,#31d0f2,#207be1)!important;color:#04192a!important;font-weight:800}
+#clear{border-radius:13px!important}
+footer{color:#8ea6ba!important;padding:20px}
+@media(max-width:600px){header{padding:12px 14px!important}main{padding:16px 11px 28px!important}.intro{border-radius:20px!important;padding:23px 19px!important}.intro h2{font-size:30px!important}.chat-shell{border-radius:19px!important}#chat{min-height:220px;padding:14px!important}}
+
 </style>
 </head>
 <body>
