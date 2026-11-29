@@ -567,6 +567,31 @@ body[data-theme="light"] .topic{background:linear-gradient(145deg,#e8f7ff,#f7fbf
 body[data-theme="light"] .side-link.active{color:#fff}
 @media(max-width:760px){.topbar{padding:0 14px;grid-template-columns:1fr auto;gap:10px}.topnav{display:none}.layout{padding:14px 11px 30px;grid-template-columns:minmax(0,1fr)}.sidebar,.rightcol{display:none}}
 
+
+/* IC REDESIGN 2026 — comunidade/feed */
+:root{--bg:#07111f;--panel:#0e2033;--panel2:#102941;--line:#203e59;--text:#f1f7fc;--muted:#9bb0c4;--accent:#37cafa}
+html{background:#07111f}
+body{background:radial-gradient(ellipse at 50% -20%,#153b5b 0%,transparent 48%),#07111f!important;color:#f1f7fc}
+.topbar{position:sticky;top:0;z-index:80;min-height:68px;padding:10px clamp(14px,3vw,34px);display:flex;align-items:center;gap:22px;background:rgba(7,17,31,.9)!important;border-bottom:1px solid #203e59!important;backdrop-filter:blur(22px)}
+.brand{font-weight:850;letter-spacing:.035em;font-size:14px;white-space:nowrap}.brand-mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center}
+.topnav{gap:8px}.topnav a{padding:11px 14px;border-radius:13px;border:1px solid transparent;font-weight:650}.topnav a.active{background:#123653;color:#5bdcff;border-color:#245a79}
+.profile-trigger{margin-left:auto;border-radius:999px!important;padding:11px 17px!important;background:linear-gradient(120deg,#1abce9,#2479df)!important;color:#04192a!important;font-weight:800!important;border:0!important}
+.layout{width:min(1380px,100%);margin:0 auto;padding:26px clamp(14px,3vw,34px) 60px;gap:24px;grid-template-columns:245px minmax(0,700px) 280px;align-items:start}
+.side-card,.panel,.post,.empty{background:linear-gradient(155deg,#102941,#0b1c2e)!important;border:1px solid #203e59!important;border-radius:20px!important;box-shadow:0 16px 42px #02091455!important}
+.side-card{padding:18px}.side-link{padding:12px 14px;font-weight:650}.side-link.active{background:linear-gradient(100deg,#0b679b,#124d83)!important;color:white!important}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 20px}.page-heading h1{font-size:clamp(25px,4vw,34px);letter-spacing:-.04em}.page-heading p{color:#9bb0c4}
+.ic-official-profile{border:1px solid #24506c!important;border-radius:22px!important;background:linear-gradient(130deg,#123653,#0c2034 70%)!important;box-shadow:0 18px 42px #02091466!important;overflow:hidden}
+.ic-profile-head{padding:22px!important}.ic-profile-avatar{width:64px!important;height:64px!important;border-radius:20px!important;background:linear-gradient(145deg,#23c7ed,#1769bb)!important}
+.post{padding:20px!important;margin-bottom:18px!important;transition:transform .2s,border-color .2s}.post:hover{transform:translateY(-2px);border-color:#34739a!important}
+.post-avatar,.avatar{width:42px;height:42px;border-radius:15px!important}
+button,.primary,.side-cta{border-radius:13px!important;font-weight:750}
+.primary,.side-cta{background:linear-gradient(110deg,#27c8ed,#1979df)!important;color:#04192a!important;border:0!important}
+.search,.composer-fields input,.composer-fields textarea,.composer-fields select{border-radius:13px!important;background:#091a2b!important;border:1px solid #294760!important;color:#f1f7fc!important;padding:12px 14px}
+.topic{border-radius:999px!important;padding:9px 14px!important}
+.settings-panel{background:#0d2237!important;border:1px solid #294760!important;border-radius:18px!important;box-shadow:0 18px 45px #0008!important}
+@media(max-width:1050px){.layout{grid-template-columns:210px minmax(0,1fr)}.rightcol{display:none}}
+@media(max-width:760px){.topbar{min-height:60px;padding:8px 12px;gap:8px}.brand{font-size:11px}.brand-mark{width:32px;height:32px}.profile-trigger{font-size:11px!important;padding:9px 11px!important}.layout{display:block;padding:14px 11px 28px}.center{width:100%;min-width:0}.page-heading{margin:8px 2px 15px}.page-heading h1{font-size:26px}.ic-profile-head{padding:16px!important}.ic-profile-avatar{width:52px!important;height:52px!important}.post{padding:15px!important;border-radius:17px!important}.sidebar{display:none}}
+
 </style>
 </head>
 <body>
