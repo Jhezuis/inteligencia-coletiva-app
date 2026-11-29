@@ -787,6 +787,7 @@ let accountToken=lerPreferencia(ACCOUNT_TOKEN_KEY,"")||"";
 let accountName=lerPreferencia(ACCOUNT_NAME_KEY,"")||"";
 let profileMode="register";
 let allCommunityPosts=[];
+let profilePostCount=0;
 let activeTopic="all";
 let mostrarSomenteMeuPerfil=false;
 window.addEventListener("ic-language-change",()=>{filtrarComunidade();atualizarPerfilUI();});
@@ -810,7 +811,7 @@ async function enviarPerfil(event){event.preventDefault();const button=document.
 function sairPerfil(){accountToken="";accountName="";mostrarSomenteMeuPerfil=false;removerPreferencia(ACCOUNT_TOKEN_KEY);removerPreferencia(ACCOUNT_NAME_KEY);atualizarPerfilUI();fecharPerfil();filtrarComunidade();}
 function abrirMeuPerfil(){if(!accountToken||!accountName){abrirPerfil();return;}mostrarSomenteMeuPerfil=true;activeTopic="all";document.querySelectorAll(".topic").forEach(el=>el.classList.toggle("selected",el.dataset.topic==="all"));fecharPerfil();filtrarComunidade();document.getElementById("feed").scrollIntoView({behavior:"smooth",block:"start"});}
 function voltarAoFeed(){mostrarSomenteMeuPerfil=false;filtrarComunidade();}
-function filtrarComunidade(){const q=(document.getElementById("community-search")?.value||"").trim().toLocaleLowerCase("pt-BR");const posts=allCommunityPosts.filter(p=>(!mostrarSomenteMeuPerfil||String(p.author_name||"").trim().toLocaleLowerCase("pt-BR")===String(accountName||"").trim().toLocaleLowerCase("pt-BR"))&&(activeTopic==="all"||p.post_type===activeTopic)&&(!q||[p.title,p.body,p.author_name].some(v=>(v||"").toLocaleLowerCase("pt-BR").includes(q))));document.getElementById("feed-heading").textContent=mostrarSomenteMeuPerfil?textoIdioma("Meu perfil · Publicações","My profile · Posts","Mi perfil · Publicaciones"):textoIdioma("Publicações da comunidade","Community posts","Publicaciones de la comunidad");document.getElementById("profile-feed-back").hidden=!mostrarSomenteMeuPerfil;renderizarPublicacoes(posts);}
+function filtrarComunidade(){const q=(document.getElementById("community-search")?.value||"").trim().toLocaleLowerCase("pt-BR");const posts=allCommunityPosts.filter(p=>(!mostrarSomenteMeuPerfil||String(p.author_name||"").trim().toLocaleLowerCase("pt-BR")===String(accountName||"").trim().toLocaleLowerCase("pt-BR"))&&(activeTopic==="all"||p.post_type===activeTopic)&&(!q||[p.title,p.body,p.author_name].some(v=>(v||"").toLocaleLowerCase("pt-BR").includes(q))));document.getElementById("feed-heading").textContent=mostrarSomenteMeuPerfil?textoIdioma("Meu perfil · Publicações","My profile · Posts","Mi perfil · Publicaciones")+" ("+profilePostCount+")":textoIdioma("Publicações da comunidade","Community posts","Publicaciones de la comunidad");document.getElementById("profile-feed-back").hidden=!mostrarSomenteMeuPerfil;renderizarPublicacoes(posts);}
 function selecionarTema(topic,button){activeTopic=topic;document.querySelectorAll(".topic").forEach(el=>el.classList.toggle("selected",el===button));filtrarComunidade();document.getElementById("feed").scrollIntoView({behavior:"smooth",block:"start"});}
 async function requisicaoComunidade(action,extra={}){
   const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,session_id:sessionId,auth_token:accountToken,...extra})});
@@ -857,7 +858,7 @@ function renderizarPublicacoes(posts){
 }
 async function carregarComunidade(){
   communityFeed.innerHTML='<div class="empty">Carregando publicações...</div>';
-  try{const data=await requisicaoComunidade("community_list");allCommunityPosts=data.posts||[];filtrarComunidade();}
+  try{const data=await requisicaoComunidade("community_list");allCommunityPosts=data.posts||[];profilePostCount=Number.isFinite(Number(data.profile_post_count))?Number(data.profile_post_count):0;filtrarComunidade();}
   catch(error){communityFeed.innerHTML="";const box=document.createElement("div");box.className="empty";box.textContent="Não foi possível carregar a comunidade: "+error.message;communityFeed.appendChild(box);}
 }
 async function publicarNaComunidade(event){
