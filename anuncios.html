@@ -32,6 +32,23 @@ body[data-theme="light"]{background:#f2f7fc;color:#1b2b3e}
 body[data-theme="light"] .hero{background:radial-gradient(circle at 90% 10%,#8bd5ff66,transparent 34%),linear-gradient(135deg,#e2f4ff,#f6faff);border-color:#cbdced}
 body[data-theme="light"] .card,body[data-theme="light"] .step{background:#fff;border-color:#d9e5f0;box-shadow:0 8px 24px #19324b0d}
 
+
+/* IC REDESIGN 2026 — área comercial */
+:root{--bg:#07111f;--line:#23435f;--text:#f1f7fc;--muted:#9bb0c4}
+html,body{min-height:100%;background:radial-gradient(ellipse at 50% -15%,#174263 0%,transparent 48%),#07111f!important;color:#f1f7fc}
+main{width:min(1100px,100%)!important;padding:28px clamp(14px,4vw,36px) 48px!important}
+.hero{padding:clamp(26px,5vw,48px)!important;border-radius:26px!important;background:radial-gradient(circle at 88% 10%,#26c8ef55,transparent 34%),linear-gradient(135deg,#123653,#0b1d30 72%)!important;border:1px solid #28516d!important;box-shadow:0 22px 60px #02091488!important}
+.hero h1{font-size:clamp(30px,5vw,46px)!important;letter-spacing:-.05em;line-height:1.08}
+.hero p{max-width:680px;color:#b6c9d9!important;line-height:1.7}
+.section-head{margin:28px 0 15px!important}
+.grid{gap:16px!important}.card,.step{padding:21px!important;border-radius:20px!important;background:linear-gradient(150deg,#102941,#0b1c2e)!important;border:1px solid #24445f!important;box-shadow:0 16px 38px #02091455!important}
+.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#34739a!important}
+.card-icon{width:48px;height:48px;border-radius:15px!important;background:#123f5d!important;color:#65ddff!important}
+.button{border-radius:13px!important;background:linear-gradient(110deg,#31d0f2,#207be1)!important;color:#04192a!important;font-weight:800!important}
+.button.secondary{background:transparent!important;border:1px solid #315777!important;color:#d8edf9!important}
+.notice{border-radius:18px!important;background:#102941!important;border:1px solid #31516f!important}
+@media(max-width:600px){main{padding:15px 11px 32px!important}.hero{border-radius:20px!important;padding:24px 19px!important}.grid{grid-template-columns:1fr!important}.card,.step{border-radius:17px!important;padding:17px!important}}
+
 </style>
 </head>
 <body><main>
