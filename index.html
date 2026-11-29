@@ -44,6 +44,20 @@ body[data-theme="light"] .nav-item.active{color:#087eaf}
 body[data-theme="light"] .nav-item.create .icon{background:linear-gradient(135deg,#0bb8e8,#168de9);color:white}
 @media(min-width:800px){.bottom-nav{border-radius:20px 20px 0 0}}
 
+
+/* IC REDESIGN 2026 — shell principal */
+:root{--nav-height:82px}
+html,body,#app{background:#07111f!important}
+#app{background:radial-gradient(ellipse at 50% -25%,#153d5e 0%,#0b1b2d 38%,#07111f 78%)!important}
+#view{background:transparent!important}
+.bottom-nav{width:min(100%,760px);margin:0 auto;background:rgba(8,21,36,.94)!important;border:1px solid #24435f!important;border-bottom:0!important;border-radius:24px 24px 0 0!important;box-shadow:0 -14px 44px #020a14aa!important;backdrop-filter:blur(24px);padding:8px max(14px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))!important}
+.nav-item{font-size:11px!important;font-weight:700!important;letter-spacing:.01em;color:#91a9bf!important;border-radius:15px!important}
+.nav-item.active{color:#5cdbff!important;background:linear-gradient(180deg,#153c58aa,#102c43aa)!important}
+.nav-item .icon{font-size:23px!important}
+.nav-item.create .icon{width:42px!important;height:36px!important;border-radius:13px!important;background:linear-gradient(135deg,#4be0ff,#1686ed)!important;color:#052039!important;box-shadow:0 6px 20px #16bde966!important}
+@media(min-width:800px){.bottom-nav{margin-bottom:0}.nav-item{font-size:12px!important}}
+@media(max-width:420px){:root{--nav-height:76px}.nav-item{font-size:10px!important}.nav-item .icon{font-size:21px!important}}
+
 </style>
 </head>
 <body>
