@@ -58,6 +58,28 @@ html,body,#app{background:#07111f!important}
 @media(min-width:800px){.bottom-nav{margin-bottom:0}.nav-item{font-size:12px!important}}
 @media(max-width:420px){:root{--nav-height:76px}.nav-item{font-size:10px!important}.nav-item .icon{font-size:21px!important}}
 
+
+
+/* IC SOCIAL UI — navegação global */
+:root{--nav-height:78px}
+html,body,#app{background:#080f1c!important;color:#eef5ff}
+#app{background:radial-gradient(ellipse at 50% -35%,#163b5d 0%,#0b1728 52%,#080f1c 100%)!important}
+#view{background:transparent!important}
+.bottom-nav{width:min(100%,820px);padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:rgba(8,16,29,.96)!important;border:1px solid #263b54!important;border-bottom:0!important;border-radius:22px 22px 0 0!important;box-shadow:0 -12px 42px #020814b8!important;backdrop-filter:blur(22px)}
+.nav-item{position:relative;min-width:0;color:#91a3ba!important;font-size:11px!important;font-weight:700!important;letter-spacing:.01em;gap:5px;border-radius:14px!important;transition:background .18s,color .18s}
+.nav-item .icon{display:grid;place-items:center;width:29px;height:27px;font-size:23px!important;line-height:1}
+.nav-item.active{color:#55d5ff!important;background:linear-gradient(180deg,#163c58a8,#10283e88)!important}
+.nav-item.active:before{content:"";position:absolute;top:3px;width:18px;height:3px;border-radius:5px;background:#35cafa}
+.nav-item.create .icon{width:39px;height:34px;border-radius:12px;background:linear-gradient(135deg,#45d7f6,#267be8)!important;color:#06182a!important;box-shadow:0 5px 18px #1ca9e955!important;font-size:25px!important}
+.nav-item:focus-visible{outline:2px solid #45d7f6;outline-offset:-3px}
+body[data-theme="light"] #app,body[data-theme="light"] #view{background:#f3f6fb!important}
+body[data-theme="light"] .bottom-nav{background:rgba(255,255,255,.97)!important;border-color:#dce5ef!important;box-shadow:0 -8px 28px #18334b18!important}
+body[data-theme="light"] .nav-item{color:#65758b!important}
+body[data-theme="light"] .nav-item.active{color:#087eaf!important;background:#e8f6fc!important}
+body[data-theme="light"] .nav-item.create .icon{color:white!important}
+@media(min-width:800px){.bottom-nav{border-radius:22px 22px 0 0!important}.nav-item{font-size:12px!important}}
+@media(max-width:420px){:root{--nav-height:74px}.nav-item{font-size:10px!important}.nav-item .icon{font-size:21px!important}}
+
 </style>
 </head>
 <body>
