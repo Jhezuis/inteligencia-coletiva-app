@@ -322,13 +322,59 @@ function aplicarAparencia(){
  if(appearanceSelect)appearanceSelect.value=saved;
 }
 function alterarAparencia(value){salvarPreferencia(APPEARANCE_KEY,value);aplicarAparencia();}
+const ASSISTANT_TRANSLATIONS={
+ "Várias inteligências. Uma construção coletiva.":"Many intelligences. One collective creation.",
+ "Abrir configurações":"Open settings","Configurações":"Settings",
+ "Aparência (tema)":"Appearance (theme)","Idioma das respostas da IA":"AI response language",
+ "Português (Brasil)":"Portuguese (Brazil)","Automático (celular)":"Automatic (device)",
+ "Claro":"Light","Escuro":"Dark","Ideias que podem virar realidade":"Ideas that can become reality",
+ "Transforme ideias em oportunidades.":"Turn ideas into opportunities.",
+ "Um espaço para explorar possibilidades, desenvolver projetos e encontrar caminhos para gerar renda e construir negócios com apoio de inteligência artificial.":"A space to explore possibilities, develop projects, and find ways to generate income and build businesses with the support of artificial intelligence.",
+ "Ganhar dinheiro":"Make money","Criar um negócio":"Start a business","Renda online":"Online income",
+ "Pronto para construir com você":"Ready to build with you",
+ "Olá! Sou a VYTRIA.\\n\\nVamos transformar conhecimento em oportunidades reais.\\n\\nO que você gostaria de construir hoje?":"Hello! I'm VYTRIA.\\n\\nLet's turn knowledge into real opportunities.\\n\\nWhat would you like to build today?",
+ "Conversa com a VYTRIA":"Conversation with VYTRIA","Tipo de resposta":"Response type",
+ "Resposta rápida":"Quick response","Resposta longa":"Long response","Sua mensagem":"Your message",
+ "Digite sua ideia ou pergunta...":"Type your idea or question...",
+ "Enviar mensagem ↗":"Send message ↗","Nova conversa":"New chat",
+ "Conheça nossa Comunidade":"Explore our Community",
+ "Conhecimento compartilhado. Oportunidades construídas.":"Shared knowledge. Opportunities built together.",
+ "Nova conversa iniciada! Qual oportunidade vamos explorar hoje?":"New chat started! What opportunity shall we explore today?",
+ "Preparando a melhor resposta...":"Preparing the best response...",
+ "Não foi possível iniciar uma nova conversa.":"Unable to start a new chat.",
+ "Erro ao consultar a inteligência.":"Error while contacting the AI.",
+ "Não foi recebida uma resposta válida.":"No valid response was received.",
+ "Não consegui concluir sua solicitação.":"I couldn't complete your request.",
+ "Tente novamente.":"Please try again.",
+ "Ocorreu um erro ao iniciar a página. Atualize e tente novamente.":"An error occurred while loading the page. Refresh and try again."
+};
+function textoAssistente(pt){return (lerPreferencia(LANGUAGE_KEY)||"pt-BR")==="en"?(ASSISTANT_TRANSLATIONS[pt]||pt):pt;}
 function alterarIdioma(value){
  if(!["pt-BR","en"].includes(value))value="pt-BR";
  salvarPreferencia(LANGUAGE_KEY,value);
  if(languageSelect)languageSelect.value=value;
- // O idioma da interface permanece em português; esta preferência controla somente as respostas da IA.
- document.documentElement.lang="pt-BR";
- window.currentTranslations={newChat:"Nova conversa iniciada! Qual oportunidade vamos explorar hoje?"};
+ document.documentElement.lang=value;
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(node=>{
+  const raw=node.nodeValue,trimmed=raw.trim();
+  if(!trimmed)return;
+  const original=Object.keys(ASSISTANT_TRANSLATIONS).find(pt=>pt===trimmed||ASSISTANT_TRANSLATIONS[pt]===trimmed);
+  if(original)node.nodeValue=raw.replace(trimmed,value==="en"?ASSISTANT_TRANSLATIONS[original]:original);
+ });
+ ["placeholder","aria-label","title"].forEach(attr=>{
+  document.querySelectorAll("input,textarea,button,[aria-label],section").forEach(el=>{
+   const current=el.getAttribute(attr);if(!current)return;
+   const original=Object.keys(ASSISTANT_TRANSLATIONS).find(pt=>pt===current||ASSISTANT_TRANSLATIONS[pt]===current);
+   if(original)el.setAttribute(attr,value==="en"?ASSISTANT_TRANSLATIONS[original]:original);
+  });
+ });
+ if(document.getElementById("response-mode")){
+  document.getElementById("response-mode").options[0].text=textoAssistente("Resposta rápida");
+  document.getElementById("response-mode").options[1].text=textoAssistente("Resposta longa");
+ }
+ document.title=value==="en"?"VYTRIA | AI Assistant":"VYTRIA | Assistente de IA";
+ window.currentTranslations={newChat:textoAssistente("Nova conversa iniciada! Qual oportunidade vamos explorar hoje?")};
 }
 languageSelect?.addEventListener("change",event=>alterarIdioma(event.target.value));
 window.alterarIdioma=alterarIdioma;
@@ -361,7 +407,7 @@ let conversationId=window.crypto?.randomUUID?.()||("ic-"+Date.now()+"-"+Math.ran
 async function iniciarSessao(){
  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"session_init",account_token:lerPreferencia("ic_community_auth_token","")||""})});
  const data=await response.json();
- if(!response.ok||!data.success||typeof data.session_token!=="string")throw new Error(data.error||"Não foi possível iniciar uma nova conversa.");
+ if(!response.ok||!data.success||typeof data.session_token!=="string")throw new Error(data.error||textoAssistente("Não foi possível iniciar uma nova conversa."));
  sessionToken=data.session_token;
  return sessionToken;
 }
@@ -382,7 +428,7 @@ async function enviar(){
   if(!texto||ocupado)return;
   ocupado=true;send.disabled=true;pergunta.value="";
   mensagem(texto,"user");
-  statusEl.textContent="Preparando a melhor resposta...";
+  statusEl.textContent=textoAssistente("Preparando a melhor resposta...");
   const contexto=historico.slice(-8).map(item=>(item.role==="user"?"Pessoa: ":"Inteligência: ")+item.content).join("\n\n");
   const lang=lerPreferencia(LANGUAGE_KEY)||"pt-BR";
   const languageInstruction=lang==="en"?"Respond only in English.":"Responda exclusivamente em português do Brasil.";
@@ -390,8 +436,8 @@ async function enviar(){
     await sessionPromise;
     const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:texto,current_message:texto,account_token:lerPreferencia("ic_community_auth_token","")||"",session_token:sessionToken,conversation_id:conversationId,conversation_context:contexto,response_mode:modoResposta,language:lang,provider:"VYTRIA"})});
     const dados=await resposta.json();
-    if(!resposta.ok)throw new Error(dados.error||"Erro ao consultar a inteligência.");
-    const resultado=dados.synthesis||dados.answer||dados.responses?.gemini?.answer||dados.responses?.groq?.answer||"Não foi recebida uma resposta válida.";
+    if(!resposta.ok)throw new Error(dados.error||textoAssistente("Erro ao consultar a inteligência."));
+    const resultado=dados.synthesis||dados.answer||dados.responses?.gemini?.answer||dados.responses?.groq?.answer||textoAssistente("Não foi recebida uma resposta válida.");
     mensagem(resultado,"ai");
     historico.push({role:"user",content:texto},{role:"assistant",content:resultado});
     historico=historico.slice(-16);
@@ -423,7 +469,7 @@ Object.assign(window,{
 /* Exibir falhas de inicialização em vez de deixar a interface silenciosamente inativa. */
 window.addEventListener("error",event=>{
   const status=document.getElementById("status");
-  if(status)status.textContent="Ocorreu um erro ao iniciar a página. Atualize e tente novamente.";
+  if(status)status.textContent=textoAssistente("Ocorreu um erro ao iniciar a página. Atualize e tente novamente.");
 });
 
 </script>
