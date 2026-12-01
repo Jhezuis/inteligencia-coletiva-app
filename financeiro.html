@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081321"><meta name="description" content="Inteligência Coletiva — sua central de investimentos e inteligência financeira.">
+<title>Inteligência Coletiva | Finanças</title>
+<style>
+:root{color-scheme:dark;--bg:#081321;--surface:#0e1d2d;--surface2:#13263a;--line:#233a50;--text:#edf5fc;--muted:#91a6ba;--green:#20c997;--cyan:#42c8e8;--gold:#e9b85c;--radius:19px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -20%,#164b5a 0,transparent 36%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100dvh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100dvh;padding:25px 17px;background:#091725;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:26px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#20c997,#138c9d);color:#04221f;font-weight:900;font-size:19px}.brand strong{font-size:15px;letter-spacing:-.4px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.nav-label{padding:0 11px;color:#6f879d;text-transform:uppercase;font-size:9px;letter-spacing:1.4px;font-weight:800}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid transparent;border-radius:12px;background:transparent;color:#9db1c3;text-align:left;font-size:12px;font-weight:700}.nav button .ico{width:20px;text-align:center;font-size:17px}.nav button.active{background:#123a3a;border-color:#1d6155;color:#6de2bd}.side-note{margin-top:auto;padding:14px;border:1px solid #214d4b;border-radius:15px;background:linear-gradient(145deg,#103b3a,#102638)}.side-note b{font-size:11px}.side-note p{margin:7px 0 0;color:#a6c9c5;font-size:10px;line-height:1.5}
+main{min-width:0;padding:28px clamp(16px,3.4vw,48px) 90px;max-width:1500px;width:100%;margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:27px}.crumb{color:var(--muted);font-size:11px}.topbar h1{font-size:24px;letter-spacing:-.8px;margin:5px 0 0}.avatar{width:39px;height:39px;border:1px solid #31536a;border-radius:50%;background:#153247;color:#aee9dc;display:grid;place-items:center;font-weight:800}
+.page{display:none}.page.active{display:block}.eyebrow{color:#66d9b7;font-size:10px;letter-spacing:1.3px;text-transform:uppercase;font-weight:850}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:18px}.welcome h2{font-size:clamp(22px,3vw,31px);letter-spacing:-1px;margin:7px 0}.welcome p{margin:0;color:var(--muted);font-size:12px}.period{background:var(--surface2);color:#bcd0df;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.card{background:linear-gradient(145deg,#12263a,#0d1b2a);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0;box-shadow:0 12px 35px #02091230}.metric-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.metric-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#153b3a;color:#5be0b6;font-size:15px}.metric-value{font-size:clamp(20px,2.4vw,27px);font-weight:800;letter-spacing:-.8px;margin:14px 0 5px}.metric-foot{font-size:10px;color:#8298ac}.muted{color:var(--muted)}.content-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:14px;margin-top:14px}.card-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.card-title h3{margin:0;font-size:13px}.card-title button,.action{border:1px solid #2b5362;background:#10313a;color:#72dec0;border-radius:9px;padding:8px 11px;font-size:10px;font-weight:800}.chart-empty{height:205px;display:grid;place-items:center;text-align:center;border-top:1px solid #1d3348;color:var(--muted);font-size:11px}.chart-empty span{display:block;font-size:26px;margin-bottom:10px;color:#4b9f92}.allocation{display:grid;gap:13px}.alloc-row{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:11px}.track{grid-column:1/-1;height:7px;background:#1c3448;border-radius:20px;overflow:hidden}.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#20c997,#42c8e8);border-radius:20px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #1e3448;font-size:11px}th{color:#7f96aa;font-weight:700}td{color:#dce9f2}.ticker{font-weight:850;color:#f0f8ff}.empty{padding:35px 15px;text-align:center;color:var(--muted);font-size:12px}.empty b{display:block;color:var(--text);font-size:14px;margin-bottom:7px}
+.form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.field{display:grid;gap:6px}.field label{font-size:10px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;min-width:0;border:1px solid #2a435a;background:#091827;color:var(--text);border-radius:10px;padding:11px;font-size:12px;outline:none}.field input:focus,.field select:focus{border-color:var(--green)}.form-actions{display:flex;justify-content:flex-end;margin-top:12px}.primary{border:0;border-radius:10px;background:linear-gradient(110deg,#20c997,#42c8e8);color:#04221f;padding:11px 17px;font-weight:850;font-size:11px}
+.notice{margin-top:14px;padding:12px 14px;border:1px solid #5a4b2b;background:#292619;border-radius:12px;color:#d6c18f;font-size:10px;line-height:1.5}.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.feature{padding:20px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#12263a,#0d1b2a)}.feature .ficon{font-size:21px}.feature h3{font-size:14px;margin:12px 0 6px}.feature p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}
+.mobile-nav{display:none}
+@media(max-width:950px){.app{grid-template-columns:205px minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.app{display:block}.sidebar{display:none}main{padding:18px 13px 100px}.topbar{margin-bottom:21px}.topbar h1{font-size:21px}.welcome{align-items:flex-start;flex-direction:column}.grid{gap:9px}.card{padding:14px;border-radius:15px}.metric-value{font-size:21px}.content-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.mobile-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#091725f5;border-top:1px solid #263e53;backdrop-filter:blur(18px)}.mobile-nav button{border:0;background:transparent;color:#8fa6ba;display:grid;justify-items:center;gap:4px;font-size:9px;font-weight:700;padding:4px 0}.mobile-nav button span:first-child{font-size:18px}.mobile-nav button.active{color:#61dbb8}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-empty{height:155px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><div class="brand-mark">IC</div><div><strong>Inteligência Coletiva</strong><small>INTELIGÊNCIA FINANCEIRA</small></div></div>
+<div class="nav-label">Workspace</div>
+<nav class="nav" aria-label="Navegação principal">
+<button class="active" data-page="overview"><span class="ico">▦</span>Visão geral</button>
+<button data-page="portfolio"><span class="ico">◫</span>Minha carteira</button>
+<button data-page="income"><span class="ico">↗</span>Dividendos</button>
+<button data-page="market"><span class="ico">◷</span>Mercado</button>
+<button data-page="assistant"><span class="ico">✧</span>Inteligência IA</button>
+</nav>
+<div class="side-note"><b>Invista com clareza.</b><p>Organize seus ativos, acompanhe seus resultados e tome decisões com mais informação.</p></div>
+</aside>
+<main>
+<header class="topbar"><div><div class="crumb">INTELIGÊNCIA COLETIVA / <span id="crumb">VISÃO GERAL</span></div><h1 id="page-title">Visão geral</h1></div><div class="avatar" aria-label="Perfil">IC</div></header>
+<section class="page active" id="overview">
+<div class="welcome"><div><div class="eyebrow">Seu painel financeiro</div><h2>Seu patrimônio, em perspectiva.</h2><p>Uma visão organizada dos seus investimentos.</p></div><div class="period">Dados cadastrados por você</div></div>
+<div class="grid">
+<div class="card"><div class="metric-head">Patrimônio cadastrado <span class="metric-icon">◈</span></div><div class="metric-value" id="total-value">R$ 0,00</div><div class="metric-foot">Calculado com os preços informados</div></div>
+<div class="card"><div class="metric-head">Ativos na carteira <span class="metric-icon">▤</span></div><div class="metric-value" id="asset-count">0</div><div class="metric-foot">Ativos cadastrados neste dispositivo</div></div>
+<div class="card"><div class="metric-head">Total investido <span class="metric-icon">↗</span></div><div class="metric-value" id="invested-value">R$ 0,00</div><div class="metric-foot">Com base no preço médio informado</div></div>
+<div class="card"><div class="metric-head">Proventos registrados <span class="metric-icon">＄</span></div><div class="metric-value" id="income-value">R$ 0,00</div><div class="metric-foot">Lançamentos inseridos por você</div></div>
+</div>
+<div class="content-grid">
+<div class="card"><div class="card-title"><h3>Evolução patrimonial</h3><span class="muted" style="font-size:10px">Histórico</span></div><div class="chart-empty"><div><span>⌁</span>Seu gráfico aparecerá quando houver registros históricos.<br>Não exibimos cotações ou rentabilidade inventadas.</div></div></div>
+<div class="card"><div class="card-title"><h3>Distribuição da carteira</h3><span class="muted" style="font-size:10px">Por ativo</span></div><div class="allocation" id="allocation"><div class="empty">Cadastre ativos para visualizar a distribuição.</div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><div class="card-title"><h3>Ativos da carteira</h3><button data-goto="portfolio">Gerenciar carteira ↗</button></div><div class="table-wrap"><table><thead><tr><th>ATIVO</th><th>QUANTIDADE</th><th>PREÇO ATUAL</th><th>VALOR</th></tr></thead><tbody id="overview-assets"><tr><td colspan="4" class="empty">Sua carteira ainda está vazia.</td></tr></tbody></table></div></div>
+</section>
+<section class="page" id="portfolio">
+<div class="welcome"><div><div class="eyebrow">Organização de ativos</div><h2>Minha carteira</h2><p>Cadastre seus investimentos e acompanhe os valores informados.</p></div></div>
+<div class="card"><div class="card-title"><h3>Adicionar ativo</h3><span class="muted" style="font-size:10px">Cadastro local</span></div>
+<form id="asset-form"><div class="form-grid">
+<div class="field"><label for="ticker">Ticker / código</label><input id="ticker" required maxlength="12" placeholder="Ex.: ITUB4"></div>
+<div class="field"><label for="asset-type">Tipo de ativo</label><select id="asset-type"><option>Ação</option><option>FII</option><option>ETF</option><option>Renda fixa</option><option>Outro</option></select></div>
+<div class="field"><label for="quantity">Quantidade</label><input id="quantity" required type="number" min="0.000001" step="any" placeholder="0"></div>
+<div class="field"><label for="avg-price">Preço médio (R$)</label><input id="avg-price" required type="number" min="0" step="0.01" placeholder="0,00"></div>
+<div class="field"><label for="current-price">Preço atual (R$)</label><input id="current-price" type="number" min="0" step="0.01" placeholder="Opcional"></div>
+</div><div class="form-actions"><button class="primary" type="submit">Adicionar à carteira +</button></div></form>
+</div>
+<div class="card" style="margin-top:14px"><div class="card-title"><h3>Seus ativos</h3><span class="muted" id="portfolio-total">0 ativos</span></div><div class="table-wrap"><table><thead><tr><th>ATIVO</th><th>TIPO</th><th>QTD.</th><th>PREÇO MÉDIO</th><th>PREÇO ATUAL</th><th>VALOR ATUAL</th><th></th></tr></thead><tbody id="portfolio-assets"><tr><td colspan="7" class="empty">Nenhum ativo cadastrado.</td></tr></tbody></table></div><div class="notice">Os dados cadastrados nesta primeira versão ficam somente neste navegador/dispositivo. Ainda não há sincronização com conta, corretora ou cotações em tempo real.</div></div>
+</section>
+<section class="page" id="income">
+<div class="welcome"><div><div class="eyebrow">Renda passiva</div><h2>Dividendos e proventos</h2><p>Registre pagamentos recebidos e acompanhe sua renda.</p></div></div>
+<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card"><div class="metric-head">Total recebido <span class="metric-icon">＄</span></div><div class="metric-value" id="income-total">R$ 0,00</div><div class="metric-foot">Soma dos lançamentos cadastrados</div></div><div class="card"><div class="metric-head">Pagamentos registrados <span class="metric-icon">▤</span></div><div class="metric-value" id="income-count">0</div><div class="metric-foot">Histórico local</div></div></div>
+<div class="card" style="margin-top:14px"><div class="card-title"><h3>Registrar provento</h3></div><form id="income-form"><div class="form-grid"><div class="field"><label for="income-ticker">Ativo</label><input id="income-ticker" required placeholder="Ex.: MXRF11"></div><div class="field"><label for="income-amount">Valor recebido (R$)</label><input id="income-amount" required type="number" min="0.01" step="0.01" placeholder="0,00"></div><div class="field"><label for="income-date">Data do recebimento</label><input id="income-date" required type="date"></div><div class="field"><label for="income-kind">Tipo</label><select id="income-kind"><option>Rendimento</option><option>Dividendo</option><option>Juros</option><option>JCP</option><option>Outro</option></select></div></div><div class="form-actions"><button class="primary">Registrar pagamento +</button></div></form></div>
+<div class="card" style="margin-top:14px"><div class="card-title"><h3>Histórico de proventos</h3></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>ATIVO</th><th>TIPO</th><th>VALOR</th><th></th></tr></thead><tbody id="income-rows"><tr><td colspan="5" class="empty">Nenhum pagamento registrado.</td></tr></tbody></table></div></div>
+</section>
+<section class="page" id="market">
+<div class="welcome"><div><div class="eyebrow">Acompanhe o mercado</div><h2>Mercado financeiro</h2><p>Área preparada para indicadores, cotações e notícias.</p></div></div>
+<div class="feature-grid"><article class="feature"><div class="ficon">📈</div><h3>Índices e cotações</h3><p>Integração futura com dados confiáveis da B3 e mercados internacionais. Cotações em tempo real ainda não estão conectadas.</p></article><article class="feature"><div class="ficon">📰</div><h3>Notícias econômicas</h3><p>Espaço para notícias com fonte, data e contexto, sem apresentar manchetes fictícias.</p></article><article class="feature"><div class="ficon">🏢</div><h3>Ações e FIIs</h3><p>Pesquisa de empresas, fundos imobiliários, indicadores e documentos oficiais.</p></article><article class="feature"><div class="ficon">🌎</div><h3>Mercado global</h3><p>Acompanhamento de ETFs, bolsas internacionais, moedas e cenário macroeconômico.</p></article></div>
+</section>
+<section class="page" id="assistant">
+<div class="welcome"><div><div class="eyebrow">Análise e conhecimento</div><h2>Inteligência financeira</h2><p>Um espaço para estudar investimentos e avaliar cenários com responsabilidade.</p></div></div>
+<div class="feature-grid"><article class="feature"><div class="ficon">✧</div><h3>Análise de investimentos</h3><p>Estude fundamentos, riscos, diversificação e horizonte de investimento.</p></article><article class="feature"><div class="ficon">◈</div><h3>Carteira inteligente</h3><p>Prepare análises a partir dos ativos e dados que você cadastrar.</p></article><article class="feature"><div class="ficon">₿</div><h3>Educação financeira</h3><p>Aprenda conceitos de renda variável, renda fixa, dividendos e juros compostos.</p></article><article class="feature"><div class="ficon">⚖</div><h3>Risco e equilíbrio</h3><p>Compare cenários e entenda que rentabilidade passada não garante resultados futuros.</p></article></div>
+<div class="notice">A conexão com o assistente de IA e fontes externas será integrada em uma etapa própria. Esta tela não gera recomendações automáticas nem promete retornos.</div>
+</section>
+</main>
+</div>
+<nav class="mobile-nav" aria-label="Navegação móvel">
+<button class="active" data-page="overview"><span>▦</span>Início</button><button data-page="portfolio"><span>◫</span>Carteira</button><button data-page="income"><span>↗</span>Renda</button><button data-page="market"><span>◷</span>Mercado</button><button data-page="assistant"><span>✧</span>IA</button>
+</nav>
+<script>
+const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0);
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let assets=read('ic_fin_assets',[]),incomes=read('ic_fin_income',[]);
+const pages={overview:'Visão geral',portfolio:'Minha carteira',income:'Dividendos',market:'Mercado',assistant:'Inteligência IA'};
+function go(page){if(!pages[page])return;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('page-title').textContent=pages[page];document.getElementById('crumb').textContent=pages[page].toUpperCase();history.replaceState(null,'','#'+page);window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
+function render(){
+const invested=assets.reduce((s,a)=>s+a.qty*a.avg,0),total=assets.reduce((s,a)=>s+a.qty*(a.price??a.avg),0),paid=incomes.reduce((s,x)=>s+x.amount,0);
+document.getElementById('total-value').textContent=money(total);document.getElementById('invested-value').textContent=money(invested);document.getElementById('asset-count').textContent=assets.length;document.getElementById('income-value').textContent=money(paid);document.getElementById('income-total').textContent=money(paid);document.getElementById('income-count').textContent=incomes.length;document.getElementById('portfolio-total').textContent=assets.length+' ativos';
+const rows=assets.length?assets.map((a,i)=>'<tr><td class="ticker">'+a.ticker+'</td><td>'+a.type+'</td><td>'+a.qty+'</td><td>'+money(a.avg)+'</td><td>'+(a.price==null?'—':money(a.price))+'</td><td>'+money(a.qty*(a.price??a.avg))+'</td><td><button class="action" data-remove-asset="'+i+'">Excluir</button></td></tr>').join(''):'<tr><td colspan="7" class="empty">Nenhum ativo cadastrado.</td></tr>';
+document.getElementById('portfolio-assets').innerHTML=rows;
+document.getElementById('overview-assets').innerHTML=assets.length?assets.slice(0,6).map(a=>'<tr><td class="ticker">'+a.ticker+'</td><td>'+a.qty+'</td><td>'+(a.price==null?'—':money(a.price))+'</td><td>'+money(a.qty*(a.price??a.avg))+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">Sua carteira ainda está vazia.</td></tr>';
+const allocation=document.getElementById('allocation');allocation.innerHTML=assets.length?assets.map(a=>{const v=a.qty*(a.price??a.avg),p=total?v/total*100:0;return '<div class="alloc-row"><span>'+a.ticker+'</span><span>'+p.toFixed(1)+'%</span><div class="track"><i style="width:'+p+'%"></i></div></div>'}).join(''):'<div class="empty">Cadastre ativos para visualizar a distribuição.</div>';
+document.getElementById('income-rows').innerHTML=incomes.length?[...incomes].sort((a,b)=>b.date.localeCompare(a.date)).map((x,i)=>'<tr><td>'+new Date(x.date+'T12:00:00').toLocaleDateString('pt-BR')+'</td><td class="ticker">'+x.ticker+'</td><td>'+x.kind+'</td><td>'+money(x.amount)+'</td><td><button class="action" data-remove-income="'+i+'">Excluir</button></td></tr>').join(''):'<tr><td colspan="5" class="empty">Nenhum pagamento registrado.</td></tr>';
+}
+document.getElementById('asset-form').addEventListener('submit',e=>{e.preventDefault();const ticker=document.getElementById('ticker').value.trim().toUpperCase();const qty=Number(document.getElementById('quantity').value),avg=Number(document.getElementById('avg-price').value),price=document.getElementById('current-price').value;assets.push({ticker,type:document.getElementById('asset-type').value,qty,avg,price:price===''?null:Number(price)});write('ic_fin_assets',assets);e.target.reset();render();});
+document.getElementById('income-form').addEventListener('submit',e=>{e.preventDefault();incomes.push({ticker:document.getElementById('income-ticker').value.trim().toUpperCase(),amount:Number(document.getElementById('income-amount').value),date:document.getElementById('income-date').value,kind:document.getElementById('income-kind').value});write('ic_fin_income',incomes);e.target.reset();render();});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-remove-asset]'),i=e.target.closest('[data-remove-income]');if(a){assets.splice(Number(a.dataset.removeAsset),1);write('ic_fin_assets',assets);render()}if(i){incomes.splice(Number(i.dataset.removeIncome),1);write('ic_fin_income',incomes);render()}});
+const initial=location.hash.slice(1);if(pages[initial])go(initial);render();
+</script>
+</body></html>
