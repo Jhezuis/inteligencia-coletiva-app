@@ -359,7 +359,7 @@ function selecionarModo(modo){
 let sessionToken="";
 let conversationId=window.crypto?.randomUUID?.()||("ic-"+Date.now()+"-"+Math.random().toString(36).slice(2));
 async function iniciarSessao(){
- const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"session_init"})});
+ const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"session_init",account_token:lerPreferencia("ic_community_auth_token","")||""})});
  const data=await response.json();
  if(!response.ok||!data.success||typeof data.session_token!=="string")throw new Error(data.error||"Não foi possível iniciar uma nova conversa.");
  sessionToken=data.session_token;
@@ -388,7 +388,7 @@ async function enviar(){
   const languageInstruction=lang==="en"?"Respond only in English.":"Responda exclusivamente em português do Brasil.";
   try{
     await sessionPromise;
-    const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:texto,current_message:texto,session_token:sessionToken,conversation_id:conversationId,conversation_context:contexto,response_mode:modoResposta,language:lang,provider:"Inteligência Coletiva"})});
+    const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:texto,current_message:texto,account_token:lerPreferencia("ic_community_auth_token","")||"",session_token:sessionToken,conversation_id:conversationId,conversation_context:contexto,response_mode:modoResposta,language:lang,provider:"Inteligência Coletiva"})});
     const dados=await resposta.json();
     if(!resposta.ok)throw new Error(dados.error||"Erro ao consultar a inteligência.");
     const resultado=dados.synthesis||dados.answer||dados.responses?.gemini?.answer||dados.responses?.groq?.answer||"Não foi recebida uma resposta válida.";
