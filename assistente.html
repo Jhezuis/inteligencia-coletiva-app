@@ -253,7 +253,7 @@ body[data-theme="light"] #send{background:linear-gradient(110deg,#23bfe6,#287be4
   <section class="settings-panel" id="settings-panel" aria-label="Configurações">
     <h3>Configurações</h3>
     <div class="settings-field"><label for="appearance-mode">Aparência (tema)</label><select id="appearance-mode" onchange="alterarAparencia(this.value)"><option value="auto">Automático (celular)</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
-    <div class="settings-field"><label for="language-mode">Linguagem</label><select id="language-mode"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option></select></div>
+    <div class="settings-field"><label for="language-mode">Linguagem</label><select id="language-mode"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option></select></div>
   </section>
 </div>
 </header>
@@ -323,6 +323,7 @@ function aplicarAparencia(){
 }
 function alterarAparencia(value){salvarPreferencia(APPEARANCE_KEY,value);aplicarAparencia();}
 function alterarIdioma(value){
+ if(!["pt-BR","en"].includes(value))value="pt-BR";
  salvarPreferencia(LANGUAGE_KEY,value);
  document.documentElement.lang=value;
  const translations={
@@ -397,7 +398,7 @@ function carregarPreferencias(){
  if(languageSelect)languageSelect.value=language;
  alterarIdioma(language);
 }
-const API="https://mnbwfmqgaejhfkghqsop.supabase.co/functions/v1/smart-api";
+const API="https://mnbwfmqgaejhfkghqsop.supabase.co/functions/v1/ic-ai-api";
 const chat=document.getElementById("chat");
 const pergunta=document.getElementById("pergunta");
 const statusEl=document.getElementById("status");
@@ -414,9 +415,16 @@ window.addEventListener("focus",()=>carregarPreferencias());
 function selecionarModo(modo){
   modoResposta=modo==="long"?"long":"quick";
 }
-const SESSION_KEY="ic_session_id";
-let sessionId=lerPreferencia(SESSION_KEY,"");
-if(!sessionId){sessionId=window.crypto?.randomUUID?.()||("ic-"+Date.now()+"-"+Math.random().toString(36).slice(2));salvarPreferencia(SESSION_KEY,sessionId);}
+let sessionToken="";
+let conversationId=window.crypto?.randomUUID?.()||("ic-"+Date.now()+"-"+Math.random().toString(36).slice(2));
+async function iniciarSessao(){
+ const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"session_init"})});
+ const data=await response.json();
+ if(!response.ok||!data.success||typeof data.session_token!=="string")throw new Error(data.error||"Não foi possível iniciar uma nova conversa.");
+ sessionToken=data.session_token;
+ return sessionToken;
+}
+let sessionPromise=iniciarSessao();
 function mensagem(texto,tipo){
   const div=document.createElement("div");
   div.className="message "+tipo;
@@ -437,9 +445,9 @@ async function enviar(){
   const contexto=historico.slice(-8).map(item=>(item.role==="user"?"Pessoa: ":"Inteligência: ")+item.content).join("\n\n");
   const lang=lerPreferencia(LANGUAGE_KEY)||"pt-BR";
   const languageInstruction=lang==="en"?"Respond in English.":lang==="es"?"Responde en español.":"Responda em português do Brasil.";
-  const question=languageInstruction+"\\n\\n"+texto;
   try{
-    const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:question,current_message:texto,session_id:sessionId,conversation_context:contexto,response_mode:modoResposta})});
+    await sessionPromise;
+    const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:texto,current_message:texto,session_token:sessionToken,conversation_id:conversationId,conversation_context:contexto,response_mode:modoResposta,language:lang,provider:"Inteligência Coletiva"})});
     const dados=await resposta.json();
     if(!resposta.ok)throw new Error(dados.error||"Erro ao consultar a inteligência.");
     const resultado=dados.synthesis||dados.answer||dados.responses?.gemini?.answer||dados.responses?.groq?.answer||"Não foi recebida uma resposta válida.";
@@ -455,6 +463,8 @@ async function enviar(){
 function limpar(){
   if(ocupado)return;
   historico=[];chat.innerHTML="";
+  conversationId=window.crypto?.randomUUID?.()||("ic-"+Date.now()+"-"+Math.random().toString(36).slice(2));
+  sessionPromise=iniciarSessao();
   mensagem((window.currentTranslations||{}).newChat||"Nova conversa iniciada! Qual oportunidade vamos explorar hoje?","ai");
 }
 
