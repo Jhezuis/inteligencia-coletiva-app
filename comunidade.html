@@ -730,7 +730,7 @@ body[data-theme="light"] .ic-reel-caption p{color:#64798e!important}
   <section class="settings-panel" id="settings-panel" aria-label="Configurações">
     <h3>Configurações</h3>
     <div class="settings-field"><label for="appearance-mode">Aparência (tema)</label><select id="appearance-mode" onchange="alterarAparencia(this.value)"><option value="auto">Automático (celular)</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
-    <div class="settings-field"><label for="language-mode">Linguagem</label><select id="language-mode" onchange="alterarIdioma(this.value)"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option><option value="es">Español</option></select></div>
+    <div class="settings-field"><label for="language-mode">Linguagem</label><select id="language-mode" onchange="alterarIdioma(this.value)"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option></select></div>
   </section>
 </div>
 </header>
@@ -907,9 +907,9 @@ function aplicarAparencia(){
  if(appearanceSelect)appearanceSelect.value=saved;
 }
 function alterarAparencia(value){salvarPreferencia(APPEARANCE_KEY,value);aplicarAparencia();}
-function textoIdioma(pt,en,es){const l=lerPreferencia(LANGUAGE_KEY)||"pt-BR";return l==="en"?en:l==="es"?es:pt;}
+function textoIdioma(pt,en){return (lerPreferencia(LANGUAGE_KEY)||"pt-BR")==="en"?en:pt;}
 function alterarIdioma(value){
- value=["pt-BR","en","es"].includes(value)?value:"pt-BR";
+ value=["pt-BR","en"].includes(value)?value:"pt-BR";
  salvarPreferencia(LANGUAGE_KEY,value);document.documentElement.lang=value;
  if(languageSelect)languageSelect.value=value;
  const tr={
@@ -921,13 +921,13 @@ function alterarIdioma(value){
  "Crie seu acesso usando apenas um nome de usuário e uma senha numérica de 4 dígitos. Não é necessário e-mail ou telefone.":["Crea tu acceso usando solo un nombre de usuario y una contraseña numérica de 4 dígitos. No necesitas correo electrónico ni teléfono.","Create your access using only a username and a 4-digit numeric PIN. No email or phone number is needed."],
  "Perfil oficial":["Perfil oficial","Official profile"],"Inteligência Coletiva":["Inteligencia Colectiva","Collective Intelligence"],"Vídeos da Inteligência Coletiva":["Vídeos de Inteligencia Colectiva","Collective Intelligence videos"],"Apresentações oficiais em formato vertical":["Presentaciones oficiales en formato vertical","Official vertical presentations"],"VÍDEO DE APRESENTAÇÃO":["VÍDEO DE PRESENTACIÓN","INTRODUCTION VIDEO"],"Conheça a Inteligência Coletiva":["Conoce Inteligencia Colectiva","Meet Collective Intelligence"],"O espaço onde ideias podem encontrar pessoas e ganhar forma.":["El espacio donde las ideas encuentran personas y toman forma.","A space where ideas meet people and take shape."],"Da ideia à construção":["De la idea a la construcción","From idea to creation"],"Uma comunidade para desenvolver possibilidades em conjunto.":["Una comunidad para desarrollar posibilidades en conjunto.","A community to develop possibilities together."],"Participe da comunidade":["Participa en la comunidad","Join the community"],"Boas ideias crescem quando são compartilhadas.":["Las buenas ideas crecen cuando se comparten.","Good ideas grow when shared."],"Estas são capas de apresentação. Os vídeos reais serão inseridos nesta área quando estiverem prontos.":["Estas son portadas de presentación. Los videos reales se añadirán aquí cuando estén listos.","These are presentation covers. The actual videos will be added here when ready."]
  };
- const n=value==="es"?0:value==="en"?1:-1,tx=x=>{const e=Object.entries(tr).find(([pt,vals])=>pt===x||vals.includes(x));return e?(n<0?e[0]:e[1][n]):x;};
+ const n=value==="en"?1:-1,tx=x=>{const e=Object.entries(tr).find(([pt,vals])=>pt===x||vals.includes(x));return e?(n<0?e[0]:e[1][n]):x;};
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
- ns.forEach(x=>{const raw=x.nodeValue,t=raw.trim();const entry=Object.entries(tr).find(([pt,vals])=>pt===t||vals.includes(t));if(entry)x.nodeValue=raw.replace(t,value==="pt-BR"?entry[0]:entry[1][value==="es"?0:1]);});
+ ns.forEach(x=>{const raw=x.nodeValue,t=raw.trim();const entry=Object.entries(tr).find(([pt,vals])=>pt===t||vals.includes(t));if(entry)x.nodeValue=raw.replace(t,value==="pt-BR"?entry[0]:entry[1][1]);});
  ["placeholder","aria-label","title"].forEach(k=>document.querySelectorAll("input,textarea,button,[aria-label]").forEach(e=>{const v=e.getAttribute(k);if(!v)return;const entry=Object.entries(tr).find(([pt,vals])=>pt===v||vals.includes(v));if(entry)e.setAttribute(k,value==="pt-BR"?entry[0]:entry[1][value==="es"?0:1]);}));
  const o=document.querySelectorAll("#community-type option");if(o.length===3){o[0].textContent="💡 "+tx("Ideias");o[1].textContent="🚀 "+tx("Projetos");o[2].textContent="🏆 "+tx("Conquistas");}
  appearanceSelect.options[0].text=tx("Automático (celular)");appearanceSelect.options[1].text=tx("Claro");appearanceSelect.options[2].text=tx("Escuro");
- document.title=value==="es"?"Comunidad | Inteligencia Colectiva":value==="en"?"Community | Collective Intelligence":"Comunidade | Inteligência Coletiva";
+ document.title=value==="en"?"Community | VYTRIA":"Comunidade | VYTRIA";
  window.dispatchEvent(new Event("ic-language-change"));
 }
 languageSelect?.addEventListener("change",event=>alterarIdioma(event.target.value));
@@ -968,7 +968,7 @@ function abrirPerfilOficial(){
  const target=document.getElementById("ic-official-reels-copy");
  if(source&&target&&!target.dataset.ready){target.appendChild(source.cloneNode(true));target.dataset.ready="1";}
  const lang=lerPreferencia(LANGUAGE_KEY)||"pt-BR";
- const labels={pt:["Fechar","publicações","comunidade","perfil oficial","Publicações e destaques"],en:["Close","posts","community","official profile","Posts and highlights"],es:["Cerrar","publicaciones","comunidad","perfil oficial","Publicaciones y destacados"]}[lang==="en"?"en":lang==="es"?"es":"pt"];
+ const labels={pt:["Fechar","publicações","comunidade","perfil oficial","Publicações e destaques"],en:["Close","posts","community","official profile","Posts and highlights"]}[lang==="en"?"en":"pt"];
  view.querySelector("[data-ic-close]").textContent=labels[0];view.querySelector("[data-ic-posts]").textContent=labels[1];view.querySelector("[data-ic-community]").textContent=labels[2];view.querySelector("[data-ic-status]").textContent=labels[3];view.querySelector("[data-ic-highlights]").textContent=labels[4];
  view.classList.add("open");document.body.style.overflow="hidden";
 }
@@ -990,7 +990,7 @@ async function requisicaoComunidade(action,extra={}){
   return data;
 }
 function dataPublicacao(value){
-  try{const date=new Date(value);if(!Number.isFinite(date.getTime()))return "";const lang=lerPreferencia(LANGUAGE_KEY)||"pt-BR";const locale=lang==="en"?"en-US":lang==="es"?"es-ES":"pt-BR";return date.toLocaleDateString(locale,{day:"2-digit",month:"short",year:"numeric"});}catch{return "";}
+  try{const date=new Date(value);if(!Number.isFinite(date.getTime()))return "";const lang=lerPreferencia(LANGUAGE_KEY)||"pt-BR";const locale=lang==="en"?"en-US":"pt-BR";return date.toLocaleDateString(locale,{day:"2-digit",month:"short",year:"numeric"});}catch{return "";}
 }
 function renderizarPublicacoes(posts){
   communityFeed.innerHTML="";
