@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1220">
-<meta name="description" content="Inteligência Coletiva — várias inteligências, uma construção coletiva. Transforme ideias em oportunidades.">
-<title>Inteligência Coletiva</title>
+<meta name="description" content="VYTRIA — várias inteligências, uma construção coletiva. Transforme ideias em oportunidades.">
+<title>VYTRIA</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#17263b;--line:#263a54;--text:#edf4ff;--muted:#9aacc4;--accent:#55c5f2;--accent2:#8be0f8}
 *{box-sizing:border-box}
@@ -245,7 +245,7 @@ body[data-theme="light"] #send{background:linear-gradient(110deg,#23bfe6,#287be4
 </head>
 <body>
 <header>
-  <div class="brand"><div class="logo" aria-hidden="true">🧠</div><h1>Inteligência Coletiva</h1></div>
+  <div class="brand"><div class="logo" aria-hidden="true">🧠</div><h1>VYTRIA</h1></div>
   <p>Várias inteligências. Uma construção coletiva.</p>
 
 <div class="settings-wrap">
@@ -269,10 +269,10 @@ body[data-theme="light"] #send{background:linear-gradient(110deg,#23bfe6,#287be4
   </div>
 </section>
 <section id="assistant-panel">
-<section class="chat-shell" aria-label="Conversa com a Inteligência Coletiva">
+<section class="chat-shell" aria-label="Conversa com a VYTRIA">
   <div class="chat-head"><span class="status-dot"></span><strong>Assistente coletivo</strong><small>Pronto para construir com você</small></div>
   <section id="chat" aria-live="polite">
-    <div class="message ai">Olá! Sou a Inteligência Coletiva.\n\nVamos transformar conhecimento em oportunidades reais.\n\nO que você gostaria de construir hoje?</div>
+    <div class="message ai">Olá! Sou a VYTRIA.\n\nVamos transformar conhecimento em oportunidades reais.\n\nO que você gostaria de construir hoje?</div>
   </section>
   <div id="status" role="status" aria-live="polite"></div>
   <section class="composer">
@@ -291,7 +291,7 @@ body[data-theme="light"] #send{background:linear-gradient(110deg,#23bfe6,#287be4
 </section>
 </section>
 </main>
-<footer>Inteligência Coletiva © 2026<br>Conhecimento compartilhado. Oportunidades construídas.<br><a href="./comunidade.html">Conheça nossa Comunidade</a></footer>
+<footer>VYTRIA © 2026<br>Conhecimento compartilhado. Oportunidades construídas.<br><a href="./comunidade.html">Conheça nossa Comunidade</a></footer>
 <script>
 
 const APPEARANCE_KEY="ic_appearance";
@@ -388,7 +388,7 @@ async function enviar(){
   const languageInstruction=lang==="en"?"Respond only in English.":"Responda exclusivamente em português do Brasil.";
   try{
     await sessionPromise;
-    const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:texto,current_message:texto,account_token:lerPreferencia("ic_community_auth_token","")||"",session_token:sessionToken,conversation_id:conversationId,conversation_context:contexto,response_mode:modoResposta,language:lang,provider:"Inteligência Coletiva"})});
+    const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:texto,current_message:texto,account_token:lerPreferencia("ic_community_auth_token","")||"",session_token:sessionToken,conversation_id:conversationId,conversation_context:contexto,response_mode:modoResposta,language:lang,provider:"VYTRIA"})});
     const dados=await resposta.json();
     if(!resposta.ok)throw new Error(dados.error||"Erro ao consultar a inteligência.");
     const resultado=dados.synthesis||dados.answer||dados.responses?.gemini?.answer||dados.responses?.groq?.answer||"Não foi recebida uma resposta válida.";
