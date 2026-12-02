@@ -55,3 +55,33 @@ Execução: somente em ambiente de Preview/desenvolvimento, com contas e dados f
 24. Confirmar que `pluggy-connect` retorna 410 e que a página T55 continua usando somente `pluggy-connect-token`.
 25. Confirmar que `pluggy-connect-token` sem token, com token inválido e com token expirado retorna 401; com token válido emite Connect Token associado ao ID da conta autenticada.
 26. Confirmar que `pluggy-register-item` rejeita item cujo `clientUserId` não corresponde à conta autenticada.
+
+
+## Testes obrigatórios para o endurecimento preparado em 02/12/2026
+
+### Comunidade
+- Sem token, `community_follow` e `community_report` devem retornar erro de autenticação e não gravar dados.
+- Com token válido, a identidade persistida deve ser sempre o UUID da conta retornada pelo servidor; alterar `session_id` no payload não pode alterar a identidade.
+- A conta A não pode remover o follow, duplicar a denúncia ou apagar publicação da conta B.
+- Duas requisições simultâneas de follow/denúncia para o mesmo par devem resultar em apenas um registro (índice único).
+- Atingir o limite de denúncias não pode ocultar automaticamente uma publicação.
+- A conta pode denunciar no máximo cinco vezes dentro da janela configurada de 24 horas; o limite deve continuar correto sob concorrência.
+- O cooldown de publicação deve continuar correto sob requisições concorrentes e sessões de navegador diferentes da mesma conta.
+
+### Autenticação e rate limits
+- Disparar tentativas inválidas simultâneas deve incrementar o contador sem perda de incrementos; após cinco falhas a conta deve ficar bloqueada por 15 minutos.
+- Apenas `service_role` deve executar as RPCs de rate limit; `anon` e `authenticated` devem receber negação.
+- Confirmar 30 solicitações de IA/minuto, 300/hora e 10 inicializações de sessão/10 minutos por conta, com HTTP 429 e `Retry-After`.
+- Confirmar que uma conta não consome nem consulta o limite de outra conta.
+
+### Tabela theses
+- `anon` não pode inserir.
+- Usuário autenticado só pode inserir se `created_by = auth.uid()`.
+- Tentar informar o UUID de outra conta deve falhar.
+- Validar o fluxo legítimo de criação antes de aplicar a policy em qualquer ambiente compartilhado.
+
+### Segurança operacional
+- Executar migration primeiro em banco de desenvolvimento isolado; confirmar índices, RLS e ACLs das funções.
+- Executar build/compilação Deno e testes de integração antes de promover.
+- Testar duas contas distintas e inspecionar respostas, logs e dados persistidos sem expor tokens.
+- Não publicar em T55 até aprovação formal de todos os testes e plano de rollback.
