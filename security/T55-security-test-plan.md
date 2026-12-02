@@ -46,3 +46,12 @@ Execução: somente em ambiente de Preview/desenvolvimento, com contas e dados f
 - Limites de uso e payload funcionam.
 - Não há regressão funcional nas rotas financeiras, IA, login, memória ou integrações.
 - Aprovação final em Preview antes de qualquer autorização de produção.
+
+## Validação das correções CORS/Pluggy
+
+21. Para cada endpoint alterado, enviar preflight de cada origem permitida e confirmar resposta CORS somente para a origem permitida.
+22. Enviar requisição com origem não permitida e confirmar 403 sem `Access-Control-Allow-Origin`.
+23. Confirmar que requisições sem Origin ainda exigem token válido e não recebem permissões CORS para navegador.
+24. Confirmar que `pluggy-connect` retorna 410 e que a página T55 continua usando somente `pluggy-connect-token`.
+25. Confirmar que `pluggy-connect-token` sem token, com token inválido e com token expirado retorna 401; com token válido emite Connect Token associado ao ID da conta autenticada.
+26. Confirmar que `pluggy-register-item` rejeita item cujo `clientUserId` não corresponde à conta autenticada.
