@@ -831,6 +831,14 @@ serve(async (req) => {
       return new Response(JSON.stringify({success:true,conversation_id:conversationId,messages:Array.isArray(rows)?rows:[]}), {status:200,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
     }
     if (payload.action === "session_init") {
+      const canInitSession = await databaseRequest("rpc/vytria_consume_rate_limit", "POST", {
+        p_bucket: "ai:session-init:" + authenticatedAccount.id, p_limit: 10, p_window_seconds: 600
+      });
+      if (canInitSession !== true) {
+        return new Response(JSON.stringify({success:false,error:"Muitas tentativas de iniciar sessão. Aguarde alguns minutos."}), {
+          status:429,headers:{...corsHeaders(req),"Content-Type":"application/json","Retry-After":"600"}
+        });
+      }
       const session=await createAISession(authenticatedAccount.id);
       return new Response(JSON.stringify({success:true,...session}),{status:200,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
     }
