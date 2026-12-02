@@ -23,4 +23,10 @@ Apply `001-baseline.sql`, then `supabase/migrations/20261202120000_security_hard
 - Functional SQL smoke test passed: lockout at five failures, rate limit allows first two and blocks third, duplicate follows/reports rejected, anonymous role denied rate-limit table/function access, service_role allowed RPC execution.
 - Smoke test transaction rolled back; verification confirmed zero accounts, posts, follows, and reports persisted.
 
-These are database-level tests only. They do not certify the Edge Functions, frontend, authentication flows, browser security, or production readiness.
+## Edge Function deployment
+- The branch version of `supabase/functions/smart-api/index.ts` is deployed in this lab as `smart-api-lab` (version 1, ACTIVE, `verify_jwt=false` because the function performs its own account-token validation).
+- The function is isolated to this lab project; the production `smart-api` and preview frontend configuration were not changed.
+- Deployment status confirms that Supabase accepted the function bundle. A successful HTTP registration/login/profile flow has not yet been executed, so runtime behavior remains unverified.
+
+## Remaining validation
+These results do not certify the frontend, full authentication lifecycle, browser security, or production readiness. Next, invoke `smart-api-lab` with synthetic credentials only and verify registration, login, invalid/expired token rejection, profile ownership, community rate limits, and account lockout.
