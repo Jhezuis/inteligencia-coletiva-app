@@ -317,7 +317,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#263b75 0%,transparent 48%),
 textarea,input{background:#0b1428!important;color:#edf4ff!important;border-color:#3a527c!important}
 button{transition:filter .18s,transform .18s}button:hover{filter:brightness(1.12)}
 
-\n#auth-required{display:none;margin:12px 0;padding:20px;border:1px solid #3a527c;border-radius:16px;background:linear-gradient(135deg,#172f48,#111c2e);color:#edf4ff;text-align:center;line-height:1.6}\n#assistant-panel.locked #auth-required{display:block}\n#assistant-panel.locked .chat-shell{display:none}\n#auth-required strong{display:block;font-size:16px;margin-bottom:6px}\n#auth-required p{margin:0;color:#b8c9df;font-size:13px}\n</style>
+\n#auth-required{display:none;margin:12px 0;padding:20px;border:1px solid #3a527c;border-radius:16px;background:linear-gradient(135deg,#172f48,#111c2e);color:#edf4ff;text-align:center;line-height:1.6}\n#assistant-panel.locked #auth-required{display:block}\n#assistant-panel.locked .chat-shell{display:none}\n#auth-required strong{display:block;font-size:16px;margin-bottom:6px}\n#auth-required p{margin:0;color:#b8c9df;font-size:13px}\n.auth-required-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}\n.auth-required-actions button{min-height:42px;padding:0 17px;border-radius:11px;font-size:13px;font-weight:750}\n#auth-login{background:#263b5b;border:1px solid #58739b;color:#edf4ff}\n#auth-register{background:linear-gradient(110deg,#38bdf8,#7dd3fc);color:#082033}\n.auth-required-actions button:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}\n</style>
 </head>
 <body>
 <header>
@@ -345,7 +345,7 @@ button{transition:filter .18s,transform .18s}button:hover{filter:brightness(1.12
   </div>
 </section>
 <div class="ad-slot" id="ad-slot-home-top" data-ad-slot="home-top" aria-hidden="true"></div>
-<section id="assistant-panel" class="locked">\n<div id="auth-required" role="status"><strong>Entre na sua conta para usar a IA VYTRIA</strong><p>Apenas usuários cadastrados e autenticados podem conversar com a VYTRIA. Faça login ou crie sua conta no site e volte aqui.</p></div>
+<section id="assistant-panel" class="locked">\n<div id="auth-required" role="status"><strong>Apenas usuários cadastrados podem utilizar a IA VYTRIA</strong><p>Entre na sua conta ou crie uma conta para continuar.</p><div class="auth-required-actions"><button id="auth-login" type="button">Entrar</button><button id="auth-register" type="button">Criar conta</button></div></div>
 <section class="chat-shell" aria-label="Conversa com a VYTRIA">
   <div class="chat-head"><span class="status-dot"></span><strong>IA VYTRIA</strong><small>Pronto para construir com você</small></div>
   <section id="chat" aria-live="polite">
@@ -509,7 +509,7 @@ function selecionarModo(modo){
 }
 let sessionToken=lerPreferencia(SESSION_KEY,"");
 let conversationId=lerPreferencia(CONVERSATION_KEY,"")||"";
-function obterTokenConta(){return lerPreferencia(ACCOUNT_TOKEN_KEY,"")||"";}\nfunction atualizarAcessoIA(){const liberado=Boolean(obterTokenConta());const painel=document.getElementById("assistant-panel");if(painel)painel.classList.toggle("locked",!liberado);return liberado;}
+function obterTokenConta(){return lerPreferencia(ACCOUNT_TOKEN_KEY,"")||"";}\nfunction solicitarAcessoConta(mode){if(window.parent!==window){window.parent.postMessage({type:"vytria-auth-request",mode:mode==="register"?"register":"login"},location.origin);return;}window.location.href="/financeiro.html#profile";}\ndocument.getElementById("auth-login")?.addEventListener("click",()=>solicitarAcessoConta("login"));\ndocument.getElementById("auth-register")?.addEventListener("click",()=>solicitarAcessoConta("register"));\nfunction atualizarAcessoIA(){const liberado=Boolean(obterTokenConta());const painel=document.getElementById("assistant-panel");if(painel)painel.classList.toggle("locked",!liberado);return liberado;}
 function novaConversaId(){conversationId=window.crypto?.randomUUID?.()||("ic-"+Date.now()+"-"+Math.random().toString(36).slice(2));salvarPreferencia(CONVERSATION_KEY,conversationId);return conversationId;}
 async function obterTokenSessao(){
  const accountToken=obterTokenConta();
