@@ -234,17 +234,17 @@ async function linkSessionDataToAccount(sessionId: string, accountId: string): P
       databaseRequest("ic_ai_memory_preferences?select=session_id&account_id=eq." + aid + "&limit=1")
     ]);
     const jobs: Promise<unknown>[] = [
-      databaseRequest("ic_ai_memory_items?session_id=eq." + sid, "PATCH", {account_id:accountId}, "return=minimal"),
-      databaseRequest("ic_ai_memory_events?session_id=eq." + sid, "PATCH", {account_id:accountId}, "return=minimal"),
-      databaseRequest("ic_ai_memory_decisions?session_id=eq." + sid, "PATCH", {account_id:accountId}, "return=minimal"),
-      databaseRequest("ic_long_term_memory?session_id=eq." + sid, "PATCH", {account_id:accountId}, "return=minimal"),
-      databaseRequest("ic_thought_cycles?session_id=eq." + sid, "PATCH", {account_id:accountId}, "return=minimal")
+      databaseRequest("ic_ai_memory_items?session_id=eq." + sid + "&or=(account_id.is.null,account_id.eq." + aid + ")", "PATCH", {account_id:accountId}, "return=minimal"),
+      databaseRequest("ic_ai_memory_events?session_id=eq." + sid + "&or=(account_id.is.null,account_id.eq." + aid + ")", "PATCH", {account_id:accountId}, "return=minimal"),
+      databaseRequest("ic_ai_memory_decisions?session_id=eq." + sid + "&or=(account_id.is.null,account_id.eq." + aid + ")", "PATCH", {account_id:accountId}, "return=minimal"),
+      databaseRequest("ic_long_term_memory?session_id=eq." + sid + "&or=(account_id.is.null,account_id.eq." + aid + ")", "PATCH", {account_id:accountId}, "return=minimal"),
+      databaseRequest("ic_thought_cycles?session_id=eq." + sid + "&or=(account_id.is.null,account_id.eq." + aid + ")", "PATCH", {account_id:accountId}, "return=minimal")
     ];
     if (!Array.isArray(profiles) || !profiles.length) jobs.push(
-      databaseRequest("ic_user_profiles?session_id=eq." + sid, "PATCH", {account_id:accountId}, "return=minimal")
+      databaseRequest("ic_user_profiles?session_id=eq." + sid + "&or=(account_id.is.null,account_id.eq." + aid + ")", "PATCH", {account_id:accountId}, "return=minimal")
     );
     if (!Array.isArray(preferences) || !preferences.length) jobs.push(
-      databaseRequest("ic_ai_memory_preferences?session_id=eq." + sid, "PATCH", {account_id:accountId}, "return=minimal")
+      databaseRequest("ic_ai_memory_preferences?session_id=eq." + sid + "&or=(account_id.is.null,account_id.eq." + aid + ")", "PATCH", {account_id:accountId}, "return=minimal")
     );
     await Promise.all(jobs.map(job => job.catch(error => {
       console.error("Falha ao vincular dado de sessão à conta:", error);
@@ -259,12 +259,17 @@ async function resolveAISession(value:unknown, accountId: string | null = null):
  const hash=await hashSessionToken(value),now=new Date().toISOString();
  const rows=await databaseRequest("ic_ai_sessions?select=session_id,account_id&token_hash=eq."+hash+"&revoked_at=is.null&expires_at=gt."+encodeURIComponent(now)+"&limit=1");
  const row=Array.isArray(rows)?rows[0]:null; if(typeof row?.session_id!=="string")return null;
- if (row.account_id && row.account_id !== accountId) return null;
+ if (row.account_id !== null && row.account_id !== undefined && row.account_id !== accountId) return null;
  const patch: Record<string,unknown> = {last_seen_at:now};
  if (accountId && !row.account_id) {
    patch.account_id = accountId;
-   await databaseRequest("ic_ai_sessions?session_id=eq."+encodeURIComponent(row.session_id),"PATCH",patch,"return=minimal");
-   await linkSessionDataToAccount(row.session_id, accountId);
+   await databaseRequest("ic_ai_sessions?session_id=eq."+encodeURIComponent(row.session_id)+"&account_id=is.null","PATCH",patch,"return=minimal");
+   const verified = await databaseRequest("ic_ai_sessions?select=session_id,account_id&session_id=eq."+encodeURIComponent(row.session_id)+"&limit=1");
+   if (Array.isArray(verified) && verified[0]?.account_id === accountId) {
+     await linkSessionDataToAccount(row.session_id, accountId);
+   } else {
+     return null;
+   }
  } else {
    databaseRequest("ic_ai_sessions?session_id=eq."+encodeURIComponent(row.session_id),"PATCH",patch,"return=minimal").catch(()=>{});
  }
@@ -517,11 +522,8 @@ async function loadPrivateMemoryContext(sessionId: string | null, accountId: str
   try {
     const ownerFilter = accountId ? "account_id=eq." + encodeURIComponent(accountId) : "session_id=eq." + encodeURIComponent(sessionId!);
     let prefs = await databaseRequest("ic_ai_memory_preferences?select=memory_enabled,revoked_at&" + ownerFilter + "&limit=1");
-    if ((!Array.isArray(prefs) || !prefs.length) && accountId && sessionId) prefs = await databaseRequest("ic_ai_memory_preferences?select=memory_enabled,revoked_at&session_id=eq." + encodeURIComponent(sessionId) + "&limit=1");
     if (!Array.isArray(prefs) || !prefs[0]?.memory_enabled || prefs[0]?.revoked_at) return "";
-    const memoryFilter = accountId && sessionId
-      ? "or=(account_id.eq." + encodeURIComponent(accountId) + ",session_id.eq." + encodeURIComponent(sessionId) + ")"
-      : ownerFilter;
+    const memoryFilter = ownerFilter;
     const rows = await databaseRequest("ic_ai_memory_items?select=memory_category,title,content,summary,importance,confidence&" + memoryFilter +
       "&status=eq.active&confirmation_status=eq.confirmed&sensitivity=eq.ordinary&or=(expires_at.is.null,expires_at.gt." +
       encodeURIComponent(new Date().toISOString()) + ")&order=importance.desc,last_used_at.desc.nullslast&limit=12");
@@ -680,8 +682,7 @@ async function handleMemoryAction(action: string, payload: any, req: Request): P
   const hasAccountToken = typeof payload.account_token === "string" && payload.account_token.length > 0;
   const account = await authenticateAIAccountToken(payload.account_token);
   if (!account) return new Response(JSON.stringify({success:false,error:"Autenticação obrigatória para operações de memória."}), {status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
-  if (hasAccountToken && !account) return new Response(JSON.stringify({success:false,error:"Sessão da conta inválida ou expirada. Entre novamente."}), {status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
-  const accountId = account?.id || null;
+  const accountId = account.id;
   const sessionId = await resolveAISession(payload.session_token, accountId);
   if (!sessionId) return new Response(JSON.stringify({success:false,error:"Sessão inválida ou não pertence à conta autenticada."}), {status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
   const ownerFilter = accountId ? "account_id=eq." + encodeURIComponent(accountId) : "session_id=eq." + encodeURIComponent(sessionId);
