@@ -259,7 +259,7 @@ async function resolveAISession(value:unknown, accountId: string | null = null):
  const hash=await hashSessionToken(value),now=new Date().toISOString();
  const rows=await databaseRequest("ic_ai_sessions?select=session_id,account_id&token_hash=eq."+hash+"&revoked_at=is.null&expires_at=gt."+encodeURIComponent(now)+"&limit=1");
  const row=Array.isArray(rows)?rows[0]:null; if(typeof row?.session_id!=="string")return null;
- if (accountId && row.account_id && row.account_id !== accountId) return null;
+ if (row.account_id && row.account_id !== accountId) return null;
  const patch: Record<string,unknown> = {last_seen_at:now};
  if (accountId && !row.account_id) {
    patch.account_id = accountId;
@@ -676,8 +676,10 @@ async function loadPortfolioContext(accountId: string): Promise<string> {
   }
 }
 
-async function handleMemoryAction(action: string, payload: any): Promise<Response | null> {
+async function handleMemoryAction(action: string, payload: any, req: Request): Promise<Response | null> {
+  const hasAccountToken = typeof payload.account_token === "string" && payload.account_token.length > 0;
   const account = await authenticateAIAccountToken(payload.account_token);
+  if (hasAccountToken && !account) return new Response(JSON.stringify({success:false,error:"Sessão da conta inválida ou expirada. Entre novamente."}), {status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
   const accountId = account?.id || null;
   const sessionId = await resolveAISession(payload.session_token, accountId);
   if (!sessionId) return new Response(JSON.stringify({success:false,error:"Sessão inválida"}), {status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
@@ -782,7 +784,9 @@ serve(async (req) => {
     }
     const payload = await req.json();
     if (typeof payload.action === "string" && payload.action.startsWith("memory_") && payload.action !== "memory_init") {
-      const memoryResponse = await handleMemoryAction(payload.action, payload);
+      const allowedMemoryActions = new Set(["memory_status","memory_consent","memory_pending","memory_propose","memory_confirm"]);
+      if (!allowedMemoryActions.has(payload.action)) return new Response(JSON.stringify({success:false,error:"Ação de memória não autorizada."}), {status:400,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
+      const memoryResponse = await handleMemoryAction(payload.action, payload, req);
       if (memoryResponse) return memoryResponse;
     }
     if (payload.action === "conversation_history") {
@@ -820,6 +824,7 @@ serve(async (req) => {
     if (hasAccountToken && !account) return new Response(JSON.stringify({success:false,error:"Sessão da conta inválida ou expirada. Entre novamente."}),{status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
     const accountId = account?.id || null;
     const sessionId = await resolveAISession(payload.session_token, accountId);
+    if (typeof payload.session_token === "string" && payload.session_token.length > 0 && !sessionId) return new Response(JSON.stringify({success:false,error:"Sessão inválida ou não pertence a esta conta."}), {status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
     const conversationContext = typeof payload.conversation_context === "string" ? clip(payload.conversation_context, 5000) : "";
     const language = payload.language === "en" ? "en" : "pt-BR";
     const languageInstruction = language === "en"
