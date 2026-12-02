@@ -1,14 +1,18 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
-const cors = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Content-Type": "application/json",
-};
+function corsHeaders(req: Request): Record<string, string> {
+  const origin = req.headers.get("origin") || "";
+  return {
+    ...(origin && originAllowed(req) ? { "Access-Control-Allow-Origin": origin, "Vary": "Origin" } : {}),
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Max-Age": "600",
+    "Content-Type": "application/json",
+  };
+}
 
 function json(data: unknown, status = 200) {
-  return new Response(JSON.stringify(data), { status, headers: cors });
+  return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
 }
 const ALLOWED_ORIGINS=new Set(["https://inteligencia-coletiva-projeto-preview.inteligencia-coletiva.workers.dev","https://inteligencia-coletiva-projeto.felipejesus1887.workers.dev","https://localhost","http://localhost","capacitor://localhost", "https://vytria-save-preview.inteligencia-coletiva.workers.dev"]);
 function originAllowed(req:Request){const origin=req.headers.get("origin");return !origin||ALLOWED_ORIGINS.has(origin);}
@@ -65,36 +69,37 @@ async function pluggyApiKey() {
 }
 
 Deno.serve(async (req: Request) => {
-  if (!originAllowed(req)) return json({success:false,message:"Origem não autorizada."},403);
-  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (req.method !== "POST") return json({ success: false, message: "Use POST." }, 405);
+  const respond = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: corsHeaders(req) });
+  if (!originAllowed(req)) return respond({success:false,message:"Origem não autorizada."},403);
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(req) });
+  if (req.method !== "POST") return respond({ success: false, message: "Use POST." }, 405);
   try {
     const payload = await req.json();
     const account = await authenticate(payload?.auth_token);
-    if (!account) return json({ success: false, message: "Sessão VYTRIA inválida ou expirada. Entre novamente." }, 401);
+    if (!account) return respond({ success: false, message: "Sessão VYTRIA inválida ou expirada. Entre novamente." }, 401);
 
     const itemId = payload?.item_id;
     if (typeof itemId !== "string" || !/^[0-9a-f-]{36}$/i.test(itemId)) {
-      return json({ success: false, message: "Identificador de conexão inválido." }, 400);
+      return respond({ success: false, message: "Identificador de conexão inválido." }, 400);
     }
 
     const apiKey = await pluggyApiKey();
     const itemResponse = await fetch("https://api.pluggy.ai/items/" + encodeURIComponent(itemId), {
       headers: { "X-API-KEY": apiKey },
     });
-    if (!itemResponse.ok) return json({ success: false, stage: "item_validation", message: "A Pluggy não confirmou essa conexão. Tente novamente." }, 502);
+    if (!itemResponse.ok) return respond({ success: false, stage: "item_validation", message: "A Pluggy não confirmou essa conexão. Tente novamente." }, 502);
     const item = await itemResponse.json();
 
     if (String(item?.clientUserId || "") !== String(account.id)) {
-      return json({ success: false, stage: "ownership", message: "A conexão não pertence à sessão atual da VYTRIA." }, 403);
+      return respond({ success: false, stage: "ownership", message: "A conexão não pertence à sessão atual da VYTRIA." }, 403);
     }
 
     const existing = await db("vytria_pluggy_connections?select=id,account_id,pluggy_item_id&pluggy_item_id=eq." + encodeURIComponent(itemId) + "&limit=1");
     if (Array.isArray(existing) && existing.length) {
       if (existing[0].account_id !== account.id) {
-        return json({ success: false, message: "Esta conexão já está vinculada a outra conta." }, 409);
+        return respond({ success: false, message: "Esta conexão já está vinculada a outra conta." }, 409);
       }
-      return json({ success: true, registered: true, alreadyRegistered: true, itemId, message: "Conexão já registrada nesta conta." });
+      return respond({ success: true, registered: true, alreadyRegistered: true, itemId, message: "Conexão já registrada nesta conta." });
     }
 
     const connectorId = Number(item?.connector?.id ?? item?.connectorId);
@@ -117,7 +122,7 @@ Deno.serve(async (req: Request) => {
       headers: { Prefer: "return=representation" },
       body: JSON.stringify(record)
     });
-    return json({
+    return respond({
       success: true,
       registered: true,
       itemId,
@@ -126,6 +131,6 @@ Deno.serve(async (req: Request) => {
       message: "Conexão Sandbox registrada com segurança na conta VYTRIA."
     });
   } catch (error) {
-    return json({ success: false, stage: "server", message: error instanceof Error ? error.message : "Não foi possível registrar a conexão." }, 500);
+    return respond({ success: false, stage: "server", message: error instanceof Error ? error.message : "Não foi possível registrar a conexão." }, 500);
   }
 });
