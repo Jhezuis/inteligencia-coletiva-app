@@ -307,7 +307,10 @@ async function handleCommunity(payload: any) {
 
   if (action === "community_list") {
     const posts = await databaseRequest("ic_community_posts?select=id,author_name,post_type,title,body,created_at,report_count&status=eq.published&order=created_at.desc&limit=30");
-    const follows = await databaseRequest("ic_community_follows?select=post_id&session_id=eq." + encodeURIComponent(sessionId));
+    const viewer = payload.auth_token ? await authenticateCommunityToken(payload.auth_token) : null;
+    const follows = viewer
+      ? await databaseRequest("ic_community_follows?select=post_id&session_id=eq." + encodeURIComponent(viewer.id))
+      : [];
     const followedIds = new Set((Array.isArray(follows) ? follows : []).map((item: any) => item.post_id));
     return { success: true, posts: (Array.isArray(posts) ? posts : []).map((post: any) => ({ ...post, followed: followedIds.has(post.id) })) };
   }
@@ -322,13 +325,13 @@ async function handleCommunity(payload: any) {
 
     if ((body.match(/https?:\/\//gi) || []).length > 2) throw new Error("Por segurança, limite a publicação a dois links.");
 
-    const recent = await databaseRequest("ic_community_posts?select=id&session_id=eq." + encodeURIComponent(sessionId) +
+    const recent = await databaseRequest("ic_community_posts?select=id&session_id=eq." + encodeURIComponent(account.id) +
       "&created_at=gte." + encodeURIComponent(new Date(Date.now() - 30 * 1000).toISOString()) + "&limit=1");
     if (Array.isArray(recent) && recent.length) throw new Error("Aguarde 30 segundos antes de publicar outra contribuição.");
 
     const authorName = account.username;
     const rows = await databaseRequest("ic_community_posts", "POST", [{
-      session_id: sessionId, author_name: authorName, post_type: postType, title, body, status: "published"
+      session_id: account.id, author_name: authorName, post_type: postType, title, body, status: "published"
     }], "return=representation");
     return { success: true, post: rows?.[0] || null, message: "Sua publicação já está na Comunidade." };
   }
@@ -341,11 +344,13 @@ async function handleCommunity(payload: any) {
     if (!/^[0-9a-f-]{36}$/i.test(postId)) throw new Error("Publicação inválida.");
 
     const rows = await databaseRequest(
-      "ic_community_posts?select=id,author_name,media_path&id=eq." + encodeURIComponent(postId) + "&limit=1"
+      "ic_community_posts?select=id,author_name,session_id,media_path&id=eq." + encodeURIComponent(postId) + "&limit=1"
     );
     const post = Array.isArray(rows) ? rows[0] : null;
     if (!post) throw new Error("Esta publicação não está disponível.");
-    if (String(post.author_name || "").trim().toLowerCase() !== String(account.username || "").trim().toLowerCase()) {
+    const ownsByAccountId = String(post.session_id || "") === String(account.id);
+    const ownsLegacyPost = String(post.author_name || "").trim().toLowerCase() === String(account.username || "").trim().toLowerCase();
+    if (!ownsByAccountId && !ownsLegacyPost) {
       throw new Error("Você só pode apagar suas próprias publicações.");
     }
 
@@ -375,33 +380,45 @@ async function handleCommunity(payload: any) {
   }
 
   if (action === "community_follow") {
+    const account = await authenticateCommunityToken(payload.auth_token);
+    if (!account) throw new Error("Entre no seu perfil para seguir publicações.");
     const postId = typeof payload.post_id === "string" ? payload.post_id : "";
     if (!/^[0-9a-f-]{36}$/i.test(postId)) throw new Error("Publicação inválida.");
     const posts = await databaseRequest("ic_community_posts?select=id&id=eq." + encodeURIComponent(postId) + "&status=eq.published&limit=1");
     if (!Array.isArray(posts) || !posts.length) throw new Error("Esta publicação não está disponível.");
+    const identity = String(account.id);
     const existing = await databaseRequest("ic_community_follows?select=id&post_id=eq." + encodeURIComponent(postId) +
-      "&session_id=eq." + encodeURIComponent(sessionId) + "&limit=1");
+      "&session_id=eq." + encodeURIComponent(identity) + "&limit=1");
     if (Array.isArray(existing) && existing.length) {
       await databaseRequest("ic_community_follows?id=eq." + encodeURIComponent(existing[0].id), "DELETE");
       return { success: true, followed: false };
     }
-    await databaseRequest("ic_community_follows", "POST", [{ post_id: postId, session_id: sessionId }], "return=minimal");
+    await databaseRequest("ic_community_follows", "POST", [{ post_id: postId, session_id: identity }], "return=minimal");
     return { success: true, followed: true };
   }
 
   if (action === "community_report") {
+    const account = await authenticateCommunityToken(payload.auth_token);
+    if (!account) throw new Error("Entre no seu perfil para denunciar publicações.");
     const postId = typeof payload.post_id === "string" ? payload.post_id : "";
     const reason = typeof payload.reason === "string" ? payload.reason.trim().slice(0, 300) : "Conteúdo inadequado";
     if (!/^[0-9a-f-]{36}$/i.test(postId)) throw new Error("Publicação inválida.");
+    const posts = await databaseRequest("ic_community_posts?select=id&id=eq." + encodeURIComponent(postId) + "&status=eq.published&limit=1");
+    if (!Array.isArray(posts) || !posts.length) throw new Error("Esta publicação não está disponível.");
+    const identity = String(account.id);
+    const recentReports = await databaseRequest("ic_community_reports?select=id&reporter_session_id=eq." + encodeURIComponent(identity) +
+      "&created_at=gte." + encodeURIComponent(new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()));
+    if (Array.isArray(recentReports) && recentReports.length >= 5) throw new Error("Aguarde 24 horas antes de enviar novas denúncias.");
     const existing = await databaseRequest("ic_community_reports?select=id&post_id=eq." + encodeURIComponent(postId) +
-      "&reporter_session_id=eq." + encodeURIComponent(sessionId) + "&limit=1");
+      "&reporter_session_id=eq." + encodeURIComponent(identity) + "&limit=1");
     if (Array.isArray(existing) && existing.length) return { success: true, message: "Você já sinalizou esta publicação." };
-    await databaseRequest("ic_community_reports", "POST", [{ post_id: postId, reporter_session_id: sessionId, reason: reason || "Conteúdo inadequado" }], "return=minimal");
+    await databaseRequest("ic_community_reports", "POST", [{ post_id: postId, reporter_session_id: identity, reason: reason || "Conteúdo inadequado" }], "return=minimal");
     const reports = await databaseRequest("ic_community_reports?select=id&post_id=eq." + encodeURIComponent(postId));
     const count = Array.isArray(reports) ? reports.length : 0;
+    // Denúncias registram um alerta para moderação; não ocultam conteúdo automaticamente.
     await databaseRequest("ic_community_posts?id=eq." + encodeURIComponent(postId), "PATCH",
-      { report_count: count, ...(count >= 3 ? { status: "hidden" } : {}), updated_at: new Date().toISOString() }, "return=minimal");
-    return { success: true, message: count >= 3 ? "A publicação foi ocultada para análise." : "Obrigado. Sua sinalização foi registrada." };
+      { report_count: count, updated_at: new Date().toISOString() }, "return=minimal");
+    return { success: true, message: "Obrigado. Sua sinalização foi registrada para análise." };
   }
 
   throw new Error("Ação da Comunidade não reconhecida.");
@@ -428,7 +445,7 @@ serve(async (req) => {
     return new Response(JSON.stringify(result), { status: 200, headers: { ...corsHeaders(req), "Content-Type": "application/json" } });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    const status = message.startsWith("Aguarde 30 segundos") ? 429
+    const status = (message.startsWith("Aguarde 30 segundos") || message.startsWith("Aguarde 24 horas")) ? 429
       : /^(Entre no seu perfil|Sua sessão expirou|Atualize sua senha|Sessão inválida|Por segurança|Publicação inválida|Esta publicação|Perfil inválido|Perfil não encontrado|A bio pode|Você só pode|Ação da Comunidade|Escolha um usuário|Informe seu nome|A senha precisa|A nova senha precisa|Senha atual incorreta|A nova senha precisa|A nova senha precisa ser diferente|Informe um nome de exibição|Informe um telefone|Informe uma renda mensal|A foto precisa|Esse nome de usuário|Esse CPF|Informe um CPF|Usuário, CPF ou senha|CPF ou senha incorretos|Muitas tentativas)/i.test(message) ? 400
       : 500;
     return new Response(JSON.stringify({ success: false, error: message }), { status, headers: { ...corsHeaders(req), "Content-Type": "application/json" } });
