@@ -128,3 +128,45 @@ Executar somente em Preview/desenvolvimento com contas e dados fictícios:
 ## 7. Resultado
 
 A auditoria foi útil e já há endurecimento preparado em branch, mas **a segurança ainda não está concluída**. A maior prioridade técnica é remover tokens persistentes do armazenamento acessível por JavaScript, implementar rate limit distribuído e comprovar isolamento entre contas em Preview. Só depois de compilar, testar e revisar o conjunto deve-se considerar uma implantação controlada.
+
+
+## 8. Achados adicionais — revisão aprofundada de 2026-12-02
+
+### 8.1 smart-api — ações da comunidade sem autenticação suficiente
+
+A revisão estática da versão da branch identificou que `community_follow` e `community_report` validam apenas um `session_id` fornecido pelo cliente. Esses caminhos não chamam `authenticateCommunityToken` antes de inserir/excluir follows ou inserir denúncias.
+
+Impacto potencial:
+- um cliente pode forjar ou trocar o identificador de sessão;
+- denúncias podem ser criadas sem comprovar uma conta autenticada;
+- o contador de denúncias é recalculado e a publicação pode ser ocultada ao atingir três denúncias;
+- a limitação de publicação de 30 segundos usa session_id e pode ser contornada com sessões diferentes, mesmo que a criação de post exija token.
+
+Classificação: **alta prioridade — abuso de integridade/disponibilidade da comunidade**. Não foi executado teste de exploração contra produção. Corrigir exigindo identidade autenticada para follow/report, vinculando o registro a account_id no servidor e aplicando rate limit atômico; manter uma identidade anônima apenas se houver requisito explícito, com controles próprios e sem permitir ocultação automática baseada apenas em denúncias não verificadas.
+
+### 8.2 Supabase — permissões e RLS conferidos para tabelas com alertas
+
+Consulta SQL de leitura confirmou:
+- As 12 tabelas listadas pelo Advisor têm RLS ativo.
+- Para as tabelas financeiras `ic_fin_import_batches`, `ic_fin_income`, `ic_fin_instruments`, `ic_fin_portfolios`, `ic_fin_transactions`, `vytria_pluggy_connections` e `vytria_pluggy_resources`, as roles `anon` e `authenticated` não têm privilégios diretos SELECT/INSERT/UPDATE na consulta realizada.
+- `ic_ai_conversation_messages` e `ic_ai_institutional_knowledge` também não concedem esses privilégios diretos a anon/authenticated.
+- `colors` e `ic_community_account_follows` têm grants para anon/authenticated, mas sem policies explícitas; RLS permanece ativo, portanto as operações diretas são bloqueadas pelas policies ausentes.
+- `theses` tem leitura pública e policy de INSERT para authenticated com `WITH CHECK (true)`. Isso permite que qualquer usuário autenticado insira linhas sem vínculo de propriedade. Confirmar se a tabela é funcional/legada e restringir ou revogar o INSERT se não houver necessidade de escrita pública.
+
+Nenhuma view/materialized view foi encontrada em `public` ou `storage` na consulta realizada. Isso não substitui auditoria de todas as rotas Edge Function e objetos em outros schemas.
+
+### 8.3 Funções SECURITY DEFINER
+
+A consulta atual encontrou `public.ic_ai_memory_decide` e `public.rls_auto_enable` como SECURITY DEFINER. Ambas exibiram ACL de EXECUTE limitada a `postgres` e `service_role`, sem concessão a anon/authenticated. `ic_ai_memory_decide` mantém `search_path=public`; qualquer futura alteração deve revisar qualificação de objetos e permissões novamente.
+
+### 8.4 Autenticação e brute force
+
+O código revisado de `smart-api` mantém hash PBKDF2 para senha, token aleatório e bloqueio após cinco tentativas incorretas por conta. Porém, o contador de falhas é atualizado com leitura seguida de PATCH, não por operação atômica. Requisições concorrentes podem disputar o contador. Também não foi identificado rate limit distribuído por IP para login/registro. Requer teste de concorrência e proteção adicional por IP/identificador, sem depender apenas do bloqueio por conta.
+
+### 8.5 Status atualizado
+
+- O Advisor continua com 12 achados informativos `rls_enabled_no_policy`; as consultas de grants reduziram a preocupação de acesso direto nas tabelas financeiras citadas.
+- Não foi comprovado vazamento de dados financeiros por acesso direto ao PostgREST nas tabelas examinadas.
+- O risco de abuso da comunidade e a policy permissiva de INSERT em `theses` precisam ser tratados.
+- Não houve alteração no banco, deploy, merge ou teste ofensivo em produção nesta etapa.
+- A classificação geral permanece: **não aprovada para produção com dados financeiros reais**.
