@@ -170,3 +170,34 @@ O código revisado de `smart-api` mantém hash PBKDF2 para senha, token aleatór
 - O risco de abuso da comunidade e a policy permissiva de INSERT em `theses` precisam ser tratados.
 - Não houve alteração no banco, deploy, merge ou teste ofensivo em produção nesta etapa.
 - A classificação geral permanece: **não aprovada para produção com dados financeiros reais**.
+
+
+## 9. Correções preparadas na branch isolada (2026-12-02)
+
+Foi atualizado `supabase/functions/smart-api/index.ts` na branch `security/t55-hardening-2026-12-02`:
+
+- `community_follow` e `community_report` agora exigem token VYTRIA válido; a identidade usada no banco é o `account.id` obtido no servidor, não o `session_id` enviado pelo cliente.
+- A listagem marca follows apenas quando há token válido e consulta pela identidade da conta.
+- Novas publicações gravam o ID da conta no campo legado `session_id`, e o cooldown de 30 segundos passa a consultar essa identidade. A exclusão preserva compatibilidade com publicações antigas pelo nome do autor, mas prioriza o vínculo por ID da conta.
+- Denúncias passam a ter limite básico de 5 por conta em 24 horas e deixam de ocultar automaticamente uma publicação ao atingir 3 denúncias. O contador é atualizado para moderação; a decisão de ocultar deve ser humana/moderada.
+- A verificação de limite em janela de 24 horas ainda é uma consulta seguida de gravação, não atômica; deve ser substituída por RPC/controle distribuído no banco antes de produção.
+
+Foi criada, mas NÃO aplicada, a migration `supabase/migrations/20261202120000_security_hardening.sql`:
+- revoga INSERT de `anon` em `public.theses`;
+- substitui a policy de INSERT para exigir `created_by = auth.uid()`;
+- adiciona índices únicos para impedir follows/denúncias duplicados em concorrência.
+
+Validações realizadas:
+- consulta somente leitura encontrou zero grupos duplicados nas chaves `(post_id, session_id)` de follows e `(post_id, reporter_session_id)` de denúncias no momento da auditoria;
+- verificações estáticas confirmaram presença de autenticação nas duas ações, uso do ID da conta, remoção do auto-hide e cooldown de publicação vinculado à conta.
+
+Limitações ainda abertas:
+- não foi executado build/compilação Deno nem teste de integração/runtime;
+- não foi testado o fluxo de comunidade em navegador com duas contas reais;
+- migration não foi executada em banco de desenvolvimento ou produção;
+- limite de denúncias ainda precisa de implementação atômica;
+- login/registro continuam sem rate limit distribuído por IP e o contador de tentativas de senha ainda é vulnerável a concorrência;
+- política de `theses` precisa ser validada contra o fluxo real de criação antes de aplicar a migration;
+- nenhum deploy, merge ou alteração de produção foi realizado.
+
+**Status:** melhoria parcial preparada na branch; não representa aprovação para operações financeiras reais nem liberação de produção.
