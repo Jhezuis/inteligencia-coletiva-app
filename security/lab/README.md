@@ -6,7 +6,7 @@ This lab uses the existing Supabase project `supabase-cobalt-forest` (project re
 - Synthetic test data only; never copy production rows, user data, tokens, or secrets.
 - Never deploy production Edge Functions from this lab.
 - Never merge lab migrations into production automatically.
-- Production T55 and the primary Supabase project remain untouched.
+- The main site is SAVE1. T55 is a version of the preview Worker, not the main site. SAVE1 and its production services remain untouched.
 - This is a focused community-security test schema, not a full clone of the VYTRIA production database.
 
 ## Applied lab migrations
@@ -25,7 +25,7 @@ Apply `001-baseline.sql`, then `supabase/migrations/20261202120000_security_hard
 
 ## Edge Function deployment
 - The branch version of `supabase/functions/smart-api/index.ts` is deployed in this lab as `smart-api-lab` (version 1, ACTIVE, `verify_jwt=false` because the function performs its own account-token validation).
-- The function is isolated to this lab project; the production `smart-api` and preview frontend configuration were not changed.
+- The function is isolated to this lab project; SAVE1, the production `smart-api`, and the preview frontend configuration were not changed.
 - Deployment status confirms that Supabase accepted the function bundle. A successful HTTP registration/login/profile flow has not yet been executed, so runtime behavior remains unverified.
 
 ## Remaining validation
