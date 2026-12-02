@@ -12,7 +12,7 @@
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#1d4260 0%,transparent 48%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 header{position:relative;z-index:30;padding:25px 18px 20px;text-align:center;border-bottom:1px solid #ffffff12;background:#0b1220a8;backdrop-filter:blur(14px)}
 .brand{display:flex;align-items:center;justify-content:center;gap:11px}
-.logo{width:42px;height:42px;display:grid;place-items:center;border:1px solid #55c5f255;border-radius:14px;background:linear-gradient(145deg,#1c4964,#13283d);font-size:22px;box-shadow:0 8px 28px #0005}
+.logo{width:42px;height:42px;display:grid;place-items:center;border:1px solid #55c5f255;border-radius:14px;background:linear-gradient(145deg,#08d9e8,#2563eb 55%,#7c3aed);font-size:22px;font-weight:900;color:#fff;box-shadow:0 8px 28px #2563eb55}
 header h1{margin:0;font-size:clamp(21px,4vw,27px);letter-spacing:-.7px}
 header p{margin:9px 0 0;color:var(--muted);font-size:13px;letter-spacing:.2px}
 main{width:min(820px,100%);margin:0 auto;padding:25px 17px 18px}
@@ -48,7 +48,8 @@ textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #55c5f21b}
 button{border:0;border-radius:11px;cursor:pointer;transition:transform .18s,background .18s,border-color .18s}
 button:active{transform:scale(.98)}
 button:disabled{opacity:.55;cursor:not-allowed}
-footer{text-align:center;color:#7488a2;font-size:11px;line-height:1.8;padding:22px 12px 28px}
+.ad-slot{display:block;width:100%;min-height:104px;margin:16px auto;border:0;border-radius:14px;background:transparent;}
+footer{text-align:center;color:#7488a2;font-size:11px;line-height:1.7;padding:14px 12px 18px;margin-top:4px}
 @media(max-width:520px){main{padding:17px 12px}.intro{padding:21px 18px;border-radius:18px}.suggestions{gap:7px}.suggestions button{font-size:11px;padding:9px 11px}#chat{padding:12px;min-height:230px}.message{max-width:94%;font-size:13px}.composer{padding:12px}.chat-head small{font-size:10px}}
 
 /* Personalização de aparência */
@@ -122,138 +123,213 @@ body[data-theme="dark"] .settings-panel h3{color:#ededed}
 body[data-theme="dark"] .settings-field select{background:#212121;color:#ededed;border-color:#505050}
 
 
-/* IC visual system v2 */
-:root{--bg:#071426;--panel:#10243b;--panel2:#0d1d32;--line:#24415f;--text:#eff7ff;--muted:#9bb2ca;--accent:#20c8f4;--accent2:#82e7ff}
-body{background:radial-gradient(ellipse at 50% -15%,#123d62 0%,transparent 52%),var(--bg)}
-header{background:rgba(7,20,38,.86);border-color:#24415f}
-.logo{border-color:#20c8f455;background:linear-gradient(145deg,#124a6d,#10243b);box-shadow:0 8px 26px #0bbbe933}
-.intro{background:linear-gradient(135deg,#153957 0%,#10243b 72%);border-color:#2b5678;box-shadow:0 18px 50px #0004}
-.chat-shell{background:#0c1d31;border-color:#24415f;box-shadow:0 18px 45px #0003}
-.chat-head,.composer{background:#10243b;border-color:#24415f}
-textarea{background:#091a2e;border-color:#31516f}
-#send{background:linear-gradient(100deg,#20c8f4,#168de9);color:#031a2b;box-shadow:0 7px 20px #20a9d933}
-.suggestions button{background:#173956;border-color:#315b7a}
-button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #20c8f4;outline-offset:2px}
-body[data-theme="light"]{background:#f2f7fc;color:#1b2b3e}
-body[data-theme="light"] header{background:#ffffffed;border-color:#d9e5f0}
-body[data-theme="light"] .intro{background:linear-gradient(135deg,#e7f6ff,#fff);border-color:#d3e4f0}
-body[data-theme="light"] .chat-shell,body[data-theme="light"] .chat-head,body[data-theme="light"] .composer{background:#fff;border-color:#d9e5f0}
-body[data-theme="light"] textarea{background:#f7faff;border-color:#d4e1ed;color:#1b2b3e}
-body[data-theme="light"] .suggestions button{background:#edf8ff;border-color:#cfe5f3;color:#1b4663}
+/* Redesign completo da página inicial */
+:root{--bg:#080d1b;--panel:#111a2d;--line:#273858;--accent:#6d8cff;--accent2:#b18cff}
+body{background:radial-gradient(ellipse at 12% 0%,#243a75 0,transparent 34%),radial-gradient(ellipse at 90% 30%,#38245d 0,transparent 30%),#080d1b;color:#f5f7ff}
+header{display:flex;align-items:center;justify-content:flex-start;gap:18px;text-align:left;padding:17px max(22px,calc((100vw - 1120px)/2));background:#0c1426eF;border-bottom:1px solid #34466b;box-shadow:0 8px 30px #02061755}
+.brand{justify-content:flex-start}
+.logo{width:46px;height:46px;border:1px solid #8296ff66;background:linear-gradient(145deg,#4169e1,#8b5cf6);border-radius:15px;box-shadow:0 8px 26px #526cff55}
+header h1{font-size:clamp(20px,3vw,25px);letter-spacing:-.8px}
+header p{margin:4px 0 0;font-size:12px;color:#aebcda}
+.settings-wrap{right:max(20px,calc((100vw - 1120px)/2));top:18px}
+.settings-button{width:44px;height:44px;background:#17233b;border-color:#40547b;border-radius:14px}
+.settings-button:hover{background:#26365a;transform:translateY(-1px)}
+.settings-panel{background:#121d33;border-color:#3b4f77;box-shadow:0 22px 60px #0009}
+.settings-field select{background:#0c1528}
+main{width:min(1120px,100%);padding:34px 22px 24px}
+.intro{padding:clamp(24px,4vw,42px);border-radius:26px;border:1px solid #657dca55;background:linear-gradient(120deg,#17284a 0%,#202047 52%,#30204b 100%);box-shadow:0 24px 65px #02061766;margin-bottom:22px}
+.intro:after{width:320px;height:320px;right:-110px;top:-170px;background:#8b9cff24;filter:blur(10px)}
+.eyebrow{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid #9aaeff55;border-radius:30px;background:#718bff18;color:#c6d2ff;font-size:10px;letter-spacing:1.5px}
+.intro h2{max-width:680px;font-size:clamp(30px,5vw,48px);line-height:1.06;letter-spacing:-1.8px;margin:16px 0 13px}
+.intro p{max-width:690px;color:#c3cce2;font-size:15px;line-height:1.75}
+.suggestions{gap:10px;margin-top:24px}
+.suggestions button{padding:11px 16px;background:#ffffff12;border:1px solid #a8b8ed55;color:#f4f6ff;border-radius:12px}
+.suggestions button:hover{background:#ffffff22;border-color:#a8b8ff;transform:translateY(-2px)}
+.chat-shell{border:1px solid #34466b;border-radius:22px;background:#101a2e;box-shadow:0 20px 55px #02061766}
+.chat-head{padding:17px 20px;background:linear-gradient(90deg,#182746,#201c3e);border-color:#34466b}
+.status-dot{background:#54e0ae;box-shadow:0 0 0 5px #54e0ae20}
+.chat-head strong{font-size:14px;letter-spacing:.1px}
+.chat-head small{color:#aab9d5}
+#chat{padding:22px;min-height:300px;max-height:58vh}
+.message{max-width:82%;padding:15px 17px;border-radius:18px;font-size:14px;line-height:1.75}
+.message.ai{background:linear-gradient(145deg,#1d2c49,#20253f);border:1px solid #3c4d70;border-bottom-left-radius:6px;color:#e8edfb}
+.message.user{background:linear-gradient(130deg,#365cce,#754bc2);border:1px solid #9caeff66;border-bottom-right-radius:6px;color:white}
+#status{padding:0 20px;color:#aebcff}
+.composer{padding:17px 19px 19px;background:#151f35;border-color:#34466b}
+.response-mode-select{background-color:#0c1528;border-color:#3d5077;color:#dce5ff}
+textarea{min-height:94px;background:#0b1427;border-color:#3a4d72;border-radius:15px;padding:15px;color:#f5f7ff}
+textarea:focus{border-color:#8b9cff;box-shadow:0 0 0 4px #718bff20}
+#send{min-height:48px;background:linear-gradient(110deg,#527cff,#9564e9);color:white;border-radius:13px;box-shadow:0 8px 22px #5d68df44}
+#clear{min-height:48px;border-radius:13px;background:#202d49;border-color:#465a80;color:#d6def1}
+.ad-slot{min-height:90px;margin:16px auto}
+footer{padding:22px 12px 28px;color:#8798b9}
+footer a{color:#a9baff}
+body[data-theme="light"]{background:radial-gradient(ellipse at 12% 0%,#dce5ff 0,transparent 34%),#f3f6fc;color:#1c2939}
+body[data-theme="light"] header{background:#ffffffed;border-color:#dce4f1}
+body[data-theme="light"] .intro{background:linear-gradient(120deg,#e4ecff,#f0e9ff);border-color:#cbd6f3}
+body[data-theme="light"] .intro p{color:#52627b}
+body[data-theme="light"] .eyebrow{background:#e2eaff;color:#465eae;border-color:#c4d0f5}
+body[data-theme="light"] .suggestions button{background:#ffffffb8;color:#30466d;border-color:#cbd6f0}
+body[data-theme="light"] .chat-shell{background:#fff;border-color:#d8e0ef}
+body[data-theme="light"] .chat-head,body[data-theme="light"] .composer{background:#f3f6fc;border-color:#d8e0ef}
+body[data-theme="light"] .chat-head small{color:#65748f}
+body[data-theme="light"] .message.ai{background:#edf2fb;color:#24364b;border-color:#dce4f1}
+body[data-theme="light"] .message.user{background:linear-gradient(130deg,#dce7ff,#eee2ff);color:#24345a;border-color:#cdd8f5}
+body[data-theme="light"] textarea,body[data-theme="light"] .response-mode-select{background:#fff;color:#1c2939;border-color:#cbd6e3}
+body[data-theme="light"] #clear{background:#fff;color:#41536a;border-color:#cbd6e3}
+body[data-theme="light"] footer{color:#64748b}
+@media(max-width:700px){
+ header{padding:13px 62px 13px 14px;gap:10px}
+ .logo{width:40px;height:40px}
+ header h1{font-size:18px}
+ header p{font-size:10px}
+ .settings-wrap{right:12px;top:10px}
+ main{padding:17px 12px 18px}
+ .intro{padding:23px 19px;border-radius:21px}
+ .intro h2{font-size:clamp(29px,8vw,38px)}
+ .intro p{font-size:13px}
+ #chat{min-height:260px;padding:14px;max-height:52vh}
+ .message{max-width:94%;font-size:13px}
+ .chat-head{padding:14px}
+ .chat-head small{max-width:42%;text-align:right}
+ .composer{padding:13px}
+ .composer-actions{gap:8px}
+ #send{font-size:13px}
+ #clear{padding:0 11px}
+}
 
 
-/* IC REDESIGN 2026 — assistente */
-:root{--bg:#07111f;--panel:#0d2033;--line:#23435f;--text:#f1f7fc;--muted:#9bb0c4;--accent:#35cafa}
-html,body{min-height:100%;background:radial-gradient(ellipse at 50% -12%,#174263 0%,transparent 46%),#07111f!important;color:#f1f7fc}
-header{position:sticky;top:0;z-index:30;padding:16px clamp(16px,4vw,42px)!important;background:rgba(7,17,31,.88)!important;border-bottom:1px solid #203e59!important;backdrop-filter:blur(22px)}
-header .brand{gap:12px}header .logo{width:42px;height:42px;border-radius:15px}
-header h1{font-size:clamp(18px,3vw,23px);letter-spacing:-.035em}
-main{width:min(900px,100%)!important;padding:28px clamp(14px,4vw,36px) 42px!important;margin:0 auto}
-.intro{padding:clamp(24px,5vw,42px)!important;border-radius:26px!important;background:radial-gradient(circle at 90% 10%,#20c8f444,transparent 32%),linear-gradient(135deg,#123653,#0b1d30 72%)!important;border:1px solid #28516d!important;box-shadow:0 22px 60px #02091488!important}
-.intro h2{font-size:clamp(29px,5vw,46px)!important;line-height:1.08;letter-spacing:-.05em;max-width:700px}
-.intro p{font-size:15px!important;line-height:1.7;color:#b6c9d9!important;max-width:660px}
-.eyebrow{color:#5cddff!important;font-weight:800;letter-spacing:.12em}
-.suggestions{gap:9px!important}.suggestions button{border:1px solid #315a76!important;background:#102d46!important;border-radius:999px!important;padding:10px 15px!important;color:#dff6ff!important}
-.chat-shell{margin-top:22px!important;border-radius:24px!important;overflow:hidden;background:#0b1d30!important;border:1px solid #24445f!important;box-shadow:0 22px 60px #02091488!important}
-.chat-head{padding:17px 20px!important;background:#102941!important;border-bottom:1px solid #24445f!important}
-#chat{padding:20px!important;min-height:250px!important;max-height:54vh;overflow:auto}
-.message{border-radius:18px!important;padding:14px 17px!important;line-height:1.55!important}
-.message.ai{background:#15334d!important;border:1px solid #28516d!important}
-.message.user{background:linear-gradient(120deg,#0e78ae,#1769bd)!important}
-.composer{padding:14px!important;background:#10253a!important;border-top:1px solid #24445f!important}
-textarea{min-height:90px;border-radius:16px!important;background:#081a2b!important;border:1px solid #31516f!important;padding:14px!important}
-#send{border-radius:13px!important;background:linear-gradient(110deg,#31d0f2,#207be1)!important;color:#04192a!important;font-weight:800}
-#clear{border-radius:13px!important}
-footer{color:#8ea6ba!important;padding:20px}
-@media(max-width:600px){header{padding:12px 14px!important}main{padding:16px 11px 28px!important}.intro{border-radius:20px!important;padding:23px 19px!important}.intro h2{font-size:30px!important}.chat-shell{border-radius:19px!important}#chat{min-height:220px;padding:14px!important}}
+/* Identidade visual VYTRIA — BUILD. CONNECT. EVOLVE. */
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#17263b;--line:#293d58;--text:#edf4ff;--muted:#9aacc4;--accent:#38bdf8;--accent2:#7dd3fc}
+header{background:#0b1220d9;border-bottom-color:#293d58}
+.logo{border-color:#38bdf855;background:linear-gradient(145deg,#164e70,#12304a);box-shadow:0 8px 28px #0284c733}
+.intro{border-color:#293d58;background:linear-gradient(135deg,#172f48 0%,#111c2e 72%)}
+.intro:after{background:#38bdf81b}
+button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
 
 
+/* Compactação da página do assistente */
+header{padding-top:10px;padding-bottom:9px;gap:10px}
+header p{margin-top:3px;font-size:11px;line-height:1.25}
+.logo{width:38px;height:38px;font-size:19px}
+.settings-wrap{top:10px}
+.settings-button{width:38px;height:38px}
+main{padding-top:12px;padding-bottom:8px}
+.intro{padding:17px 18px;border-radius:18px;margin-bottom:10px}
+.intro:after{width:220px;height:220px;right:-95px;top:-130px}
+.eyebrow{padding:5px 9px;font-size:9px;letter-spacing:1px}
+.intro h2{font-size:clamp(24px,4.5vw,34px);line-height:1.08;margin:9px 0 7px;letter-spacing:-.9px}
+.intro p{font-size:12px;line-height:1.45}
+.suggestions{gap:6px;margin-top:12px}
+.suggestions button{padding:8px 11px;font-size:11px;border-radius:10px}
+.ad-slot{min-height:0;height:0;margin:0;padding:0}
+.chat-shell{border-radius:16px}
+.chat-head{padding:10px 13px;gap:8px}
+.chat-head strong{font-size:12px}
+.chat-head small{font-size:10px}
+.status-dot{width:7px;height:7px}
+#chat{min-height:155px;max-height:44vh;padding:11px}
+.message{margin:7px 0;padding:10px 12px;font-size:12px;line-height:1.5;border-radius:13px}
+#status{min-height:14px;padding:0 13px;font-size:11px}
+.composer{padding:10px 12px 12px}
+.response-mode-wrap{margin-bottom:5px}
+.response-mode-select{padding:5px 26px 5px 10px;font-size:10px}
+textarea{min-height:58px;max-height:130px;padding:10px 11px;font-size:13px;border-radius:11px}
+.composer-actions{gap:7px;margin-top:7px}
+#send,#clear{min-height:38px;font-size:12px;border-radius:10px}
+#clear{padding:0 11px}
+footer{padding:10px 10px 12px;margin-top:0;font-size:10px;line-height:1.45}
+@media(max-width:700px){
+ header{padding:9px 56px 8px 12px;gap:8px}
+ .logo{width:34px;height:34px}
+ header h1{font-size:16px}
+ header p{font-size:9px}
+ .settings-wrap{right:9px;top:7px}
+ .settings-button{width:36px;height:36px}
+ main{padding:9px 9px 6px}
+ .intro{padding:14px 14px;border-radius:15px;margin-bottom:8px}
+ .intro h2{font-size:clamp(22px,6.5vw,30px);margin:7px 0 6px}
+ .intro p{font-size:11px;line-height:1.4}
+ .suggestions{gap:5px;margin-top:9px}
+ .suggestions button{padding:7px 9px;font-size:10px}
+ #chat{min-height:130px;max-height:40vh;padding:9px}
+ .message{max-width:96%;font-size:12px;padding:9px 10px}
+ .chat-head{padding:9px 11px}
+ .composer{padding:9px}
+ textarea{min-height:54px}
+ .composer-actions{margin-top:6px}
+ #send,#clear{min-height:36px}
+ footer{padding:8px 8px 10px;font-size:9px}
+}
 
-/* IC SOCIAL UI — início e assistente */
-:root{color-scheme:dark;--bg:#081321;--panel:#102238;--line:#263f59;--text:#eff6ff;--muted:#9db0c5;--accent:#27bde9}
-html,body{min-height:100%;background:radial-gradient(ellipse at 50% -22%,#174363 0%,transparent 48%),#081321!important;color:var(--text)!important}
-header{position:relative;display:flex!important;align-items:center;gap:14px;min-height:76px;padding:14px clamp(14px,4vw,42px)!important;background:rgba(8,19,33,.92)!important;border-bottom:1px solid #243d56!important;backdrop-filter:blur(18px)}
-header .brand{display:flex;align-items:center;gap:11px;min-width:0}
-header .brand .logo{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#1e9bd0,#315fe5);box-shadow:0 7px 20px #0d8ecb44;font-size:22px}
-header .brand h1{margin:0;font-size:clamp(16px,2vw,20px);font-weight:850;letter-spacing:-.035em;color:#f4f9ff}
-header>p{margin:0!important;color:#91a9c0!important;font-size:12px!important}
-.settings-wrap{margin-left:auto!important}
-.settings-button{width:42px;height:42px;border:1px solid #2d4965!important;border-radius:13px!important;background:#10263c!important;display:grid;align-content:center;justify-items:center;gap:4px;padding:0!important}
-.settings-button span{width:17px;height:2px;border-radius:3px;background:#b8d5e8}
-.settings-panel{top:52px!important;right:0!important;width:min(290px,calc(100vw - 24px))!important;padding:17px!important;border:1px solid #2c4b68!important;border-radius:17px!important;background:#102238!important;box-shadow:0 18px 55px #0009!important}
-.settings-panel h3{margin:0 0 14px!important;font-size:15px!important;color:#f2f8ff}
-.settings-field{display:grid;gap:7px;margin:12px 0!important}.settings-field label{color:#a9bfd2!important;font-size:11px!important;font-weight:700}
-.settings-field select{width:100%;padding:10px 12px!important;border:1px solid #34516d!important;border-radius:10px!important;background:#0a1a2b!important;color:#eaf5ff!important}
-main{width:min(1040px,100%)!important;margin:0 auto!important;padding:clamp(17px,3vw,32px) clamp(12px,3vw,24px) 28px!important;display:grid;grid-template-columns:minmax(230px,.82fr) minmax(0,1.18fr);gap:20px;align-items:start}
-.intro{align-self:stretch;padding:clamp(20px,3vw,30px)!important;border:1px solid #294963!important;border-radius:23px!important;background:radial-gradient(circle at 90% 0%,#1a83a944,transparent 42%),linear-gradient(150deg,#112b43,#0b1b2d)!important;box-shadow:0 18px 44px #020a1555!important}
-.intro .eyebrow{display:inline-flex;padding:7px 10px;border:1px solid #28627e;border-radius:30px;background:#12364c;color:#69dcf8!important;font-size:10px!important;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
-.intro h2{margin:18px 0 12px!important;font-size:clamp(25px,3.2vw,38px)!important;line-height:1.08;letter-spacing:-.055em;color:#f5faff}
-.intro>p{margin:0!important;color:#afc2d4!important;font-size:13px!important;line-height:1.75}
-.suggestions{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;margin-top:22px!important}
-.suggestions button{width:100%;text-align:left;padding:12px 14px!important;border:1px solid #2d506d!important;border-radius:12px!important;background:#102a41!important;color:#d9effb!important;font-size:12px!important;font-weight:700!important}
-.suggestions button:before{content:"✦";margin-right:9px;color:#43d0f3}
-#assistant-panel{min-width:0}
-.chat-shell{overflow:hidden;border:1px solid #29445f!important;border-radius:22px!important;background:#0d1d2e!important;box-shadow:0 20px 55px #02091477!important}
-.chat-head{display:flex!important;align-items:center;gap:9px;padding:16px 18px!important;background:linear-gradient(110deg,#122f49,#10263c)!important;border-bottom:1px solid #29445f!important}
-.chat-head strong{font-size:13px!important;color:#f0f8ff}
-.chat-head small{margin-left:auto;color:#94abc1!important;font-size:10px!important}
-.status-dot{width:9px;height:9px;border-radius:50%;background:#32d39a;box-shadow:0 0 0 4px #32d39a1c}
-#chat{min-height:310px;max-height:min(47vh,520px);overflow-y:auto;padding:18px!important;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,#0d1d2e,#0a1928)!important}
-.message{max-width:92%;padding:13px 15px!important;border-radius:16px!important;font-size:13px!important;line-height:1.65!important;white-space:pre-wrap;overflow-wrap:anywhere}
-.message.ai{align-self:flex-start;background:#17344d!important;border:1px solid #2a4c67!important;color:#e5f2fc!important;border-bottom-left-radius:5px!important}
-#status{padding:0 18px;color:#69d8f2!important;font-size:11px!important;min-height:17px}
-.composer{padding:14px!important;border-top:1px solid #29445f!important;background:#0d1d2e!important}
-.response-mode-wrap{margin-bottom:9px}
-.response-mode-select{padding:8px 11px!important;border:1px solid #31516d!important;border-radius:10px!important;background:#10283e!important;color:#c5e2f2!important;font-size:11px!important}
-#pergunta{width:100%;min-height:88px;padding:13px 14px!important;border:1px solid #34516a!important;border-radius:14px!important;background:#081827!important;color:#f0f7ff!important;font-size:13px!important;line-height:1.55;resize:vertical}
-#pergunta:focus{outline:2px solid #22bde8;outline-offset:1px}
-.composer-actions{display:flex!important;gap:9px!important;margin-top:10px!important}
-.composer-actions button{min-height:40px;padding:10px 15px!important;border:1px solid #2d5876!important;border-radius:11px!important;background:#13334b!important;color:#d8f1fc!important;font-size:11px!important;font-weight:800!important}
-#send{background:linear-gradient(110deg,#31c9ee,#287be4)!important;border:0!important;color:#061a2b!important;flex:1}
-#clear{background:transparent!important}
-footer{padding:18px 12px 24px!important;color:#8299b0!important;font-size:10px!important;text-align:center}
-footer a{color:#49c8ef!important;font-weight:700}
-body[data-theme="light"]{color-scheme:light;background:#f2f6fb!important;color:#1b2b3c!important}
-body[data-theme="light"] header{background:#ffffffed!important;border-color:#dce5ee!important}
-body[data-theme="light"] header .brand h1{color:#17283b}
-body[data-theme="light"] header>p{color:#65788d!important}
-body[data-theme="light"] .settings-button{background:#f2f7fb!important;border-color:#d7e2ed!important}
-body[data-theme="light"] .settings-button span{background:#526b82}
-body[data-theme="light"] .settings-panel{background:#fff!important;border-color:#dbe5ef!important}
-body[data-theme="light"] .settings-panel h3{color:#1d3045}
-body[data-theme="light"] .settings-field select{background:#f7faff!important;color:#21364b!important;border-color:#d7e2ed!important}
-body[data-theme="light"] .intro{background:linear-gradient(150deg,#fff,#edf6fc)!important;border-color:#d7e4ef!important}
-body[data-theme="light"] .intro h2{color:#172d42}
-body[data-theme="light"] .intro>p{color:#5f7287!important}
-body[data-theme="light"] .intro .eyebrow{background:#e5f7fc;color:#087fa8!important;border-color:#bfe8f3}
-body[data-theme="light"] .suggestions button{background:#f5faff!important;color:#29445d!important;border-color:#d7e5ef!important}
-body[data-theme="light"] .chat-shell{background:#fff!important;border-color:#d8e3ed!important}
-body[data-theme="light"] .chat-head{background:#f3f8fc!important;border-color:#dce6ef!important}
-body[data-theme="light"] .chat-head strong{color:#1d3449}
-body[data-theme="light"] .chat-head small{color:#687f94!important}
-body[data-theme="light"] #chat{background:#fff!important}
-body[data-theme="light"] .message.ai{background:#edf5fb!important;border-color:#d9e6f0!important;color:#253b50!important}
-body[data-theme="light"] .composer{background:#fff!important;border-color:#dce6ef!important}
-body[data-theme="light"] #pergunta{background:#f8fbfe!important;color:#1d3044!important;border-color:#d6e2ed!important}
-body[data-theme="light"] .response-mode-select{background:#f4f9fd!important;color:#38536c!important;border-color:#d6e2ed!important}
-body[data-theme="light"] .composer-actions button{background:#edf5fb!important;color:#28445c!important;border-color:#d7e5ef!important}
-body[data-theme="light"] #send{background:linear-gradient(110deg,#23bfe6,#287be4)!important;color:white!important}
-@media(max-width:760px){header{min-height:66px!important;flex-wrap:wrap;padding:10px 13px!important}header>p{display:none}main{display:flex!important;flex-direction:column;gap:13px!important;padding:13px 11px 20px!important}.intro{width:100%;padding:18px!important;border-radius:18px!important}.intro h2{font-size:27px!important;margin:12px 0 8px!important}.intro>p{font-size:12px!important}.suggestions{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin-top:14px!important}.suggestions button{padding:10px 8px!important;font-size:10px!important;text-align:center}.suggestions button:before{display:block;margin:0 0 5px}#assistant-panel,.chat-shell{width:100%}#chat{min-height:260px;max-height:43vh}.chat-head{padding:13px!important}.chat-head small{font-size:9px!important}}
-@media(max-width:380px){.suggestions{grid-template-columns:1fr!important}.suggestions button{text-align:left}.suggestions button:before{display:inline;margin-right:8px}}
+
+/* Separação visual explícita entre fala do usuário e resposta da IA */
+.message{position:relative;display:block;padding:13px 16px 15px}
+.message::before{display:block;margin-bottom:7px;font-size:10px;font-weight:800;letter-spacing:1.15px;line-height:1.2}
+.message.ai{width:min(94%,760px);max-width:94%;margin:15px auto 15px 0;padding-left:18px;border-left:3px solid #38bdf8;border-radius:5px 16px 16px 5px;background:linear-gradient(120deg,#172d45,#142238);color:#eaf5ff}
+.message.ai::before{content:"VYTRIA";color:#7dd3fc}
+.message.user{width:fit-content;max-width:82%;margin:15px 0 15px auto;border:1px solid #5b8fe5aa;border-radius:17px 17px 5px 17px;background:linear-gradient(135deg,#244f91,#3d438d);color:#fff}
+.message.user::before{content:"VOCÊ";color:#c7d8ff;text-align:right}
+.composer{position:relative}
+.composer::before{content:"SUA MENSAGEM";display:block;margin:0 0 8px 2px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1.2px}
+#pergunta{background:#080f1d;border:1px solid #456080;box-shadow:inset 0 1px 3px #0004}
+#pergunta:focus{border-color:#38bdf8;box-shadow:0 0 0 3px #38bdf820}
+body[data-theme="light"] .message.ai{background:#edf5fc;color:#24364b;border-left-color:#1688bd}
+body[data-theme="light"] .message.ai::before{color:#1676a5}
+body[data-theme="light"] .message.user{background:linear-gradient(135deg,#dceaff,#e8e3ff);color:#24345a;border-color:#c3d4f2}
+body[data-theme="light"] .message.user::before{color:#536b9c}
+body[data-theme="dark"] .message.ai{background:#303943;color:#ededed;border-left-color:#7dd3fc}
+body[data-theme="dark"] .message.ai::before{color:#a5dff7}
+body[data-theme="dark"] .message.user{background:#41465b;color:#f4f4f4;border-color:#626b8b}
+body[data-theme="dark"] .message.user::before{color:#d5dafa}
+@media(max-width:520px){.message.ai{width:97%;max-width:97%}.message.user{max-width:90%}}
+
+
+/* VYTRIA AI — interface exclusiva de conversa */
+html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+body{min-height:100dvh;background:#080d1b!important}
+body>header,body>footer,.intro,.ad-slot,.settings-wrap,.response-mode-wrap{display:none!important}
+main{width:100%!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;display:flex;flex-direction:column}
+#assistant-panel{width:100%;height:100%;min-height:0;display:flex;flex-direction:column}
+.chat-shell{width:100%;height:100dvh;min-height:0;max-height:100dvh;display:flex;flex-direction:column;border:0;border-radius:0;box-shadow:none;background:#080d1b}
+.chat-head{flex:0 0 auto;min-height:58px;padding:13px 58px 13px 18px;background:#101a2e;border-bottom:1px solid #293d58}
+.chat-head strong{font-size:14px;letter-spacing:.2px}
+.chat-head small{font-size:11px}
+#chat{flex:1 1 auto;min-height:0;max-height:none!important;height:auto;overflow-y:auto;padding:clamp(16px,3vw,30px);overscroll-behavior:contain}
+.message{font-size:14px;line-height:1.7;max-width:min(820px,88%);padding:14px 17px}
+#status{flex:0 0 auto;padding:0 18px;min-height:18px}
+.composer{flex:0 0 auto;padding:14px max(14px,calc((100vw - 900px)/2)) max(16px,env(safe-area-inset-bottom));background:#101a2e;border-top:1px solid #293d58}
+textarea{min-height:54px;max-height:150px;resize:none;border-radius:15px;background:#0b1427}
+.composer-actions{margin-top:9px}
+#send{min-height:46px}
+#clear{min-height:46px}
+@media(max-width:700px){
+ .chat-head{min-height:54px;padding:11px 56px 11px 14px}
+ #chat{padding:14px 12px}
+ .message{max-width:94%;font-size:13px}
+ .composer{padding:10px 10px max(12px,env(safe-area-inset-bottom))}
+ textarea{min-height:52px}
+}
+
+/* VYTRIA AI — acabamento visual alinhado ao sistema futurista */
+:root{--bg:#070b18;--panel:#10182b;--panel2:#151f36;--line:#2b4168;--text:#edf4ff;--muted:#93a5c2;--accent:#42e8f5;--accent2:#a5b9ff}
+body{background:radial-gradient(ellipse at 50% -12%,#263b75 0%,transparent 48%),radial-gradient(ellipse at 0% 90%,#124a5933,transparent 42%),#070b18!important}
+textarea,input{background:#0b1428!important;color:#edf4ff!important;border-color:#3a527c!important}
+button{transition:filter .18s,transform .18s}button:hover{filter:brightness(1.12)}
 
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><div class="logo" aria-hidden="true">🧠</div><h1>VYTRIA</h1></div>
-  <p>Várias inteligências. Uma construção coletiva.</p>
+  <div class="brand"><div class="logo" aria-hidden="true">V</div><h1>VYTRIA</h1></div>
+  <p>BUILD. CONNECT. EVOLVE.</p>
 
 <div class="settings-wrap">
   <button class="settings-button" id="settings-toggle" type="button" aria-label="Abrir configurações" aria-expanded="false" onclick="alternarConfiguracoes()"><span></span><span></span><span></span></button>
   <section class="settings-panel" id="settings-panel" aria-label="Configurações">
     <h3>Configurações</h3>
     <div class="settings-field"><label for="appearance-mode">Aparência (tema)</label><select id="appearance-mode" onchange="alterarAparencia(this.value)"><option value="auto">Automático (celular)</option><option value="light">Claro</option><option value="dark">Escuro</option></select></div>
-    <div class="settings-field"><label for="language-mode">Idioma das respostas da IA</label><select id="language-mode"><option value="pt-BR">Português (Brasil)</option><option value="en">English</option></select></div>
+    <div class="settings-field"><label for="language-mode">Linguagem</label><select id="language-mode"><option value="pt-BR">Português (Brasil)</option><option value="en">English (United States)</option></select></div>
   </section>
 </div>
 </header>
@@ -268,11 +344,12 @@ body[data-theme="light"] #send{background:linear-gradient(110deg,#23bfe6,#287be4
     <button onclick="sugerir('Crie um plano para conseguir minha primeira renda pela internet.')">Renda online</button>
   </div>
 </section>
+<div class="ad-slot" id="ad-slot-home-top" data-ad-slot="home-top" aria-hidden="true"></div>
 <section id="assistant-panel">
 <section class="chat-shell" aria-label="Conversa com a VYTRIA">
-  <div class="chat-head"><span class="status-dot"></span><strong>VYTRIA</strong><small>Pronto para construir com você</small></div>
+  <div class="chat-head"><span class="status-dot"></span><strong>Assistente coletivo</strong><small>Pronto para construir com você</small></div>
   <section id="chat" aria-live="polite">
-    <div class="message ai">Olá! Sou a VYTRIA.\n\nVamos transformar conhecimento em oportunidades reais.\n\nO que você gostaria de construir hoje?</div>
+    <div class="message ai">Olá! Sou a VYTRIA 😊 Como posso ajudar você hoje?</div>
   </section>
   <div id="status" role="status" aria-live="polite"></div>
   <section class="composer">
@@ -284,20 +361,20 @@ body[data-theme="light"] #send{background:linear-gradient(110deg,#23bfe6,#287be4
     </div>
     <textarea id="pergunta" aria-label="Sua mensagem" placeholder="Digite sua ideia ou pergunta..." onkeydown="atalho(event)"></textarea>
     <div class="composer-actions">
-      <button id="send" onclick="enviar()">Enviar mensagem ↗</button>
+      <button id="send" type="button">Enviar mensagem ↗</button>
       <button id="clear" onclick="limpar()">Nova conversa</button>
     </div>
   </section>
 </section>
 </section>
 </main>
-<footer>VYTRIA © 2026<br>Conhecimento compartilhado. Oportunidades construídas.<br><a href="./comunidade.html">Conheça nossa Comunidade</a></footer>
+<footer>VYTRIA © 2026<br>Conhecimento compartilhado. Oportunidades construídas.</footer>
 <script>
 
 const APPEARANCE_KEY="ic_appearance";
 const LANGUAGE_KEY="ic_language";
-function lerPreferencia(chave,padrao=null){try{return window.localStorage.getItem(chave)??padrao;}catch{return padrao;}}
-function salvarPreferencia(chave,valor){try{window.localStorage.setItem(chave,valor);}catch{}}
+function lerPreferencia(chave,padrao=null){try{if(chave==="ic_community_auth_token")return window.localStorage.getItem(chave)??window.sessionStorage.getItem(chave)??padrao;return window.localStorage.getItem(chave)??padrao;}catch{return padrao;}}
+function salvarPreferencia(chave,valor){try{if(chave==="ic_community_auth_token"){const store=window.localStorage.getItem("ic_remember_account")==="1"?window.localStorage:window.sessionStorage;store.setItem(chave,valor);return;}window.localStorage.setItem(chave,valor);}catch{}}
 const appearanceSelect=document.getElementById("appearance-mode");
 const languageSelect=document.getElementById("language-mode");
 function alternarConfiguracoes(){
@@ -315,77 +392,82 @@ document.addEventListener("click",event=>{
  }
 });
 function aplicarAparencia(){
- const stored=lerPreferencia(APPEARANCE_KEY)||"auto";
+ const stored=lerPreferencia(APPEARANCE_KEY)||"dark";
  const saved=["auto","light","dark"].includes(stored)?stored:"auto";
  const resolved=saved==="auto"?(window.matchMedia?.("(prefers-color-scheme: dark)")?.matches?"dark":"light"):saved;
  document.body.dataset.theme=resolved;
  if(appearanceSelect)appearanceSelect.value=saved;
 }
 function alterarAparencia(value){salvarPreferencia(APPEARANCE_KEY,value);aplicarAparencia();}
-const ASSISTANT_TRANSLATIONS={
- "Várias inteligências. Uma construção coletiva.":"Many intelligences. One collective creation.",
- "Abrir configurações":"Open settings","Configurações":"Settings",
- "Aparência (tema)":"Appearance (theme)","Idioma das respostas da IA":"AI response language",
- "Português (Brasil)":"Portuguese (Brazil)","Automático (celular)":"Automatic (device)",
- "Claro":"Light","Escuro":"Dark","Ideias que podem virar realidade":"Ideas that can become reality",
- "Transforme ideias em oportunidades.":"Turn ideas into opportunities.",
- "Um espaço para explorar possibilidades, desenvolver projetos e encontrar caminhos para gerar renda e construir negócios com apoio de inteligência artificial.":"A space to explore possibilities, develop projects, and find ways to generate income and build businesses with the support of artificial intelligence.",
- "Ganhar dinheiro":"Make money","Criar um negócio":"Start a business","Renda online":"Online income",
- "Pronto para construir com você":"Ready to build with you",
- "Olá! Sou a VYTRIA.\\n\\nVamos transformar conhecimento em oportunidades reais.\\n\\nO que você gostaria de construir hoje?":"Hello! I'm VYTRIA.\\n\\nLet's turn knowledge into real opportunities.\\n\\nWhat would you like to build today?",
- "Conversa com a VYTRIA":"Conversation with VYTRIA","Tipo de resposta":"Response type",
- "Resposta rápida":"Quick response","Resposta longa":"Long response","Sua mensagem":"Your message",
- "Digite sua ideia ou pergunta...":"Type your idea or question...",
- "Enviar mensagem ↗":"Send message ↗","Nova conversa":"New chat",
- "Conheça nossa Comunidade":"Explore our Community",
- "Conhecimento compartilhado. Oportunidades construídas.":"Shared knowledge. Opportunities built together.",
- "Nova conversa iniciada! Qual oportunidade vamos explorar hoje?":"New chat started! What opportunity shall we explore today?",
- "Preparando a melhor resposta...":"Preparing the best response...",
- "Não foi possível iniciar uma nova conversa.":"Unable to start a new chat.",
- "Erro ao consultar a inteligência.":"Error while contacting the AI.",
- "Não foi recebida uma resposta válida.":"No valid response was received.",
- "Não consegui concluir sua solicitação.":"I couldn't complete your request.",
- "Tente novamente.":"Please try again.",
- "Ocorreu um erro ao iniciar a página. Atualize e tente novamente.":"An error occurred while loading the page. Refresh and try again."
-};
-function textoAssistente(pt){return (lerPreferencia(LANGUAGE_KEY)||"pt-BR")==="en"?(ASSISTANT_TRANSLATIONS[pt]||pt):pt;}
 function alterarIdioma(value){
- if(!["pt-BR","en"].includes(value))value="pt-BR";
+ value=value==="en"?"en":"pt-BR";
  salvarPreferencia(LANGUAGE_KEY,value);
- if(languageSelect)languageSelect.value=value;
  document.documentElement.lang=value;
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
- nodes.forEach(node=>{
-  const raw=node.nodeValue,trimmed=raw.trim();
-  if(!trimmed)return;
-  const original=Object.keys(ASSISTANT_TRANSLATIONS).find(pt=>pt===trimmed||ASSISTANT_TRANSLATIONS[pt]===trimmed);
-  if(original)node.nodeValue=raw.replace(trimmed,value==="en"?ASSISTANT_TRANSLATIONS[original]:original);
- });
- ["placeholder","aria-label","title"].forEach(attr=>{
-  document.querySelectorAll("input,textarea,button,[aria-label],section").forEach(el=>{
-   const current=el.getAttribute(attr);if(!current)return;
-   const original=Object.keys(ASSISTANT_TRANSLATIONS).find(pt=>pt===current||ASSISTANT_TRANSLATIONS[pt]===current);
-   if(original)el.setAttribute(attr,value==="en"?ASSISTANT_TRANSLATIONS[original]:original);
-  });
- });
- if(document.getElementById("response-mode")){
-  document.getElementById("response-mode").options[0].text=textoAssistente("Resposta rápida");
-  document.getElementById("response-mode").options[1].text=textoAssistente("Resposta longa");
- }
- document.title=value==="en"?"VYTRIA | AI Assistant":"VYTRIA | Assistente de IA";
- window.currentTranslations={newChat:textoAssistente("Nova conversa iniciada! Qual oportunidade vamos explorar hoje?")};
+ const translations={
+  "pt-BR":{
+   settings:"Configurações",theme:"Aparência (tema)",language:"Linguagem",auto:"Automático (celular)",light:"Claro",dark:"Escuro",
+   siteName:"VYTRIA",tagline:"BUILD. CONNECT. EVOLVE.",eyebrow:"Ideias que podem virar realidade",headline:"Transforme ideias em oportunidades.",
+   intro:"Um espaço para explorar possibilidades, desenvolver projetos e encontrar caminhos para gerar renda e construir negócios com apoio de inteligência artificial.",
+   ideas:["Ganhar dinheiro","Criar um negócio","Renda online"],assistant:"Assistente coletivo",ready:"Pronto para construir com você",
+   greeting:"Olá! Sou a VYTRIA 😊 Como posso ajudar você hoje?",
+   quick:"Resposta rápida",long:"Resposta longa",placeholder:"Digite sua ideia ou pergunta...",send:"Enviar mensagem ↗",clear:"Nova conversa",
+   footer:"Conhecimento compartilhado. Oportunidades construídas.",
+   prompts:["Como posso começar a ganhar dinheiro com pouco investimento?","Quais pequenos negócios posso começar com pouco dinheiro?","Crie um plano para conseguir minha primeira renda pela internet."],
+   newChat:"Nova conversa iniciada! Qual oportunidade vamos explorar hoje?"
+  },
+  "en":{
+   settings:"Settings",theme:"Appearance (theme)",language:"Language",auto:"Automatic (device)",light:"Light",dark:"Dark",
+   siteName:"VYTRIA",tagline:"Many intelligences. One collective creation.",eyebrow:"Ideas that can become reality",headline:"Turn ideas into opportunities.",
+   intro:"A space to explore possibilities, develop projects, and find ways to generate income and build businesses with the support of artificial intelligence.",
+   ideas:["Make money","Start a business","Online income"],assistant:"Collective assistant",ready:"Ready to build with you",
+   greeting:"Hello! I'm VYTRIA 😊 How can I help you today?",
+   quick:"Quick answer",long:"Detailed answer",placeholder:"Type your idea or question...",send:"Send message ↗",clear:"New conversation",
+   footer:"Shared knowledge. Opportunities built together.",community:"Discover our Community",
+   prompts:["How can I start making money with little investment?","What small businesses can I start with little money?","Create a plan to earn my first income online."],
+   newChat:"New conversation started! What opportunity shall we explore today?"
+  },
+ };
+ const m=translations[value]||translations["pt-BR"];
+ document.querySelector("#settings-panel h3").textContent=m.settings;
+ document.querySelector('label[for="appearance-mode"]').textContent=m.theme;
+ document.querySelector('label[for="language-mode"]').textContent=m.language;
+ appearanceSelect.options[0].text=m.auto;appearanceSelect.options[1].text=m.light;appearanceSelect.options[2].text=m.dark;
+ document.querySelector("header .brand h1").textContent=m.siteName;
+  document.querySelector("header .brand + p").textContent=m.tagline;
+ document.querySelector(".intro .eyebrow").textContent=m.eyebrow;
+ document.querySelector(".intro h2").textContent=m.headline;
+ document.querySelector(".intro > p").textContent=m.intro;
+ document.querySelectorAll(".suggestions button").forEach((b,i)=>{b.textContent=m.ideas[i];b.onclick=()=>sugerir(m.prompts[i]);});
+ document.querySelector(".chat-head strong").textContent=m.assistant;
+ document.querySelector(".chat-head small").textContent=m.ready;
+ const greeting=chat.querySelector(".message.ai");if(greeting&&!historico.length)greeting.textContent=m.greeting;
+ document.querySelector("#response-mode option[value='quick']").textContent=m.quick;
+ document.querySelector("#response-mode option[value='long']").textContent=m.long;
+ pergunta.placeholder=m.placeholder;pergunta.setAttribute("aria-label",m.placeholder);
+ send.textContent=m.send;document.querySelector("#clear").textContent=m.clear;
+  document.querySelector("footer").firstChild.textContent=m.siteName+" © 2026";
+ const footer=document.querySelector("footer");
+ if(footer.childNodes[2])footer.childNodes[2].textContent=m.footer;
+ const community=footer.querySelector("a");if(community)community.textContent=m.community;
+ document.title="VYTRIA";
+ document.querySelector(".brand .logo").setAttribute("aria-label","VYTRIA");
+ document.getElementById("settings-toggle").setAttribute("aria-label",value==="en"?"Open settings":"Abrir configurações");
+ document.getElementById("chat").setAttribute("aria-label",value==="en"?"Conversation with VYTRIA":"Conversa com a VYTRIA");
+ document.getElementById("status").textContent="";
+ window.currentTranslations=m;
 }
 languageSelect?.addEventListener("change",event=>alterarIdioma(event.target.value));
+window.addEventListener("storage",event=>{if(event.key===LANGUAGE_KEY)carregarPreferencias();});
 window.alterarIdioma=alterarIdioma;
+window.addEventListener("message",event=>{if(event.origin!==location.origin||event.data?.type!=="vytria-language-change")return;const value=event.data.language;if(["pt-BR","en"].includes(value)){if(languageSelect)languageSelect.value=value;alterarIdioma(value);}});
 function carregarPreferencias(){
  aplicarAparencia();
- const savedLanguage=lerPreferencia(LANGUAGE_KEY)||"pt-BR";
- const language=["pt-BR","en"].includes(savedLanguage)?savedLanguage:"pt-BR";
+ const storedLanguage=lerPreferencia(LANGUAGE_KEY)||"pt-BR";
+ const language=storedLanguage==="en"?"en":"pt-BR";
  if(languageSelect)languageSelect.value=language;
  alterarIdioma(language);
 }
-const API="https://mnbwfmqgaejhfkghqsop.supabase.co/functions/v1/ic-ai-api";
+const API="https://mnbwfmqgaejhfkghqsop.supabase.co/functions/v1/ic-ai-api-preview";
 const chat=document.getElementById("chat");
 const pergunta=document.getElementById("pergunta");
 const statusEl=document.getElementById("status");
@@ -394,24 +476,71 @@ let historico=[];
 let ocupado=false;
 let modoResposta="quick";
 
+const SESSION_KEY="ic_ai_session_token";
+const SESSION_ACCOUNT_KEY="ic_ai_session_account_token";
+const ACCOUNT_TOKEN_KEY="ic_community_auth_token";
+const CONVERSATION_KEY="ic_ai_conversation_id";
+
 carregarPreferencias();
-if(window.matchMedia){const mediaTema=window.matchMedia("(prefers-color-scheme: dark)");mediaTema.addEventListener?.("change",()=>{if((lerPreferencia(APPEARANCE_KEY)||"auto")==="auto")aplicarAparencia();});}
-window.addEventListener("storage",event=>{if(event.key===APPEARANCE_KEY)aplicarAparencia();if(event.key===LANGUAGE_KEY)carregarPreferencias();});
-window.addEventListener("pageshow",()=>carregarPreferencias());
-window.addEventListener("focus",()=>carregarPreferencias());
+if(window.matchMedia){const mediaTema=window.matchMedia("(prefers-color-scheme: dark)");mediaTema.addEventListener?.("change",()=>{if((lerPreferencia(APPEARANCE_KEY)||"dark")==="auto")aplicarAparencia();});}
+let activeAccountToken=obterTokenConta();
+function limparConversaVisivel(){
+ historico=[];chat.innerHTML="";pergunta.value="";conversationId="";sessionToken="";
+ [SESSION_KEY,SESSION_ACCOUNT_KEY,CONVERSATION_KEY].forEach(key=>{localStorage.removeItem(key);sessionStorage.removeItem(key);});
+ statusEl.textContent="";
+}
+function sincronizarContaIA(){
+ const current=obterTokenConta();
+ if(current===activeAccountToken)return;
+ activeAccountToken=current;
+ limparConversaVisivel();
+ novaConversaId();
+  mensagem((window.currentTranslations||{}).greeting||"Olá! Sou a VYTRIA. Como posso ajudar?", "ai");
+}
+window.addEventListener("storage",event=>{
+ if(event.key===APPEARANCE_KEY)aplicarAparencia();
+ if(event.key===LANGUAGE_KEY)carregarPreferencias();
+ if(event.key===ACCOUNT_TOKEN_KEY)sincronizarContaIA();
+});
+window.addEventListener("pageshow",()=>{carregarPreferencias();sincronizarContaIA();});
+window.addEventListener("focus",()=>{carregarPreferencias();sincronizarContaIA();});
 function selecionarModo(modo){
   modoResposta=modo==="long"?"long":"quick";
 }
-let sessionToken="";
-let conversationId=window.crypto?.randomUUID?.()||("ic-"+Date.now()+"-"+Math.random().toString(36).slice(2));
-async function iniciarSessao(){
- const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"session_init",account_token:lerPreferencia("ic_community_auth_token","")||""})});
- const data=await response.json();
- if(!response.ok||!data.success||typeof data.session_token!=="string")throw new Error(data.error||textoAssistente("Não foi possível iniciar uma nova conversa."));
- sessionToken=data.session_token;
- return sessionToken;
+let sessionToken=lerPreferencia(SESSION_KEY,"");
+let conversationId=lerPreferencia(CONVERSATION_KEY,"")||"";
+function obterTokenConta(){return lerPreferencia(ACCOUNT_TOKEN_KEY,"")||"";}
+function novaConversaId(){conversationId=window.crypto?.randomUUID?.()||("ic-"+Date.now()+"-"+Math.random().toString(36).slice(2));salvarPreferencia(CONVERSATION_KEY,conversationId);return conversationId;}
+async function obterTokenSessao(){
+ const accountToken=obterTokenConta();
+ const previousAccount=lerPreferencia(SESSION_ACCOUNT_KEY,"");
+ if(sessionToken && previousAccount==="" && accountToken){
+  /* Vincula a sessão anônima atual à conta recém-autenticada, preservando o contexto desta aba. */
+  salvarPreferencia(SESSION_ACCOUNT_KEY,accountToken);
+ }else if(previousAccount!==accountToken){
+  sessionToken="";salvarPreferencia(SESSION_KEY,"");salvarPreferencia(SESSION_ACCOUNT_KEY,accountToken);
+ }
+ if(sessionToken)return sessionToken;
+ const init=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"session_init",account_token:obterTokenConta()})});
+ const data=await init.json();
+ if(!init.ok||!data.success||!data.session_token)throw new Error(data.error||"Não foi possível iniciar uma sessão privada.");
+ sessionToken=data.session_token;salvarPreferencia(SESSION_KEY,sessionToken);salvarPreferencia(SESSION_ACCOUNT_KEY,obterTokenConta());return sessionToken;
 }
-let sessionPromise=iniciarSessao();
+async function carregarHistoricoSalvo(){
+ const accountToken=obterTokenConta();if(!accountToken)return;
+ try{
+  const tokenSessao=await obterTokenSessao();
+  const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"conversation_history",session_token:tokenSessao,account_token:accountToken})});
+  const data=await response.json();if(!response.ok||!data.success)return;
+  if(Array.isArray(data.messages)&&data.messages.length){
+   historico=data.messages.map(m=>({role:m.role,content:m.content})).slice(-30);
+   chat.innerHTML="";
+   historico.forEach(item=>mensagem(item.content,item.role==="user"?"user":"ai"));
+   conversationId=data.conversation_id||conversationId||novaConversaId();
+   salvarPreferencia(CONVERSATION_KEY,conversationId);
+  }
+ }catch(error){console.warn("Não foi possível recuperar a conversa salva.");}
+}
 function mensagem(texto,tipo){
   const div=document.createElement("div");
   div.className="message "+tipo;
@@ -424,20 +553,24 @@ function atalho(event){
   if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();enviar();}
 }
 async function enviar(){
+  sincronizarContaIA();
   const texto=pergunta.value.trim();
   if(!texto||ocupado)return;
   ocupado=true;send.disabled=true;pergunta.value="";
   mensagem(texto,"user");
-  statusEl.textContent=textoAssistente("Preparando a melhor resposta...");
+  statusEl.textContent="Preparando a melhor resposta...";
   const contexto=historico.slice(-8).map(item=>(item.role==="user"?"Pessoa: ":"Inteligência: ")+item.content).join("\n\n");
   const lang=lerPreferencia(LANGUAGE_KEY)||"pt-BR";
-  const languageInstruction=lang==="en"?"Respond only in English.":"Responda exclusivamente em português do Brasil.";
+  const languageInstruction=lang==="en"?"Respond in natural US English.":"Responda em português do Brasil.";
+  const question=languageInstruction+"\n\n"+texto;
   try{
-    await sessionPromise;
-    const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:texto,current_message:texto,account_token:lerPreferencia("ic_community_auth_token","")||"",session_token:sessionToken,conversation_id:conversationId,conversation_context:contexto,response_mode:modoResposta,language:lang,provider:"VYTRIA"})});
+    const tokenSessao=await obterTokenSessao();
+    if(!conversationId)novaConversaId();
+     const resposta=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:question,current_message:texto,session_token:tokenSessao,account_token:obterTokenConta(),conversation_id:conversationId,conversation_context:contexto,response_mode:modoResposta})});
     const dados=await resposta.json();
-    if(!resposta.ok)throw new Error(dados.error||textoAssistente("Erro ao consultar a inteligência."));
-    const resultado=dados.synthesis||dados.answer||dados.responses?.gemini?.answer||dados.responses?.groq?.answer||textoAssistente("Não foi recebida uma resposta válida.");
+    if(!resposta.ok)throw new Error(dados.error||"Erro ao consultar a inteligência.");
+    const resultado=dados.synthesis||dados.answer||"Não foi possível responder agora. Tente novamente em instantes.";
+    if(dados.conversation_id){conversationId=dados.conversation_id;salvarPreferencia(CONVERSATION_KEY,conversationId);}
     mensagem(resultado,"ai");
     historico.push({role:"user",content:texto},{role:"assistant",content:resultado});
     historico=historico.slice(-16);
@@ -449,13 +582,12 @@ async function enviar(){
 }
 function limpar(){
   if(ocupado)return;
-  historico=[];chat.innerHTML="";
-  conversationId=window.crypto?.randomUUID?.()||("ic-"+Date.now()+"-"+Math.random().toString(36).slice(2));
-  sessionPromise=iniciarSessao();
+  historico=[];chat.innerHTML="";novaConversaId();
   mensagem((window.currentTranslations||{}).newChat||"Nova conversa iniciada! Qual oportunidade vamos explorar hoje?","ai");
 }
 
 /* Garantir que os comandos usados nos atributos onclick estejam disponíveis globalmente. */
+novaConversaId();
 Object.assign(window,{
   alternarConfiguracoes,
   alterarAparencia,
@@ -466,12 +598,36 @@ Object.assign(window,{
   enviar,
   limpar
 });
+/* Vincula o envio diretamente ao botão, sem depender de onclick inline. */
+send.addEventListener("click", enviar);
 /* Exibir falhas de inicialização em vez de deixar a interface silenciosamente inativa. */
 window.addEventListener("error",event=>{
   const status=document.getElementById("status");
-  if(status)status.textContent=textoAssistente("Ocorreu um erro ao iniciar a página. Atualize e tente novamente.");
+  if(status)status.textContent="Ocorreu um erro ao iniciar a página. Atualize e tente novamente.";
 });
 
+</script>
+
+<script>
+/* Atualização por gesto de puxar para baixo no topo da página */
+(function(){
+ let startY=0,startX=0,armed=false,refreshed=false;
+ const topPosition=()=>Math.max(window.scrollY||0,document.documentElement.scrollTop||0,document.body?.scrollTop||0);
+ document.addEventListener("touchstart",event=>{
+  if(event.touches.length!==1)return;
+  startY=event.touches[0].clientY;startX=event.touches[0].clientX;
+  armed=topPosition()<=2&&!event.target.closest?.("#chat,textarea,input,select,video,.ic-official-view,.profile-modal,.post-edit-modal");refreshed=false;
+ },{passive:true});
+ document.addEventListener("touchmove",event=>{
+  if(!armed||refreshed||event.touches.length!==1)return;
+  const dy=event.touches[0].clientY-startY;
+  const dx=Math.abs(event.touches[0].clientX-startX);
+  if(dx>Math.abs(dy)||dy<0||topPosition()>2){armed=false;return;}
+  if(dy>=90){refreshed=true;armed=false;window.location.reload();}
+ },{passive:true});
+ document.addEventListener("touchend",()=>{armed=false;},{passive:true});
+ document.addEventListener("touchcancel",()=>{armed=false;},{passive:true});
+})();
 </script>
 </body>
 </html>
