@@ -86,7 +86,7 @@ async function findAssets(query: string, assetType?: string): Promise<any[]> {
 async function listPositions(accountId: string): Promise<any[]> {
   const aid = encodeURIComponent(accountId);
   const [transactions, instruments] = await Promise.all([
-    db("ic_fin_transactions?select=symbol,market,side,quantity,unit_price,fees,trade_date,currency&account_id=eq." + aid + "&order=trade_date.asc&limit=2000"),
+    db("ic_fin_transactions?select=id,symbol,market,side,quantity,unit_price,fees,trade_date,currency,created_at&account_id=eq." + aid + "&order=trade_date.asc,created_at.asc&limit=2000"),
     db("ic_fin_instruments?select=symbol,market,asset_type,name&limit=2000")
   ]);
   const catalog = new Map<string, any>();
