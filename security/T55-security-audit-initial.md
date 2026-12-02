@@ -103,3 +103,22 @@ A maior parte das tabelas de aplicação tem policy explícita `deny_direct_clie
 - A função chamada pela página `/assistente.html` na T55 é `ic-ai-api-preview` (versão 12), não `ic-ai-api`. Ela valida o token de conta, exige sessão vinculada à conta, restringe a allowlist de ações e aplica allowlist de origens. Não foi encontrado rate limit por conta/IP.
 - O chat de `/assistente.html` usa `textContent` para inserir o conteúdo das mensagens; portanto, essa renderização específica não demonstrou injeção HTML. A revisão de XSS deve continuar nas demais telas e campos.
 - O endpoint financeiro principal chamado pela T55 é `smart-api`; ele usa token aleatório de 32 bytes, hash SHA-256, expiração de 30 dias e bloqueio após cinco tentativas de senha por 15 minutos.
+
+## Correções preparadas na branch de segurança — 2026-12-02
+
+As seguintes alterações foram feitas somente nos snapshots de código desta branch; não houve deploy no Supabase nem alteração do Worker T55 em produção:
+
+- `vytria-finance-api`: removido CORS curinga; respostas passam a refletir somente origens explicitamente permitidas e a rejeitar origens não autorizadas.
+- `pluggy-connect-token` e `pluggy-register-item`: removido CORS curinga; mantida validação de origem e autenticação por token VYTRIA, com cabeçalhos CORS dinâmicos.
+- `pluggy-connect`: endpoint legado não autenticado desativado com HTTP 410. O fluxo usado pelo Worker T55 é `pluggy-connect-token`, que valida a sessão da conta.
+- Não foram alteradas credenciais, tabelas, policies, segredos ou dados.
+
+### Itens ainda pendentes — não declarar resolvidos
+
+1. Rate limit distribuído para `ic-ai-api-preview` e APIs financeiras: requer desenho de quota atômica no banco/serviço, limites por conta e IP e testes de concorrência. Limite em memória de uma instância não seria proteção suficiente.
+2. Token no armazenamento do navegador: migrar para sessão segura HttpOnly exige mudança coordenada de login, renovação, logout e chamadas do frontend; não fazer troca parcial que bloqueie usuários.
+3. CSP, frame protection e Permissions-Policy no Worker: precisa inventário de dependências e validação em Report-Only para não quebrar scripts/integrações.
+4. Testes reais A/B de isolamento: ainda não executados; exigem contas fictícias e ambiente de Preview.
+5. Compilação/testes automatizados das funções alteradas e revisão funcional antes de deploy.
+
+**Status:** correções preparadas em branch isolada; ainda não validadas em runtime e não implantadas. Nenhuma correção deve ser considerada ativa na aplicação até passar por testes e deploy autorizado.
