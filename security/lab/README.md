@@ -27,9 +27,9 @@ Apply `001-baseline.sql`, then `supabase/migrations/20261202120000_security_hard
 - The branch version of `supabase/functions/smart-api/index.ts` is deployed in this lab as `smart-api-lab` (version 1, ACTIVE, `verify_jwt=false` because the function performs its own account-token validation).
 - The function is isolated to this lab project; SAVE1 and the production `smart-api` remain untouched.
 - Preview Worker version **V58** (`9c2e7ca8-4146-44d9-820b-bda2af9072d5`) is deployed at 100% traffic on `inteligencia-coletiva-projeto-preview`.
-- The preview financial page now sends account registration/login requests to `smart-api-lab` in this test project. It does not use the production `smart-api` for those account actions.
+- All Supabase project URLs embedded in the preview Worker were redirected to this test project. Account registration/login uses `smart-api-lab`; other integrations whose lab functions have not been deployed (including the assistant and Pluggy backend functions) fail closed rather than calling production.
 - The preview Worker adds CSP (`frame-ancestors 'none'`, `object-src 'none'`), `X-Frame-Options: DENY`, `Permissions-Policy`, and HSTS. T55 (`24bac287-9ed8-4476-80fa-d12d23346416`) remains the known rollback version.
-- The assistant page's AI endpoint has not yet been migrated to a lab function; do not treat AI runtime testing as isolated or validated.
+- Assistant AI and Pluggy backend runtime remain unavailable in the lab until their isolated Edge Functions and dependencies are deployed; they are not routed to production.
 - Deployment status confirms that Supabase accepted the function bundle. A successful HTTP registration/login/profile flow has not yet been executed, so runtime behavior remains unverified.
 
 ## Remaining validation
