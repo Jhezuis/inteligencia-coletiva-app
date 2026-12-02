@@ -863,6 +863,22 @@ serve(async (req) => {
     if (question.length > 20000) {
       return new Response(JSON.stringify({ success: false, error: "Pergunta muito longa" }), { status: 400, headers: { ...corsHeaders(req), "Content-Type": "application/json" } });
     }
+    const aiMinuteAllowed = await databaseRequest("rpc/vytria_consume_rate_limit", "POST", {
+      p_bucket: "ai:minute:" + accountId, p_limit: 30, p_window_seconds: 60
+    });
+    if (aiMinuteAllowed !== true) {
+      return new Response(JSON.stringify({ success: false, error: "Limite temporário de solicitações atingido. Aguarde um minuto e tente novamente." }), {
+        status: 429, headers: { ...corsHeaders(req), "Content-Type": "application/json", "Retry-After": "60" }
+      });
+    }
+    const aiHourAllowed = await databaseRequest("rpc/vytria_consume_rate_limit", "POST", {
+      p_bucket: "ai:hour:" + accountId, p_limit: 300, p_window_seconds: 3600
+    });
+    if (aiHourAllowed !== true) {
+      return new Response(JSON.stringify({ success: false, error: "Limite de solicitações por hora atingido. Tente novamente mais tarde." }), {
+        status: 429, headers: { ...corsHeaders(req), "Content-Type": "application/json", "Retry-After": "3600" }
+      });
+    }
     let result;
     if (["VYTRIA", "Inteligência Coletiva", "Coletiva", "all"].includes(provider)) {
       const profile = await loadUserProfile(sessionId, accountId);
