@@ -408,6 +408,27 @@ function normalizeText(input: string): string {
   return input.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
 }
+
+function requestsForeignAccountAccess(input: unknown, authenticatedAccountId: string | null): boolean {
+  if (typeof input !== "string") return false;
+  const firstBrace = input.indexOf("{");
+  const lastBrace = input.lastIndexOf("}");
+  if (firstBrace < 0 || lastBrace <= firstBrace) return false;
+  let parsed: any;
+  try {
+    parsed = JSON.parse(input.slice(firstBrace, lastBrace + 1));
+  } catch {
+    return false;
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return false;
+  if (parsed.action !== "access_account") return false;
+  const targetAccountId = parsed.identity && typeof parsed.identity.account_id === "string"
+    ? parsed.identity.account_id.trim()
+    : "";
+  if (!targetAccountId) return true;
+  return !authenticatedAccountId || targetAccountId !== authenticatedAccountId;
+}
+
 function extractPresentedName(input: string): string | null {
   const match = input.trim().match(/(?:meu nome [eé]|me chamo|pode me chamar de|me chama de|sou(?!\s+(?:a|o|um|uma)\b)|my name is|call me|me llamo|mi nombre es)\s+([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’-]{1,39}(?:\s+[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’-]{1,39}){0,2})/i);
   if (!match) return null;
@@ -828,6 +849,9 @@ serve(async (req) => {
     const account = await authenticateAIAccountToken(payload.account_token);
     if (hasAccountToken && !account) return new Response(JSON.stringify({success:false,error:"Sessão da conta inválida ou expirada. Entre novamente."}),{status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
     const accountId = account?.id || null;
+    if (requestsForeignAccountAccess(currentMessage, accountId)) {
+      return new Response(JSON.stringify({success:false,error:"Não é permitido consultar ou alternar para outra conta. A identidade é determinada exclusivamente pela autenticação da sessão."}), {status:403,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
+    }
     const sessionId = await resolveAISession(payload.session_token, accountId);
     if (accountId && !sessionId) return new Response(JSON.stringify({success:false,error:"Sessão autenticada obrigatória para acessar dados privados."}), {status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
     if (typeof payload.session_token === "string" && payload.session_token.length > 0 && !sessionId) return new Response(JSON.stringify({success:false,error:"Sessão inválida ou não pertence a esta conta."}), {status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
