@@ -215,3 +215,13 @@ A implementação foi aprofundada na mesma branch:
 Atenção: esses limites são por conta. Ainda não há limitação distribuída por IP para tentativas de login/registro ou chamadas de IA. Isso exige uma fonte confiável de IP e política específica por endpoint; não usar cabeçalhos de IP enviados livremente pelo cliente como identidade confiável.
 
 A migration permanece apenas no repositório/branch e NÃO foi executada. É obrigatório testar a migration em banco de desenvolvimento e validar as permissões das RPCs antes de qualquer publicação.
+
+
+### Complemento — proteção da API de IA
+
+A função `supabase/functions/ic-ai-api-preview/index.ts` agora consome limites atômicos por conta antes de encaminhar uma pergunta ao provedor:
+- até 30 solicitações por minuto;
+- até 300 solicitações por hora;
+- respostas HTTP 429 com `Retry-After` quando o limite é excedido.
+
+O limite é aplicado após validar token, sessão e tamanho da pergunta, e antes de chamar o provedor de IA. A política é por conta, não por IP. Operações de inicialização de sessão e recuperação de histórico retornam antes desse limite; precisam de proteção específica contra abuso de volume caso sejam expostas publicamente.
