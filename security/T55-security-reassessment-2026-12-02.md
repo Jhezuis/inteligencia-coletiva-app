@@ -225,3 +225,5 @@ A função `supabase/functions/ic-ai-api-preview/index.ts` agora consome limites
 - respostas HTTP 429 com `Retry-After` quando o limite é excedido.
 
 O limite é aplicado após validar token, sessão e tamanho da pergunta, e antes de chamar o provedor de IA. A política é por conta, não por IP. Operações de inicialização de sessão e recuperação de histórico retornam antes desse limite; precisam de proteção específica contra abuso de volume caso sejam expostas publicamente.
+
+A inicialização de sessões de IA também recebeu limite de 10 tentativas por conta a cada 10 minutos. A recuperação de histórico e ações de memória ainda devem receber limites dedicados; o controle de volume por IP permanece pendente.
