@@ -679,10 +679,11 @@ async function loadPortfolioContext(accountId: string): Promise<string> {
 async function handleMemoryAction(action: string, payload: any, req: Request): Promise<Response | null> {
   const hasAccountToken = typeof payload.account_token === "string" && payload.account_token.length > 0;
   const account = await authenticateAIAccountToken(payload.account_token);
+  if (!account) return new Response(JSON.stringify({success:false,error:"Autenticação obrigatória para operações de memória."}), {status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
   if (hasAccountToken && !account) return new Response(JSON.stringify({success:false,error:"Sessão da conta inválida ou expirada. Entre novamente."}), {status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
   const accountId = account?.id || null;
   const sessionId = await resolveAISession(payload.session_token, accountId);
-  if (!sessionId) return new Response(JSON.stringify({success:false,error:"Sessão inválida"}), {status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
+  if (!sessionId) return new Response(JSON.stringify({success:false,error:"Sessão inválida ou não pertence à conta autenticada."}), {status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
   const ownerFilter = accountId ? "account_id=eq." + encodeURIComponent(accountId) : "session_id=eq." + encodeURIComponent(sessionId);
   if (action === "memory_status") {
     const rows = await databaseRequest("ic_ai_memory_preferences?select=memory_enabled,auto_capture_enabled,collective_sharing_enabled,consent_version,consented_at,revoked_at&" + ownerFilter + "&limit=1");
@@ -783,6 +784,9 @@ serve(async (req) => {
       return new Response(JSON.stringify({ success: false, error: "Use POST" }), { status: 405, headers: { ...corsHeaders(req), "Content-Type": "application/json" } });
     }
     const payload = await req.json();
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) return new Response(JSON.stringify({success:false,error:"Corpo JSON inválido."}), {status:400,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
+    const allowedActions = new Set(["session_init","conversation_history","memory_status","memory_consent","memory_pending","memory_propose","memory_confirm"]);
+    if (payload.action !== undefined && (typeof payload.action !== "string" || !allowedActions.has(payload.action))) return new Response(JSON.stringify({success:false,error:"Comando não reconhecido ou não autorizado."}), {status:400,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
     if (typeof payload.action === "string" && payload.action.startsWith("memory_") && payload.action !== "memory_init") {
       const allowedMemoryActions = new Set(["memory_status","memory_consent","memory_pending","memory_propose","memory_confirm"]);
       if (!allowedMemoryActions.has(payload.action)) return new Response(JSON.stringify({success:false,error:"Ação de memória não autorizada."}), {status:400,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
@@ -824,6 +828,7 @@ serve(async (req) => {
     if (hasAccountToken && !account) return new Response(JSON.stringify({success:false,error:"Sessão da conta inválida ou expirada. Entre novamente."}),{status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
     const accountId = account?.id || null;
     const sessionId = await resolveAISession(payload.session_token, accountId);
+    if (accountId && !sessionId) return new Response(JSON.stringify({success:false,error:"Sessão autenticada obrigatória para acessar dados privados."}), {status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
     if (typeof payload.session_token === "string" && payload.session_token.length > 0 && !sessionId) return new Response(JSON.stringify({success:false,error:"Sessão inválida ou não pertence a esta conta."}), {status:401,headers:{...corsHeaders(req),"Content-Type":"application/json"}});
     const conversationContext = typeof payload.conversation_context === "string" ? clip(payload.conversation_context, 5000) : "";
     const language = payload.language === "en" ? "en" : "pt-BR";
