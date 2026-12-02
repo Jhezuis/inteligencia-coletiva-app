@@ -1019,9 +1019,12 @@ $('tradeDate').value=$('divDate').value=new Date().toISOString().slice(0,10);$('
 #tradeForm .trade-side-btn.is-active.is-sell:hover,
 #tradeForm .trade-side-btn.is-active.is-sell:focus{background:#a93643!important;color:#fff!important;border-color:#c34a57!important}
 
-/* T102 — data e horário compactos no histórico + Ajuda IA em janela */
-#tradeRows td.trade-actions-cell{display:flex;align-items:center;justify-content:flex-end;gap:7px;white-space:nowrap;min-width:154px}
-#tradeRows .trade-created-at{display:inline-block;margin-left:2px;color:#91a3bd;font-size:10px;font-weight:650;letter-spacing:.1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* T103 — histórico compacto e expansível conforme o conteúdo */
+#tradeRows td{padding:7px 6px;line-height:1.25;vertical-align:middle;white-space:normal;overflow-wrap:anywhere}
+#tradeRows td:nth-child(1),#tradeRows td:nth-child(3){white-space:nowrap}
+#tradeRows td.trade-actions-cell{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px;min-width:0;white-space:normal}
+#tradeRows td.trade-actions-cell button{margin:0!important;padding:5px 7px;font-size:9px;line-height:1.2}
+#tradeRows .trade-created-at{display:inline-block;margin:0;color:#91a3bd;font-size:9px;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
 .ai-help-overlay{inset:0!important;padding:14px!important;display:grid!important;place-items:center!important;background:rgba(5,10,24,.72)!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important}
 .ai-help-window{width:min(460px,calc(100vw - 24px))!important;height:min(620px,78dvh)!important;max-height:78dvh!important;border:1px solid rgba(123,164,255,.30)!important;border-radius:18px!important;box-shadow:0 22px 70px rgba(0,0,0,.52),0 0 28px rgba(71,123,255,.13)!important;overflow:hidden!important}
 .ai-help-window iframe{width:100%;height:100%;min-height:0;flex:1;display:block;border-radius:0 0 17px 17px}
