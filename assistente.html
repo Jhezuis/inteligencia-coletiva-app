@@ -317,7 +317,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#263b75 0%,transparent 48%),
 textarea,input{background:#0b1428!important;color:#edf4ff!important;border-color:#3a527c!important}
 button{transition:filter .18s,transform .18s}button:hover{filter:brightness(1.12)}
 
-</style>
+\n#auth-required{display:none;margin:12px 0;padding:20px;border:1px solid #3a527c;border-radius:16px;background:linear-gradient(135deg,#172f48,#111c2e);color:#edf4ff;text-align:center;line-height:1.6}\n#assistant-panel.locked #auth-required{display:block}\n#assistant-panel.locked .chat-shell{display:none}\n#auth-required strong{display:block;font-size:16px;margin-bottom:6px}\n#auth-required p{margin:0;color:#b8c9df;font-size:13px}\n</style>
 </head>
 <body>
 <header>
@@ -345,9 +345,9 @@ button{transition:filter .18s,transform .18s}button:hover{filter:brightness(1.12
   </div>
 </section>
 <div class="ad-slot" id="ad-slot-home-top" data-ad-slot="home-top" aria-hidden="true"></div>
-<section id="assistant-panel">
+<section id="assistant-panel" class="locked">\n<div id="auth-required" role="status"><strong>Entre na sua conta para usar a IA VYTRIA</strong><p>Apenas usuários cadastrados e autenticados podem conversar com a VYTRIA. Faça login ou crie sua conta no site e volte aqui.</p></div>
 <section class="chat-shell" aria-label="Conversa com a VYTRIA">
-  <div class="chat-head"><span class="status-dot"></span><strong>Assistente coletivo</strong><small>Pronto para construir com você</small></div>
+  <div class="chat-head"><span class="status-dot"></span><strong>IA VYTRIA</strong><small>Pronto para construir com você</small></div>
   <section id="chat" aria-live="polite">
     <div class="message ai">Olá! Sou a VYTRIA 😊 Como posso ajudar você hoje?</div>
   </section>
@@ -408,7 +408,7 @@ function alterarIdioma(value){
    settings:"Configurações",theme:"Aparência (tema)",language:"Linguagem",auto:"Automático (celular)",light:"Claro",dark:"Escuro",
    siteName:"VYTRIA",tagline:"BUILD. CONNECT. EVOLVE.",eyebrow:"Ideias que podem virar realidade",headline:"Transforme ideias em oportunidades.",
    intro:"Um espaço para explorar possibilidades, desenvolver projetos e encontrar caminhos para gerar renda e construir negócios com apoio de inteligência artificial.",
-   ideas:["Ganhar dinheiro","Criar um negócio","Renda online"],assistant:"Assistente coletivo",ready:"Pronto para construir com você",
+   ideas:["Ganhar dinheiro","Criar um negócio","Renda online"],assistant:"IA VYTRIA",ready:"Pronto para construir com você",
    greeting:"Olá! Sou a VYTRIA 😊 Como posso ajudar você hoje?",
    quick:"Resposta rápida",long:"Resposta longa",placeholder:"Digite sua ideia ou pergunta...",send:"Enviar mensagem ↗",clear:"Nova conversa",
    footer:"Conhecimento compartilhado. Oportunidades construídas.",
@@ -419,7 +419,7 @@ function alterarIdioma(value){
    settings:"Settings",theme:"Appearance (theme)",language:"Language",auto:"Automatic (device)",light:"Light",dark:"Dark",
    siteName:"VYTRIA",tagline:"Many intelligences. One collective creation.",eyebrow:"Ideas that can become reality",headline:"Turn ideas into opportunities.",
    intro:"A space to explore possibilities, develop projects, and find ways to generate income and build businesses with the support of artificial intelligence.",
-   ideas:["Make money","Start a business","Online income"],assistant:"Collective assistant",ready:"Ready to build with you",
+   ideas:["Make money","Start a business","Online income"],assistant:"VYTRIA AI",ready:"Ready to build with you",
    greeting:"Hello! I'm VYTRIA 😊 How can I help you today?",
    quick:"Quick answer",long:"Detailed answer",placeholder:"Type your idea or question...",send:"Send message ↗",clear:"New conversation",
    footer:"Shared knowledge. Opportunities built together.",community:"Discover our Community",
@@ -483,7 +483,7 @@ const CONVERSATION_KEY="ic_ai_conversation_id";
 
 carregarPreferencias();
 if(window.matchMedia){const mediaTema=window.matchMedia("(prefers-color-scheme: dark)");mediaTema.addEventListener?.("change",()=>{if((lerPreferencia(APPEARANCE_KEY)||"dark")==="auto")aplicarAparencia();});}
-let activeAccountToken=obterTokenConta();
+let activeAccountToken=obterTokenConta();\natualizarAcessoIA();
 function limparConversaVisivel(){
  historico=[];chat.innerHTML="";pergunta.value="";conversationId="";sessionToken="";
  [SESSION_KEY,SESSION_ACCOUNT_KEY,CONVERSATION_KEY].forEach(key=>{localStorage.removeItem(key);sessionStorage.removeItem(key);});
@@ -509,7 +509,7 @@ function selecionarModo(modo){
 }
 let sessionToken=lerPreferencia(SESSION_KEY,"");
 let conversationId=lerPreferencia(CONVERSATION_KEY,"")||"";
-function obterTokenConta(){return lerPreferencia(ACCOUNT_TOKEN_KEY,"")||"";}
+function obterTokenConta(){return lerPreferencia(ACCOUNT_TOKEN_KEY,"")||"";}\nfunction atualizarAcessoIA(){const liberado=Boolean(obterTokenConta());const painel=document.getElementById("assistant-panel");if(painel)painel.classList.toggle("locked",!liberado);return liberado;}
 function novaConversaId(){conversationId=window.crypto?.randomUUID?.()||("ic-"+Date.now()+"-"+Math.random().toString(36).slice(2));salvarPreferencia(CONVERSATION_KEY,conversationId);return conversationId;}
 async function obterTokenSessao(){
  const accountToken=obterTokenConta();
@@ -548,7 +548,7 @@ function mensagem(texto,tipo){
   chat.appendChild(div);
   chat.scrollTop=chat.scrollHeight;
 }
-function sugerir(texto){pergunta.value=texto;enviar();}
+function sugerir(texto){if(!atualizarAcessoIA())return;pergunta.value=texto;enviar();}
 function atalho(event){
   if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();enviar();}
 }
