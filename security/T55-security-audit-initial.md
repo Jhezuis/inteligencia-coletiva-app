@@ -94,3 +94,12 @@ A maior parte das tabelas de aplicação tem policy explícita `deny_direct_clie
 - Não foi demonstrada exploração de dados entre contas.
 - O status `verify_jwt=false` é um indicador de atenção, não prova automática de endpoint aberto quando existe autenticação própria.
 - Nenhuma correção foi aplicada nesta etapa.
+
+
+## Complemento após inspeção das funções de backup
+
+- Foram inspecionadas as 15 Edge Functions de backup ativas. Todas as 15 verificadas exigem `auth_token`, calculam hash SHA-256, verificam expiração e fazem escopo por conta nas consultas analisadas.
+- Isso reduz o risco de acesso anônimo direto, mas manter cópias de funções ativas amplia a superfície de ataque e dificulta saber qual versão está em uso. Recomenda-se manter apenas as funções necessárias, após confirmar dependências e preparar reversão.
+- A função chamada pela página `/assistente.html` na T55 é `ic-ai-api-preview` (versão 12), não `ic-ai-api`. Ela valida o token de conta, exige sessão vinculada à conta, restringe a allowlist de ações e aplica allowlist de origens. Não foi encontrado rate limit por conta/IP.
+- O chat de `/assistente.html` usa `textContent` para inserir o conteúdo das mensagens; portanto, essa renderização específica não demonstrou injeção HTML. A revisão de XSS deve continuar nas demais telas e campos.
+- O endpoint financeiro principal chamado pela T55 é `smart-api`; ele usa token aleatório de 32 bytes, hash SHA-256, expiração de 30 dias e bloqueio após cinco tentativas de senha por 15 minutos.
