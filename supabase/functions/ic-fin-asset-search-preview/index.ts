@@ -174,7 +174,7 @@ async function validateTransactionEdit(accountId:string,current:any,candidate:an
   if(!Number.isFinite(quantity)||quantity<=0||quantity>1000000000)throw new Error("Quantidade inválida.");
   if(!Number.isFinite(unitPrice)||unitPrice<0||unitPrice>1000000000)throw new Error("Preço inválido.");
   if(!Number.isFinite(fees)||fees<0||fees>1000000)throw new Error("Taxas inválidas.");
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(tradeDate)||Number.isNaN(Date.parse(tradeDate+"T12:00:00Z")))throw new Error("Data inválida.");
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(tradeDate)||Number.isNaN(Date.parse(tradeDate+"T12:00:00Z")))throw new Error("Data inválida.");
   const found=await db("ic_fin_instruments?select=id,symbol,market,currency&symbol=eq."+encodeURIComponent(symbol)+"&market=eq."+encodeURIComponent(market)+"&limit=1");
   const instrument=Array.isArray(found)?found[0]:null;
   if(!instrument)throw new Error("Ativo não encontrado no catálogo.");
