@@ -1,14 +1,18 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
-const cors = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Content-Type": "application/json",
-};
+function corsHeaders(req: Request): Record<string, string> {
+  const origin = req.headers.get("origin") || "";
+  return {
+    ...(origin && originAllowed(req) ? { "Access-Control-Allow-Origin": origin, "Vary": "Origin" } : {}),
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Max-Age": "600",
+    "Content-Type": "application/json",
+  };
+}
 
 function json(data: unknown, status = 200) {
-  return new Response(JSON.stringify(data), { status, headers: cors });
+  return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
 }
 const ALLOWED_ORIGINS=new Set(["https://inteligencia-coletiva-projeto-preview.inteligencia-coletiva.workers.dev","https://inteligencia-coletiva-projeto.felipejesus1887.workers.dev","https://localhost","http://localhost","capacitor://localhost", "https://vytria-save-preview.inteligencia-coletiva.workers.dev"]);
 function originAllowed(req:Request){const origin=req.headers.get("origin");return !origin||ALLOWED_ORIGINS.has(origin);}
@@ -45,19 +49,20 @@ async function authenticate(token: unknown) {
 }
 
 Deno.serve(async (req: Request) => {
-  if (!originAllowed(req)) return json({success:false,message:"Origem não autorizada."},403);
-  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (req.method !== "POST") return json({ success: false, message: "Use POST." }, 405);
+  const respond = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: corsHeaders(req) });
+  if (!originAllowed(req)) return new Response(JSON.stringify({success:false,message:"Origem não autorizada."}), { status: 403, headers: corsHeaders(req) });
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(req) });
+  if (req.method !== "POST") return respond({ success: false, message: "Use POST." }, 405);
 
   try {
     const payload = await req.json();
     const account = await authenticate(payload?.auth_token);
-    if (!account) return json({ success: false, message: "Sessão VYTRIA inválida ou expirada. Entre novamente." }, 401);
+    if (!account) return respond({ success: false, message: "Sessão VYTRIA inválida ou expirada. Entre novamente." }, 401);
 
     const clientId = Deno.env.get("PLUGGY_CLIENT_ID");
     const clientSecret = Deno.env.get("PLUGGY_CLIENT_SECRET");
     if (!clientId || !clientSecret) {
-      return json({ success: false, stage: "configuration", message: "Credenciais Pluggy não configuradas no servidor." }, 500);
+      return respond({ success: false, stage: "configuration", message: "Credenciais Pluggy não configuradas no servidor." }, 500);
     }
 
     const authResponse = await fetch("https://api.pluggy.ai/auth", {
@@ -66,11 +71,11 @@ Deno.serve(async (req: Request) => {
       body: JSON.stringify({ clientId, clientSecret }),
     });
     if (!authResponse.ok) {
-      return json({ success: false, stage: "pluggy_auth", message: "A autenticação com a Pluggy falhou. Verifique a aplicação de Desenvolvimento." }, 502);
+      return respond({ success: false, stage: "pluggy_auth", message: "A autenticação com a Pluggy falhou. Verifique a aplicação de Desenvolvimento." }, 502);
     }
     const authData = await authResponse.json();
     if (typeof authData?.apiKey !== "string" || !authData.apiKey) {
-      return json({ success: false, stage: "pluggy_auth", message: "A Pluggy não retornou uma chave de API válida." }, 502);
+      return respond({ success: false, stage: "pluggy_auth", message: "A Pluggy não retornou uma chave de API válida." }, 502);
     }
 
     const tokenResponse = await fetch("https://api.pluggy.ai/connect_token", {
@@ -87,15 +92,15 @@ Deno.serve(async (req: Request) => {
     if (!tokenResponse.ok) {
       const detail = await tokenResponse.json().catch(() => ({}));
       const code = typeof detail?.codeDescription === "string" ? detail.codeDescription : undefined;
-      return json({ success: false, stage: "connect_token", code, message: "A Pluggy não conseguiu emitir o token de conexão. Tente novamente." }, 502);
+      return respond({ success: false, stage: "connect_token", code, message: "A Pluggy não conseguiu emitir o token de conexão. Tente novamente." }, 502);
     }
 
     const tokenData = await tokenResponse.json();
     if (typeof tokenData?.accessToken !== "string" || !tokenData.accessToken) {
-      return json({ success: false, stage: "connect_token", message: "A Pluggy respondeu sem o Connect Token esperado." }, 502);
+      return respond({ success: false, stage: "connect_token", message: "A Pluggy respondeu sem o Connect Token esperado." }, 502);
     }
 
-    return json({
+    return respond({
       success: true,
       stage: "connect_token",
       connectToken: tokenData.accessToken,
@@ -104,6 +109,6 @@ Deno.serve(async (req: Request) => {
       message: "Connect Token emitido para a sessão autenticada da VYTRIA."
     });
   } catch {
-    return json({ success: false, stage: "server", message: "Não foi possível gerar o token de conexão. Tente novamente." }, 500);
+    return respond({ success: false, stage: "server", message: "Não foi possível gerar o token de conexão. Tente novamente." }, 500);
   }
 });
