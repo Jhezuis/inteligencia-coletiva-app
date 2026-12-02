@@ -176,12 +176,9 @@ async function accountAction(payload: any) {
     valid = (await passwordHash(password, account.pin_salt)) === account.pin_hash;
   }
   if (!valid) {
-    const attempts = (account.failed_attempts || 0) + 1;
-    await databaseRequest("ic_community_accounts?id=eq." + encodeURIComponent(account.id), "PATCH", {
-      failed_attempts: attempts,
-      locked_until: attempts >= 5 ? new Date(Date.now() + 15 * 60 * 1000).toISOString() : null,
-      updated_at: new Date().toISOString()
-    }, "return=minimal");
+    await databaseRequest("rpc/vytria_increment_community_failed_attempts", "POST", {
+      p_account_id: account.id
+    });
     throw new Error("Usuário, CPF ou senha incorretos.");
   }
   return await issueAccountToken(account, needsUpgrade ? "Acesso reconhecido. Atualize sua senha para continuar." : "Login realizado com sucesso.", needsUpgrade);
@@ -222,12 +219,9 @@ async function changeAccountPassword(payload: any) {
   if (stored.locked_until && new Date(stored.locked_until).getTime() > Date.now()) throw new Error("Muitas tentativas. Tente novamente em 15 minutos.");
   const currentHash = stored.password_upgrade_required ? await pinHash(currentPassword, stored.pin_salt) : await passwordHash(currentPassword, stored.pin_salt);
   if (currentHash !== stored.pin_hash) {
-    const attempts = (stored.failed_attempts || 0) + 1;
-    await databaseRequest("ic_community_accounts?id=eq." + encodeURIComponent(account.id), "PATCH", {
-      failed_attempts: attempts,
-      locked_until: attempts >= 5 ? new Date(Date.now() + 15 * 60 * 1000).toISOString() : null,
-      updated_at: new Date().toISOString()
-    }, "return=minimal");
+    await databaseRequest("rpc/vytria_increment_community_failed_attempts", "POST", {
+      p_account_id: account.id
+    });
     throw new Error("Senha atual incorreta.");
   }
   const salt = randomHex(16);
