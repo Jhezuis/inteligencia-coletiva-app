@@ -1,18 +1,32 @@
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 
-const cors = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Content-Type": "application/json"
-};
+const ALLOWED_ORIGINS = new Set([
+  "https://inteligencia-coletiva-projeto-preview.inteligencia-coletiva.workers.dev",
+  "https://vytria-save-preview.inteligencia-coletiva.workers.dev",
+  "https://inteligencia-coletiva-projeto.felipejesus1887.workers.dev",
+  "https://localhost", "http://localhost", "capacitor://localhost"
+]);
+function originAllowed(req: Request): boolean {
+  const origin = req.headers.get("origin");
+  return !origin || ALLOWED_ORIGINS.has(origin);
+}
+function corsHeaders(req: Request): Record<string, string> {
+  const origin = req.headers.get("origin") || "";
+  return {
+    ...(originAllowed(req) && origin ? { "Access-Control-Allow-Origin": origin, "Vary": "Origin" } : {}),
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Max-Age": "600",
+    "Content-Type": "application/json"
+  };
+}
 
 function hex(bytes: Uint8Array) { return Array.from(bytes).map(b => b.toString(16).padStart(2, "0")).join(""); }
 async function sha256(value: string) {
   return hex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value))));
 }
-function json(data: unknown, status = 200) {
-  return new Response(JSON.stringify(data), { status, headers: cors });
+function json(data: unknown, status = 200, req?: Request) {
+  return new Response(JSON.stringify(data), { status, headers: req ? corsHeaders(req) : { "Content-Type": "application/json" } });
 }
 async function db(path: string, method = "GET", body?: unknown, prefer = "") {
   const base = Deno.env.get("SUPABASE_URL");
@@ -126,16 +140,17 @@ async function handle(account: any, p: any) {
 }
 
 serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
-  if (req.method !== "POST") return json({ success: false, error: "Use POST." }, 405);
+  if (!originAllowed(req)) return json({ success: false, error: "Origem não autorizada." }, 403, req);
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(req) });
+  if (req.method !== "POST") return json({ success: false, error: "Use POST." }, 405, req);
   try {
     const p = await req.json();
     const account = await auth(p.auth_token);
-    if (!account) return json({ success: false, error: "Sessão inválida. Entre novamente na VYTRIA." }, 401);
+    if (!account) return json({ success: false, error: "Sessão inválida. Entre novamente na VYTRIA." }, 401, req);
     const result = await handle(account, p);
-    return json(result);
+    return json(result, 200, req);
   } catch (e) {
     const message = e instanceof Error ? e.message : "Erro inesperado.";
-    return json({ success: false, error: message }, 400);
+    return json({ success: false, error: message }, 400, req);
   }
 });
