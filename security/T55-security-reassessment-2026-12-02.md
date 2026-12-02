@@ -1,0 +1,130 @@
+# VYTRIA — Reavaliação de segurança após auditoria T55
+
+Data: 2026-12-02  
+Repositório: Jhezuis/inteligencia-coletiva-app  
+Branch avaliada: security/t55-hardening-2026-12-02  
+PR: #2 (draft; não mesclado)  
+Produção: Worker T55 permanece fora desta branch; nenhuma publicação foi feita durante esta reavaliação.
+
+## 1. Veredito executivo
+
+**A VYTRIA ainda não pode ser classificada como totalmente segura ou pronta para produção financeira.**
+
+Há controles positivos importantes: RLS ativo nas 52 tabelas públicas verificadas; tokens aleatórios com hash no banco nas rotas principais; expiração e validação server-side; bloqueio após tentativas incorretas de senha; validação de conta e sessão na API de IA; e ausência de CORS curinga nos endpoints corrigidos nesta branch.
+
+Mas os riscos principais continuam presentes ou sem validação suficiente:
+- token de autenticação e cópias de contas salvas continuam acessíveis via JavaScript em localStorage;
+- não foi localizado rate limit distribuído na API ic-ai-api-preview;
+- cabeçalhos CSP, frame protection e Permissions-Policy ainda não foram implementados/validados no Worker;
+- testes de isolamento entre duas contas ainda não foram executados;
+- correções CORS/Pluggy estão apenas na branch, não implantadas;
+- compilação e testes runtime das funções alteradas ainda não foram comprovados.
+
+**Classificação atual: segurança parcialmente reforçada em código de branch, com pendências altas. Não declarar “problemas resolvidos”.**
+
+## 2. Estado verificado nesta reavaliação
+
+### Supabase Security Advisor
+Consulta atual ao projeto principal mnbwfmqgaejhfkghqsop retornou verificação de segurança concluída e 12 achados informativos rls_enabled_no_policy:
+- colors
+- ic_ai_conversation_messages
+- ic_ai_institutional_knowledge
+- ic_community_account_follows
+- ic_community_post_comments
+- ic_fin_import_batches
+- ic_fin_income
+- ic_fin_instruments
+- ic_fin_portfolios
+- ic_fin_transactions
+- vytria_pluggy_connections
+- vytria_pluggy_resources
+
+O achado indica RLS habilitado sem policies explícitas. Isso normalmente nega acesso direto às roles sujeitas a RLS; não é, isoladamente, evidência de vazamento. É necessário confirmar grants, exposição pela Data API, views e caminhos via Edge Functions com service_role. Documentação: https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy
+
+### API de IA — ic-ai-api-preview
+- A função valida token de conta e sessão vinculada à conta antes de acessar dados privados nos fluxos inspecionados.
+- A identidade da conta autenticada é usada como escopo das consultas observadas.
+- Há limite de tamanho de pergunta de 20.000 caracteres.
+- Não foi localizado rate limit por conta/IP ou quota distribuída no código revisado.
+- A validação de origem CORS nesta branch não substitui autenticação: clientes não-browser podem omitir Origin.
+- É necessária bateria de testes negativos A/B para provar isolamento.
+
+### API financeira — smart-api e financeiro.html
+- smart-api gera token com crypto.getRandomValues, armazena hash SHA-256 e define expiração de 30 dias.
+- O backend valida o hash e a expiração.
+- Há bloqueio de autenticação após cinco tentativas incorretas por 15 minutos nos fluxos examinados.
+- O frontend ainda lê e grava ic_community_auth_token em localStorage/sessionStorage.
+- A opção “lembrar conta” guarda tokens em vytria_saved_accounts no localStorage e permite restaurá-los por JavaScript. Isso amplia o impacto potencial de XSS ou comprometimento do dispositivo.
+- A migração para cookie HttpOnly/Secure/SameSite ou sessão JWT verificada precisa ser coordenada entre login, renovação, logout, troca de conta, APIs e páginas; não fazer alteração parcial.
+
+### RLS e funções privilegiadas
+- A auditoria inicial registrou RLS ativo em 52/52 tabelas públicas.
+- A função public.ic_ai_memory_decide foi previamente verificada com EXECUTE concedido somente a postgres/service_role; repetir a verificação após qualquer mudança de ACL.
+- Funções Edge com verify_jwt=false precisam de autenticação própria rigorosa; o flag isolado não comprova acesso anônimo, mas exige inventário completo.
+- Rotas que usam service_role devem validar a identidade no servidor e filtrar cada consulta/alteração pela conta autenticada.
+
+### CORS e Pluggy — branch de segurança
+- CORS curinga removido de vytria-finance-api, pluggy-connect-token e pluggy-register-item.
+- pluggy-connect legado foi alterado para responder HTTP 410.
+- Essas alterações ainda não foram implantadas nem testadas em runtime.
+- Antes de qualquer deploy, pesquisar todos os callers de pluggy-connect no repositório e validar a allowlist de origens de produção, preview, mobile e desenvolvimento.
+
+### Cloudflare Worker T55
+- Auditoria anterior confirmou que o Worker exportado correspondia byte a byte ao backup T55 e que a versão T55 recebia 100% do tráfego no momento da consulta.
+- A reavaliação de hoje não alterou nem implantou o Worker.
+- CSP, frame-ancestors/X-Frame-Options e Permissions-Policy continuam pendentes.
+- Implantar primeiro CSP Report-Only, observar relatórios e só depois considerar enforcement.
+
+## 3. Controles positivos
+
+1. Tokens aleatórios fortes nas rotas principais examinadas.
+2. Hash SHA-256 do token armazenado no banco, em vez do token em claro no registro da conta.
+3. Expiração e validação server-side.
+4. Proteção contra tentativas repetidas de senha no smart-api.
+5. Verificação de sessão vinculada à conta na API de IA.
+6. RLS ativo em todas as tabelas públicas na auditoria inicial.
+7. CORS curinga removido nos endpoints modificados nesta branch.
+8. Backup T55 preservado e produção não modificada.
+
+## 4. Riscos e ações obrigatórias antes de produção
+
+| Prioridade | Risco | Ação necessária |
+|---|---|---|
+| Alta | Token no localStorage e lista de contas salvas | Desenhar e testar migração coordenada para sessão HttpOnly ou JWT seguro; remover cópias persistentes de token |
+| Alta | Sem rate limit distribuído na IA | Implementar quota atômica por conta/IP, limites globais e 429; testar concorrência e bypass |
+| Alta | Isolamento A/B não comprovado | Testar leitura/escrita cruzada, IDs adulterados, sessão trocada, token expirado/revogado |
+| Alta | Edge Functions com verify_jwt=false | Inventariar todas as funções ativas e provar autenticação/autorização de cada handler |
+| Média/Alta | CSP e cabeçalhos ausentes | Inventário de dependências, CSP Report-Only, proteção contra framing e Permissions-Policy |
+| Média/Alta | Correções CORS/Pluggy sem runtime | Compilar, testar origens e todos os callers antes de deploy |
+| Média | Superfície de funções backup | Confirmar dependências, remover apenas após plano de reversão e autorização |
+| Média | Logs/erros podem revelar detalhes | Padronizar respostas públicas e garantir redaction de tokens, senhas e dados financeiros |
+
+## 5. Plano de validação obrigatório
+
+Executar somente em Preview/desenvolvimento com contas e dados fictícios:
+1. Sem token, token inválido, expirado, revogado e malformado: negar.
+2. Conta A tenta ler/alterar/excluir recursos da conta B: negar sem revelar existência.
+3. Adulterar account_id, user_id, session_id e IDs de recurso: negar.
+4. Reutilizar sessão de IA de A com token de B: negar.
+5. Fazer logout/revogação e reutilizar token antigo: negar.
+6. Disparar rajadas de IA por conta e IP: aplicar quota e retornar 429.
+7. Enviar payloads grandes, JSON inválido e campos inesperados: rejeitar com 4xx controlado.
+8. Testar CORS permitido e não permitido; confirmar que CORS não é tratado como autenticação.
+9. Confirmar que o endpoint Pluggy legado não tem consumidores restantes antes de manter 410.
+10. Verificar que mensagens, perfil e metadados não executam HTML/script.
+11. Validar CSP Report-Only, frame protection e Permissions-Policy.
+12. Confirmar ausência de tokens, senhas, CPF em claro e payload financeiro em logs/analytics.
+13. Executar testes funcionais de login, logout, troca de conta, memória, IA, financeiro e Pluggy.
+
+## 6. Regras de mudança
+
+- Não executar deploy, merge ou alteração de produção sem autorização explícita.
+- Não usar dados ou tokens reais em testes de segurança.
+- Não aplicar migrations no banco principal como parte desta etapa documental.
+- Não declarar a plataforma segura apenas com base em RLS, CORS ou análise estática.
+- Guardar evidências dos testes com dados sensíveis redigidos.
+- Fazer revisão humana antes de qualquer lançamento que trate dados financeiros reais.
+
+## 7. Resultado
+
+A auditoria foi útil e já há endurecimento preparado em branch, mas **a segurança ainda não está concluída**. A maior prioridade técnica é remover tokens persistentes do armazenamento acessível por JavaScript, implementar rate limit distribuído e comprovar isolamento entre contas em Preview. Só depois de compilar, testar e revisar o conjunto deve-se considerar uma implantação controlada.
