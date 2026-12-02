@@ -25,8 +25,12 @@ Apply `001-baseline.sql`, then `supabase/migrations/20261202120000_security_hard
 
 ## Edge Function deployment
 - The branch version of `supabase/functions/smart-api/index.ts` is deployed in this lab as `smart-api-lab` (version 1, ACTIVE, `verify_jwt=false` because the function performs its own account-token validation).
-- The function is isolated to this lab project; SAVE1, the production `smart-api`, and the preview frontend configuration were not changed.
+- The function is isolated to this lab project; SAVE1 and the production `smart-api` remain untouched.
+- Preview Worker version **V58** (`9c2e7ca8-4146-44d9-820b-bda2af9072d5`) is deployed at 100% traffic on `inteligencia-coletiva-projeto-preview`.
+- The preview financial page now sends account registration/login requests to `smart-api-lab` in this test project. It does not use the production `smart-api` for those account actions.
+- The preview Worker adds CSP (`frame-ancestors 'none'`, `object-src 'none'`), `X-Frame-Options: DENY`, `Permissions-Policy`, and HSTS. T55 (`24bac287-9ed8-4476-80fa-d12d23346416`) remains the known rollback version.
+- The assistant page's AI endpoint has not yet been migrated to a lab function; do not treat AI runtime testing as isolated or validated.
 - Deployment status confirms that Supabase accepted the function bundle. A successful HTTP registration/login/profile flow has not yet been executed, so runtime behavior remains unverified.
 
 ## Remaining validation
-These results do not certify the frontend, full authentication lifecycle, browser security, or production readiness. Next, invoke `smart-api-lab` with synthetic credentials only and verify registration, login, invalid/expired token rejection, profile ownership, community rate limits, and account lockout.
+These results do not certify the frontend, full authentication lifecycle, browser security, or production readiness. Next, invoke `smart-api-lab` from a browser or HTTP client with synthetic credentials only and verify registration, login, invalid/expired token rejection, profile ownership, community rate limits, and account lockout. Then move the assistant API to a separate lab function before treating the whole test site as isolated.
