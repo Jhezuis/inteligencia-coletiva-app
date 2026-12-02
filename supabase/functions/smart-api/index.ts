@@ -319,9 +319,10 @@ async function handleCommunity(payload: any) {
 
     if ((body.match(/https?:\/\//gi) || []).length > 2) throw new Error("Por segurança, limite a publicação a dois links.");
 
-    const recent = await databaseRequest("ic_community_posts?select=id&session_id=eq." + encodeURIComponent(account.id) +
-      "&created_at=gte." + encodeURIComponent(new Date(Date.now() - 30 * 1000).toISOString()) + "&limit=1");
-    if (Array.isArray(recent) && recent.length) throw new Error("Aguarde 30 segundos antes de publicar outra contribuição.");
+    const canPublish = await databaseRequest("rpc/vytria_consume_rate_limit", "POST", {
+      p_bucket: "community:post:" + account.id, p_limit: 1, p_window_seconds: 30
+    });
+    if (canPublish !== true) throw new Error("Aguarde 30 segundos antes de publicar outra contribuição.");
 
     const authorName = account.username;
     const rows = await databaseRequest("ic_community_posts", "POST", [{
@@ -400,9 +401,10 @@ async function handleCommunity(payload: any) {
     const posts = await databaseRequest("ic_community_posts?select=id&id=eq." + encodeURIComponent(postId) + "&status=eq.published&limit=1");
     if (!Array.isArray(posts) || !posts.length) throw new Error("Esta publicação não está disponível.");
     const identity = String(account.id);
-    const recentReports = await databaseRequest("ic_community_reports?select=id&reporter_session_id=eq." + encodeURIComponent(identity) +
-      "&created_at=gte." + encodeURIComponent(new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()));
-    if (Array.isArray(recentReports) && recentReports.length >= 5) throw new Error("Aguarde 24 horas antes de enviar novas denúncias.");
+    const canReport = await databaseRequest("rpc/vytria_consume_rate_limit", "POST", {
+      p_bucket: "community:report:" + account.id, p_limit: 5, p_window_seconds: 86400
+    });
+    if (canReport !== true) throw new Error("Aguarde 24 horas antes de enviar novas denúncias.");
     const existing = await databaseRequest("ic_community_reports?select=id&post_id=eq." + encodeURIComponent(postId) +
       "&reporter_session_id=eq." + encodeURIComponent(identity) + "&limit=1");
     if (Array.isArray(existing) && existing.length) return { success: true, message: "Você já sinalizou esta publicação." };
