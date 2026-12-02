@@ -201,3 +201,17 @@ Limitações ainda abertas:
 - nenhum deploy, merge ou alteração de produção foi realizado.
 
 **Status:** melhoria parcial preparada na branch; não representa aprovação para operações financeiras reais nem liberação de produção.
+
+
+### Complemento — limites atômicos e tentativas de senha
+
+A implementação foi aprofundada na mesma branch:
+
+- O contador de senhas incorretas deixou de fazer leitura seguida de PATCH na Edge Function. Agora chama a RPC `vytria_increment_community_failed_attempts`, que incrementa o contador e aplica o bloqueio de 15 minutos em uma única operação SQL.
+- O cooldown de publicação (1 a cada 30 segundos por conta) e o limite de denúncias (5 por 24 horas por conta) agora chamam a RPC `vytria_consume_rate_limit`.
+- A migration cria a tabela privada `ic_security_rate_limits`, habilita RLS, revoga acesso de `anon`/`authenticated` e concede execução das RPCs somente a `service_role`.
+- As RPCs usam `SECURITY DEFINER` com `search_path` fixo e parâmetros validados.
+
+Atenção: esses limites são por conta. Ainda não há limitação distribuída por IP para tentativas de login/registro ou chamadas de IA. Isso exige uma fonte confiável de IP e política específica por endpoint; não usar cabeçalhos de IP enviados livremente pelo cliente como identidade confiável.
+
+A migration permanece apenas no repositório/branch e NÃO foi executada. É obrigatório testar a migration em banco de desenvolvimento e validar as permissões das RPCs antes de qualquer publicação.
