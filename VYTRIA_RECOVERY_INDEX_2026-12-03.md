@@ -29,9 +29,9 @@ URL de referência: https://inteligencia-coletiva-projeto-preview.inteligencia-c
 Conta: 0592b6fd502394df8074a1b0becf3480
 
 Versões T101 a T109 registradas na Cloudflare:
-- T101: 6acb6775-4bf2-4c13-be04-3f424d835709
+- T101: 7a35723d-1597-4b92-b6a9-7f19e7e8277b
 - T102: 5508a3ad-79b3-451e-9693-8a20c46e0a0
-- T103: 7a35723d-1597-4b92-b6a9-7f19e7e8277b
+- T103: 7c9dd736-b179-48bd-9c1a-8d7558e5bbb0
 - T104: 4d76ab0f-e212-4d47-ae37-5ac846e48d37
 - T105: dc26d4c9-7bb0-49f8-9a4c-76ca518b3bd7
 - T106: 52b523fc-ec13-48a0-b9ce-2600b46ffa11
