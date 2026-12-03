@@ -1,0 +1,2027 @@
+{
+  "tables": [
+    {
+      "table": "ic_ai_conversation_messages",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "conversation_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "session_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "ic_ai_institutional_knowledge",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "knowledge_key",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "default": "'platform'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "default": "'active'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "default": "'platform_maintainer'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ic_ai_memory_decisions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "session_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "candidate_title",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "candidate_summary",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "proposed_category",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "decision",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "reason_code",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "confidence",
+          "type": "numeric",
+          "default": "0.5",
+          "nullable": "NO"
+        },
+        {
+          "name": "importance",
+          "type": "smallint",
+          "default": "3",
+          "nullable": "NO"
+        },
+        {
+          "name": "sensitivity",
+          "type": "text",
+          "default": "'ordinary'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "consent_checked",
+          "type": "boolean",
+          "default": "false",
+          "nullable": "NO"
+        },
+        {
+          "name": "policy_rule_key",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "related_memory_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb",
+          "default": "'{}'::jsonb",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "ic_ai_memory_events",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "session_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "memory_item_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "event_type",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "event_details",
+          "type": "jsonb",
+          "default": "'{}'::jsonb",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "ic_ai_memory_items",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "session_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "memory_category",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "summary",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "confidence",
+          "type": "numeric",
+          "default": "0.500",
+          "nullable": "NO"
+        },
+        {
+          "name": "importance",
+          "type": "smallint",
+          "default": "3",
+          "nullable": "NO"
+        },
+        {
+          "name": "sensitivity",
+          "type": "text",
+          "default": "'ordinary'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "default": "'active'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "source_type",
+          "type": "text",
+          "default": "'conversation'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "confirmation_status",
+          "type": "text",
+          "default": "'pending'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "last_used_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "ic_ai_memory_policy_rules",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "rule_key",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "memory_category",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "rule_description",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "capture_guidance",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "confirmation_required",
+          "type": "boolean",
+          "default": "true",
+          "nullable": "NO"
+        },
+        {
+          "name": "sensitivity_guard",
+          "type": "text",
+          "default": "'exclude_sensitive'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "default_importance",
+          "type": "smallint",
+          "default": "3",
+          "nullable": "NO"
+        },
+        {
+          "name": "default_confidence",
+          "type": "numeric",
+          "default": "0.5",
+          "nullable": "NO"
+        },
+        {
+          "name": "suggested_ttl",
+          "type": "interval",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "default": "true",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ic_ai_memory_preferences",
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "memory_enabled",
+          "type": "boolean",
+          "default": "false",
+          "nullable": "NO"
+        },
+        {
+          "name": "auto_capture_enabled",
+          "type": "boolean",
+          "default": "false",
+          "nullable": "NO"
+        },
+        {
+          "name": "collective_sharing_enabled",
+          "type": "boolean",
+          "default": "false",
+          "nullable": "NO"
+        },
+        {
+          "name": "consent_version",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "consented_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "revoked_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "ic_ai_sessions",
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "token_hash",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "last_seen_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "revoked_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "ic_community_accounts",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "failed_attempts",
+          "type": "integer",
+          "default": "0",
+          "nullable": "NO"
+        },
+        {
+          "name": "locked_until",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "username",
+          "type": "text",
+          "default": "'lab-user'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "username_normalized",
+          "type": "text",
+          "default": "'lab-user'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "pin_salt",
+          "type": "text",
+          "default": "'lab-salt'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "pin_hash",
+          "type": "text",
+          "default": "'lab-hash'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "auth_token_hash",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "token_expires_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "avatar_path",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "cover_path",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "bio",
+          "type": "text",
+          "default": "''::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "cover_preset",
+          "type": "text",
+          "default": "'ic'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "avatar_preset",
+          "type": "text",
+          "default": "'ic0'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "avatar_gender",
+          "type": "text",
+          "default": "'unspecified'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "cpf_hash",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "password_upgrade_required",
+          "type": "boolean",
+          "default": "true",
+          "nullable": "NO"
+        },
+        {
+          "name": "display_name",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "phone",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "monthly_income",
+          "type": "numeric",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "profile_avatar_data",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "ic_community_follows",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "post_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "session_id",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ic_community_posts",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "session_id",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "author_name",
+          "type": "text",
+          "default": "'Visitante'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "post_type",
+          "type": "text",
+          "default": "'idea'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "default": "'published'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "report_count",
+          "type": "integer",
+          "default": "0",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ic_community_reports",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "post_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "reporter_session_id",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "reason",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ic_fin_income",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "portfolio_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "instrument_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "symbol",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "income_type",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "event_date",
+          "type": "date",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "payment_date",
+          "type": "date",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "gross_amount",
+          "type": "numeric",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "tax_amount",
+          "type": "numeric",
+          "default": "0",
+          "nullable": "NO"
+        },
+        {
+          "name": "net_amount",
+          "type": "numeric",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "default": "'BRL'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "source_type",
+          "type": "text",
+          "default": "'manual'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "notes",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ic_fin_instruments",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "symbol",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "market",
+          "type": "text",
+          "default": "'BR'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "asset_type",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "default": "'BRL'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "provider_symbol",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb",
+          "default": "'{}'::jsonb",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ic_fin_market_quotes",
+      "columns": [
+        {
+          "name": "market",
+          "type": "text",
+          "default": "'BR'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "symbol",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "asset_type",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "default": "'BRL'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "last_price",
+          "type": "numeric",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "change_value",
+          "type": "numeric",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "change_percent",
+          "type": "numeric",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "previous_close",
+          "type": "numeric",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "market_time",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "fetched_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "default": "'brapi'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "provider_symbol",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "quote_status",
+          "type": "text",
+          "default": "'ok'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "raw_data",
+          "type": "jsonb",
+          "default": "'{}'::jsonb",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ic_fin_portfolios",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "default": "'Minha carteira'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "base_currency",
+          "type": "text",
+          "default": "'BRL'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ic_fin_transactions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "portfolio_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "instrument_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "symbol",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "market",
+          "type": "text",
+          "default": "'BR'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "side",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "trade_date",
+          "type": "date",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "quantity",
+          "type": "numeric",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "unit_price",
+          "type": "numeric",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "fees",
+          "type": "numeric",
+          "default": "0",
+          "nullable": "NO"
+        },
+        {
+          "name": "taxes",
+          "type": "numeric",
+          "default": "0",
+          "nullable": "NO"
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "default": "'BRL'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "source_type",
+          "type": "text",
+          "default": "'manual'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "notes",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "dedupe_hash",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ic_long_term_memory",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "memory_type",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "summary",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "source_cycle_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "confidence",
+          "type": "numeric",
+          "default": "0.500",
+          "nullable": "NO"
+        },
+        {
+          "name": "importance",
+          "type": "smallint",
+          "default": "3",
+          "nullable": "NO"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "default": "'active'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "tags",
+          "type": "ARRAY",
+          "default": "'{}'::text[]",
+          "nullable": "NO"
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb",
+          "default": "'{}'::jsonb",
+          "nullable": "NO"
+        },
+        {
+          "name": "last_used_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "verification_status",
+          "type": "text",
+          "default": "'unverified'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "evidence_count",
+          "type": "integer",
+          "default": "1",
+          "nullable": "NO"
+        },
+        {
+          "name": "reviewed_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "session_id",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "memory_scope",
+          "type": "text",
+          "default": "'private'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "ic_market_quotes",
+      "columns": [
+        {
+          "name": "symbol",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "price",
+          "type": "numeric",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "change_pct",
+          "type": "numeric",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "currency",
+          "type": "text",
+          "default": "'BRL'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "source_quoted_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "received_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb",
+          "default": "'{}'::jsonb",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ic_security_rate_limits",
+      "columns": [
+        {
+          "name": "bucket",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "window_started_at",
+          "type": "timestamp with time zone",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "hits",
+          "type": "integer",
+          "default": "0",
+          "nullable": "NO"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ic_thought_contributions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "cycle_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "agent_name",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "role",
+          "type": "text",
+          "default": "'contributor'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "participated",
+          "type": "boolean",
+          "default": "true",
+          "nullable": "NO"
+        },
+        {
+          "name": "verdict",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "response",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "failure_reason",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb",
+          "default": "'{}'::jsonb",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ic_thought_cycles",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "session_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "user_input",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "intent",
+          "type": "text",
+          "default": "'complex'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "default": "'started'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "consensus_status",
+          "type": "text",
+          "default": "'pending'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "final_conclusion",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "confidence",
+          "type": "numeric",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "limitations",
+          "type": "jsonb",
+          "default": "'[]'::jsonb",
+          "nullable": "NO"
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb",
+          "default": "'{}'::jsonb",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "ic_thought_revisions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "cycle_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "revision_no",
+          "type": "integer",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "stage",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "author",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "rationale",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "confidence",
+          "type": "numeric",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        }
+      ]
+    },
+    {
+      "table": "ic_user_profiles",
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "display_name",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "preferences",
+          "type": "jsonb",
+          "default": "'{}'::jsonb",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "account_id",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "sessions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "default": "gen_random_uuid()",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "YES"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "YES"
+        }
+      ]
+    },
+    {
+      "table": "theses",
+      "columns": [
+        {
+          "name": "title",
+          "type": "text",
+          "default": null,
+          "nullable": "NO"
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "default": "'draft'::text",
+          "nullable": "NO"
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "default": null,
+          "nullable": "YES"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "default": "now()",
+          "nullable": "NO"
+        },
+        {
+          "name": "response",
+          "type": "text",
+          "default": null,
+          "nullable": "YES"
+        }
+      ]
+    }
+  ],
+  "indexes": [
+    {
+      "name": "ic_ai_conversation_messages_pkey",
+      "table": "ic_ai_conversation_messages",
+      "definition": "CREATE UNIQUE INDEX ic_ai_conversation_messages_pkey ON public.ic_ai_conversation_messages USING btree (id)"
+    },
+    {
+      "name": "idx_ic_ai_messages_account_conversation",
+      "table": "ic_ai_conversation_messages",
+      "definition": "CREATE INDEX idx_ic_ai_messages_account_conversation ON public.ic_ai_conversation_messages USING btree (account_id, conversation_id, created_at)"
+    },
+    {
+      "name": "ic_ai_institutional_knowledge_knowledge_key_key",
+      "table": "ic_ai_institutional_knowledge",
+      "definition": "CREATE UNIQUE INDEX ic_ai_institutional_knowledge_knowledge_key_key ON public.ic_ai_institutional_knowledge USING btree (knowledge_key)"
+    },
+    {
+      "name": "ic_ai_institutional_knowledge_pkey",
+      "table": "ic_ai_institutional_knowledge",
+      "definition": "CREATE UNIQUE INDEX ic_ai_institutional_knowledge_pkey ON public.ic_ai_institutional_knowledge USING btree (id)"
+    },
+    {
+      "name": "ic_ai_memory_decisions_pkey",
+      "table": "ic_ai_memory_decisions",
+      "definition": "CREATE UNIQUE INDEX ic_ai_memory_decisions_pkey ON public.ic_ai_memory_decisions USING btree (id)"
+    },
+    {
+      "name": "ic_ai_memory_events_pkey",
+      "table": "ic_ai_memory_events",
+      "definition": "CREATE UNIQUE INDEX ic_ai_memory_events_pkey ON public.ic_ai_memory_events USING btree (id)"
+    },
+    {
+      "name": "ic_ai_memory_items_pkey",
+      "table": "ic_ai_memory_items",
+      "definition": "CREATE UNIQUE INDEX ic_ai_memory_items_pkey ON public.ic_ai_memory_items USING btree (id)"
+    },
+    {
+      "name": "idx_ic_ai_memory_items_account",
+      "table": "ic_ai_memory_items",
+      "definition": "CREATE INDEX idx_ic_ai_memory_items_account ON public.ic_ai_memory_items USING btree (account_id, status)"
+    },
+    {
+      "name": "ic_ai_memory_policy_rules_pkey",
+      "table": "ic_ai_memory_policy_rules",
+      "definition": "CREATE UNIQUE INDEX ic_ai_memory_policy_rules_pkey ON public.ic_ai_memory_policy_rules USING btree (id)"
+    },
+    {
+      "name": "ic_ai_memory_policy_rules_rule_key_key",
+      "table": "ic_ai_memory_policy_rules",
+      "definition": "CREATE UNIQUE INDEX ic_ai_memory_policy_rules_rule_key_key ON public.ic_ai_memory_policy_rules USING btree (rule_key)"
+    },
+    {
+      "name": "ic_ai_memory_preferences_pkey",
+      "table": "ic_ai_memory_preferences",
+      "definition": "CREATE UNIQUE INDEX ic_ai_memory_preferences_pkey ON public.ic_ai_memory_preferences USING btree (session_id)"
+    },
+    {
+      "name": "ic_ai_sessions_pkey",
+      "table": "ic_ai_sessions",
+      "definition": "CREATE UNIQUE INDEX ic_ai_sessions_pkey ON public.ic_ai_sessions USING btree (session_id)"
+    },
+    {
+      "name": "ic_ai_sessions_token_hash_key",
+      "table": "ic_ai_sessions",
+      "definition": "CREATE UNIQUE INDEX ic_ai_sessions_token_hash_key ON public.ic_ai_sessions USING btree (token_hash)"
+    },
+    {
+      "name": "idx_ic_ai_sessions_account",
+      "table": "ic_ai_sessions",
+      "definition": "CREATE INDEX idx_ic_ai_sessions_account ON public.ic_ai_sessions USING btree (account_id)"
+    },
+    {
+      "name": "ic_community_accounts_pkey",
+      "table": "ic_community_accounts",
+      "definition": "CREATE UNIQUE INDEX ic_community_accounts_pkey ON public.ic_community_accounts USING btree (id)"
+    },
+    {
+      "name": "ic_community_follows_pkey",
+      "table": "ic_community_follows",
+      "definition": "CREATE UNIQUE INDEX ic_community_follows_pkey ON public.ic_community_follows USING btree (id)"
+    },
+    {
+      "name": "ic_community_follows_post_session_uidx",
+      "table": "ic_community_follows",
+      "definition": "CREATE UNIQUE INDEX ic_community_follows_post_session_uidx ON public.ic_community_follows USING btree (post_id, session_id)"
+    },
+    {
+      "name": "ic_community_posts_pkey",
+      "table": "ic_community_posts",
+      "definition": "CREATE UNIQUE INDEX ic_community_posts_pkey ON public.ic_community_posts USING btree (id)"
+    },
+    {
+      "name": "ic_community_reports_pkey",
+      "table": "ic_community_reports",
+      "definition": "CREATE UNIQUE INDEX ic_community_reports_pkey ON public.ic_community_reports USING btree (id)"
+    },
+    {
+      "name": "ic_community_reports_post_reporter_uidx",
+      "table": "ic_community_reports",
+      "definition": "CREATE UNIQUE INDEX ic_community_reports_post_reporter_uidx ON public.ic_community_reports USING btree (post_id, reporter_session_id)"
+    },
+    {
+      "name": "ic_fin_income_owner_payment_idx",
+      "table": "ic_fin_income",
+      "definition": "CREATE INDEX ic_fin_income_owner_payment_idx ON public.ic_fin_income USING btree (account_id, payment_date DESC)"
+    },
+    {
+      "name": "ic_fin_income_pkey",
+      "table": "ic_fin_income",
+      "definition": "CREATE UNIQUE INDEX ic_fin_income_pkey ON public.ic_fin_income USING btree (id)"
+    },
+    {
+      "name": "ic_fin_income_portfolio_symbol_idx",
+      "table": "ic_fin_income",
+      "definition": "CREATE INDEX ic_fin_income_portfolio_symbol_idx ON public.ic_fin_income USING btree (portfolio_id, symbol)"
+    },
+    {
+      "name": "ic_fin_instruments_name_search_idx",
+      "table": "ic_fin_instruments",
+      "definition": "CREATE INDEX ic_fin_instruments_name_search_idx ON public.ic_fin_instruments USING btree (lower(name))"
+    },
+    {
+      "name": "ic_fin_instruments_pkey",
+      "table": "ic_fin_instruments",
+      "definition": "CREATE UNIQUE INDEX ic_fin_instruments_pkey ON public.ic_fin_instruments USING btree (id)"
+    },
+    {
+      "name": "ic_fin_instruments_symbol_market_key",
+      "table": "ic_fin_instruments",
+      "definition": "CREATE UNIQUE INDEX ic_fin_instruments_symbol_market_key ON public.ic_fin_instruments USING btree (symbol, market)"
+    },
+    {
+      "name": "ic_fin_instruments_symbol_prefix_idx",
+      "table": "ic_fin_instruments",
+      "definition": "CREATE INDEX ic_fin_instruments_symbol_prefix_idx ON public.ic_fin_instruments USING btree (market, symbol text_pattern_ops)"
+    },
+    {
+      "name": "ic_fin_market_quotes_fetched_at_idx",
+      "table": "ic_fin_market_quotes",
+      "definition": "CREATE INDEX ic_fin_market_quotes_fetched_at_idx ON public.ic_fin_market_quotes USING btree (fetched_at DESC)"
+    },
+    {
+      "name": "ic_fin_market_quotes_pkey",
+      "table": "ic_fin_market_quotes",
+      "definition": "CREATE UNIQUE INDEX ic_fin_market_quotes_pkey ON public.ic_fin_market_quotes USING btree (market, symbol)"
+    },
+    {
+      "name": "ic_fin_portfolios_id_account_id_key",
+      "table": "ic_fin_portfolios",
+      "definition": "CREATE UNIQUE INDEX ic_fin_portfolios_id_account_id_key ON public.ic_fin_portfolios USING btree (id, account_id)"
+    },
+    {
+      "name": "ic_fin_portfolios_pkey",
+      "table": "ic_fin_portfolios",
+      "definition": "CREATE UNIQUE INDEX ic_fin_portfolios_pkey ON public.ic_fin_portfolios USING btree (id)"
+    },
+    {
+      "name": "ic_fin_transactions_owner_date_idx",
+      "table": "ic_fin_transactions",
+      "definition": "CREATE INDEX ic_fin_transactions_owner_date_idx ON public.ic_fin_transactions USING btree (account_id, trade_date DESC)"
+    },
+    {
+      "name": "ic_fin_transactions_pkey",
+      "table": "ic_fin_transactions",
+      "definition": "CREATE UNIQUE INDEX ic_fin_transactions_pkey ON public.ic_fin_transactions USING btree (id)"
+    },
+    {
+      "name": "ic_fin_transactions_portfolio_symbol_idx",
+      "table": "ic_fin_transactions",
+      "definition": "CREATE INDEX ic_fin_transactions_portfolio_symbol_idx ON public.ic_fin_transactions USING btree (portfolio_id, symbol)"
+    },
+    {
+      "name": "ic_long_term_memory_pkey",
+      "table": "ic_long_term_memory",
+      "definition": "CREATE UNIQUE INDEX ic_long_term_memory_pkey ON public.ic_long_term_memory USING btree (id)"
+    },
+    {
+      "name": "idx_ic_long_term_memory_account",
+      "table": "ic_long_term_memory",
+      "definition": "CREATE INDEX idx_ic_long_term_memory_account ON public.ic_long_term_memory USING btree (account_id, memory_scope, status)"
+    },
+    {
+      "name": "ic_market_quotes_pkey",
+      "table": "ic_market_quotes",
+      "definition": "CREATE UNIQUE INDEX ic_market_quotes_pkey ON public.ic_market_quotes USING btree (symbol)"
+    },
+    {
+      "name": "ic_market_quotes_received_at_idx",
+      "table": "ic_market_quotes",
+      "definition": "CREATE INDEX ic_market_quotes_received_at_idx ON public.ic_market_quotes USING btree (received_at DESC)"
+    },
+    {
+      "name": "ic_security_rate_limits_pkey",
+      "table": "ic_security_rate_limits",
+      "definition": "CREATE UNIQUE INDEX ic_security_rate_limits_pkey ON public.ic_security_rate_limits USING btree (bucket)"
+    },
+    {
+      "name": "ic_thought_contributions_pkey",
+      "table": "ic_thought_contributions",
+      "definition": "CREATE UNIQUE INDEX ic_thought_contributions_pkey ON public.ic_thought_contributions USING btree (id)"
+    },
+    {
+      "name": "ic_thought_cycles_pkey",
+      "table": "ic_thought_cycles",
+      "definition": "CREATE UNIQUE INDEX ic_thought_cycles_pkey ON public.ic_thought_cycles USING btree (id)"
+    },
+    {
+      "name": "idx_ic_thought_cycles_account",
+      "table": "ic_thought_cycles",
+      "definition": "CREATE INDEX idx_ic_thought_cycles_account ON public.ic_thought_cycles USING btree (account_id, created_at DESC)"
+    },
+    {
+      "name": "ic_thought_revisions_pkey",
+      "table": "ic_thought_revisions",
+      "definition": "CREATE UNIQUE INDEX ic_thought_revisions_pkey ON public.ic_thought_revisions USING btree (id)"
+    },
+    {
+      "name": "ic_user_profiles_pkey",
+      "table": "ic_user_profiles",
+      "definition": "CREATE UNIQUE INDEX ic_user_profiles_pkey ON public.ic_user_profiles USING btree (session_id)"
+    },
+    {
+      "name": "sessions_pkey",
+      "table": "sessions",
+      "definition": "CREATE UNIQUE INDEX sessions_pkey ON public.sessions USING btree (id)"
+    }
+  ],
+  "policies": [
+    {
+      "cmd": "ALL",
+      "name": "deny_direct_client_access",
+      "check": "false",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "table": "ic_fin_market_quotes",
+      "using": "false"
+    },
+    {
+      "cmd": "INSERT",
+      "name": "inserir_teses_autenticados",
+      "check": "(created_by = ( SELECT auth.uid() AS uid))",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "theses",
+      "using": null
+    }
+  ],
+  "triggers": null,
+  "functions": [
+    {
+      "signature": "vytria_consume_rate_limit(text,integer,integer)",
+      "definition": "CREATE OR REPLACE FUNCTION public.vytria_consume_rate_limit(p_bucket text, p_limit integer, p_window_seconds integer)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'public'\nAS $function$\ndeclare\n  v_hits integer;\n  v_now timestamptz := clock_timestamp();\nbegin\n  if p_bucket is null or length(p_bucket) < 3 or length(p_bucket) > 200\n     or p_limit is null or p_limit < 1 or p_limit > 10000\n     or p_window_seconds is null or p_window_seconds < 1 or p_window_seconds > 2592000 then\n    raise exception 'Invalid rate-limit parameters';\n  end if;\n  insert into public.ic_security_rate_limits as current_bucket\n    (bucket, window_started_at, hits, updated_at)\n  values (p_bucket, v_now, 1, v_now)\n  on conflict (bucket) do update\n    set window_started_at = case\n          when current_bucket.window_started_at + make_interval(secs => p_window_seconds) <= v_now then v_now\n          else current_bucket.window_started_at\n        end,\n        hits = case\n          when current_bucket.window_started_at + make_interval(secs => p_window_seconds) <= v_now then 1\n          else current_bucket.hits + 1\n        end,\n        updated_at = v_now\n  returning hits into v_hits;\n  return v_hits <= p_limit;\nend;\n$function$\n"
+    },
+    {
+      "signature": "vytria_increment_community_failed_attempts(uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.vytria_increment_community_failed_attempts(p_account_id uuid)\n RETURNS TABLE(failed_attempts integer, locked_until timestamp with time zone)\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'public'\nAS $function$\n  update public.ic_community_accounts as a\n  set failed_attempts = a.failed_attempts + 1,\n      locked_until = case\n        when a.failed_attempts + 1 >= 5 then clock_timestamp() + interval '15 minutes'\n        else null\n      end,\n      updated_at = clock_timestamp()\n  where a.id = p_account_id\n  returning a.failed_attempts, a.locked_until;\n$function$\n"
+    }
+  ]
+}
