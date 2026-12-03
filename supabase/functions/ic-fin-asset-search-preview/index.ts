@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 
 const ALLOWED_ORIGINS = new Set([
   "https://inteligencia-coletiva-projeto-preview.inteligencia-coletiva.workers.dev",
+  "https://inteligencia-coletiva-projeto.inteligencia-coletiva.workers.dev",
   "http://localhost",
   "https://localhost",
   "capacitor://localhost"
@@ -158,6 +159,53 @@ async function listTransactions(accountId: string): Promise<any[]> {
   const aid=encodeURIComponent(accountId);
   const rows=await db("ic_fin_transactions?select=id,symbol,market,side,trade_date,quantity,unit_price,fees,currency,source_type,created_at&account_id=eq."+aid+"&order=trade_date.desc,created_at.desc&limit=2000");
   return Array.isArray(rows)?rows:[];
+}
+function buildPortfolioHistoryFromTransactions(input: any[]): any[] {
+  const rows = (Array.isArray(input) ? [...input] : []).sort((a, b) =>
+    String(a.trade_date || "").localeCompare(String(b.trade_date || "")) ||
+    String(a.created_at || "").localeCompare(String(b.created_at || ""))
+  );
+  const balances = new Map<string, { quantity: number; averageCost: number }>();
+  const daily = new Map<string, number>();
+  let activeDate = "";
+  const saveDay = (date: string) => {
+    let total = 0;
+    for (const position of balances.values()) total += position.quantity * position.averageCost;
+    daily.set(date, Math.round((total + Number.EPSILON) * 100) / 100);
+  };
+  for (const tx of rows) {
+    const date = String(tx.trade_date || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    if (activeDate && date !== activeDate) saveDay(activeDate);
+    activeDate = date;
+    const key = String(tx.market || "BR").toUpperCase() + ":" + String(tx.symbol || "").toUpperCase();
+    const quantity = Number(tx.quantity), price = Number(tx.unit_price), fees = Number(tx.fees || 0);
+    if (!Number.isFinite(quantity) || quantity <= 0) continue;
+    const position = balances.get(key) || { quantity: 0, averageCost: 0 };
+    const side = String(tx.side || "").toLowerCase();
+    if (side === "buy") {
+      const nextQuantity = position.quantity + quantity;
+      position.averageCost = nextQuantity > 0 ? (position.quantity * position.averageCost + quantity * price + fees) / nextQuantity : 0;
+      position.quantity = nextQuantity;
+    } else if (side === "sell" || side === "transfer_out") {
+      position.quantity = Math.max(0, position.quantity - quantity);
+      if (position.quantity === 0) position.averageCost = 0;
+    } else if (side === "bonus" || side === "transfer_in") {
+      position.quantity += quantity;
+    } else if (side === "split") {
+      const nextQuantity = position.quantity + quantity;
+      if (nextQuantity > 0) position.averageCost = position.quantity * position.averageCost / nextQuantity;
+      position.quantity = nextQuantity;
+    }
+    balances.set(key, position);
+  }
+  if (activeDate) saveDay(activeDate);
+  return Array.from(daily.entries()).sort((a, b) => a[0].localeCompare(b[0])).map(([date, value]) => ({ date, value, basis: "acquisition_cost" }));
+}
+async function buildPortfolioHistory(accountId: string): Promise<any[]> {
+  const aid = encodeURIComponent(accountId);
+  const rows = await db("ic_fin_transactions?select=id,symbol,market,side,trade_date,quantity,unit_price,fees,created_at&account_id=eq." + aid + "&order=trade_date.asc,created_at.asc&limit=2000");
+  return buildPortfolioHistoryFromTransactions(Array.isArray(rows) ? rows : []);
 }
 async function getOwnedTransaction(accountId:string,transactionId:unknown):Promise<any>{
   if(typeof transactionId!=="string"||!/^[0-9a-f-]{36}$/i.test(transactionId))throw new Error("Identificador de operação inválido.");
@@ -463,12 +511,14 @@ serve(async (req: Request) => {
       const positions = await listPositions(account.id);
       return json(req, { success: true, positions });
     }
-    if(payload.action==="list_transactions")return json(req,{success:true,transactions:await listTransactions(account.id)});
-    if(payload.action==="delete_transaction"){await deleteTransaction(account.id,payload.transaction_id);return json(req,{success:true,positions:await listPositions(account.id),transactions:await listTransactions(account.id)});}
-    if(payload.action==="update_transaction"){await updateTransaction(account.id,payload);return json(req,{success:true,positions:await listPositions(account.id),transactions:await listTransactions(account.id)});}
+    if(payload.action==="list_transactions"){const transactions=await listTransactions(account.id);return json(req,{success:true,transactions,history_points:buildPortfolioHistoryFromTransactions(transactions),history_basis:"acquisition_cost"});}
+    if(payload.action==="portfolio_history")return json(req,{success:true,history_points:await buildPortfolioHistory(account.id),history_basis:"acquisition_cost"});
+    if(payload.action==="delete_transaction"){await deleteTransaction(account.id,payload.transaction_id);const transactions=await listTransactions(account.id);return json(req,{success:true,positions:await listPositions(account.id),transactions,history_points:buildPortfolioHistoryFromTransactions(transactions),history_basis:"acquisition_cost"});}
+    if(payload.action==="update_transaction"){await updateTransaction(account.id,payload);const transactions=await listTransactions(account.id);return json(req,{success:true,positions:await listPositions(account.id),transactions,history_points:buildPortfolioHistoryFromTransactions(transactions),history_basis:"acquisition_cost"});}
     if (payload.action === "add_position" || payload.action === "add_transaction") {
       const transaction=await addPosition(account.id,payload);
-      return json(req,{success:true,transaction,positions:await listPositions(account.id),transactions:await listTransactions(account.id),message:payload.action==="add_transaction"?"Movimentação registrada na carteira desta conta.":"Ativo cadastrado na carteira desta conta."});
+      const transactions=await listTransactions(account.id);
+      return json(req,{success:true,transaction,positions:await listPositions(account.id),transactions,history_points:buildPortfolioHistoryFromTransactions(transactions),history_basis:"acquisition_cost",message:payload.action==="add_transaction"?"Movimentação registrada na carteira desta conta.":"Ativo cadastrado na carteira desta conta."});
     }
     return json(req, { success: false, error: "Ação não autorizada." }, 400);
   } catch (error) {
