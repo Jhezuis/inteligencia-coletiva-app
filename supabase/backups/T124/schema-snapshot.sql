@@ -1,6 +1,8 @@
 -- VYTRIA public schema snapshot generated 2026-12-03.
+-- Restore order: enums, tables, constraints, indexes, RLS policies, functions, views, triggers.
 -- Review and test in an isolated Supabase project before any restore.
--- This is not a pg_dump; it excludes user data, secrets, Supabase-managed schemas and role grants.
+-- Not a pg_dump: excludes user data, Supabase-managed schemas, secrets and role grants.
+
 
 CREATE TABLE IF NOT EXISTS public.ic_ai_conversation_messages (
   id uuid DEFAULT gen_random_uuid() NOT NULL,
@@ -9,12 +11,7 @@ CREATE TABLE IF NOT EXISTS public.ic_ai_conversation_messages (
   role text NOT NULL,
   content text NOT NULL,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
-  session_id uuid,
-  CONSTRAINT ic_ai_conversation_messages_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE,
-  CONSTRAINT ic_ai_conversation_messages_content_check CHECK (((char_length(content) >= 1) AND (char_length(content) <= 20000))),
-  CONSTRAINT ic_ai_conversation_messages_pkey PRIMARY KEY (id),
-  CONSTRAINT ic_ai_conversation_messages_role_check CHECK ((role = ANY (ARRAY['user'::text, 'assistant'::text]))),
-  CONSTRAINT ic_ai_conversation_messages_session_id_fkey FOREIGN KEY (session_id) REFERENCES ic_ai_sessions(session_id) ON DELETE SET NULL
+  session_id uuid
 );
 ALTER TABLE public.ic_ai_conversation_messages ENABLE ROW LEVEL SECURITY;
 
@@ -27,10 +24,7 @@ CREATE TABLE IF NOT EXISTS public.ic_ai_institutional_knowledge (
   status text DEFAULT 'active'::text NOT NULL,
   source text DEFAULT 'platform_maintainer'::text NOT NULL,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
-  updated_at timestamp with time zone DEFAULT now() NOT NULL,
-  CONSTRAINT ic_ai_institutional_knowledge_knowledge_key_key UNIQUE (knowledge_key),
-  CONSTRAINT ic_ai_institutional_knowledge_pkey PRIMARY KEY (id),
-  CONSTRAINT ic_ai_institutional_knowledge_status_check CHECK ((status = ANY (ARRAY['active'::text, 'archived'::text])))
+  updated_at timestamp with time zone DEFAULT now() NOT NULL
 );
 ALTER TABLE public.ic_ai_institutional_knowledge ENABLE ROW LEVEL SECURITY;
 
@@ -50,13 +44,7 @@ CREATE TABLE IF NOT EXISTS public.ic_ai_memory_decisions (
   related_memory_id uuid,
   metadata jsonb DEFAULT '{}'::jsonb NOT NULL,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
-  account_id uuid,
-  CONSTRAINT ic_ai_memory_decisions_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE,
-  CONSTRAINT ic_ai_memory_decisions_confidence_check CHECK (((confidence >= (0)::numeric) AND (confidence <= (1)::numeric))),
-  CONSTRAINT ic_ai_memory_decisions_importance_check CHECK (((importance >= 1) AND (importance <= 5))),
-  CONSTRAINT ic_ai_memory_decisions_pkey PRIMARY KEY (id),
-  CONSTRAINT ic_ai_memory_decisions_related_memory_id_fkey FOREIGN KEY (related_memory_id) REFERENCES ic_ai_memory_items(id) ON DELETE SET NULL,
-  CONSTRAINT ic_ai_memory_decisions_session_id_fkey FOREIGN KEY (session_id) REFERENCES ic_ai_sessions(session_id) ON DELETE CASCADE
+  account_id uuid
 );
 ALTER TABLE public.ic_ai_memory_decisions ENABLE ROW LEVEL SECURITY;
 
@@ -67,11 +55,7 @@ CREATE TABLE IF NOT EXISTS public.ic_ai_memory_events (
   event_type text NOT NULL,
   event_details jsonb DEFAULT '{}'::jsonb NOT NULL,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
-  account_id uuid,
-  CONSTRAINT ic_ai_memory_events_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE,
-  CONSTRAINT ic_ai_memory_events_memory_item_id_fkey FOREIGN KEY (memory_item_id) REFERENCES ic_ai_memory_items(id) ON DELETE SET NULL,
-  CONSTRAINT ic_ai_memory_events_pkey PRIMARY KEY (id),
-  CONSTRAINT ic_ai_memory_events_session_id_fkey FOREIGN KEY (session_id) REFERENCES ic_ai_sessions(session_id) ON DELETE CASCADE
+  account_id uuid
 );
 ALTER TABLE public.ic_ai_memory_events ENABLE ROW LEVEL SECURITY;
 
@@ -92,16 +76,7 @@ CREATE TABLE IF NOT EXISTS public.ic_ai_memory_items (
   last_used_at timestamp with time zone,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
   updated_at timestamp with time zone DEFAULT now() NOT NULL,
-  account_id uuid,
-  CONSTRAINT ic_ai_memory_items_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE,
-  CONSTRAINT ic_ai_memory_items_confidence_check CHECK (((confidence >= (0)::numeric) AND (confidence <= (1)::numeric))),
-  CONSTRAINT ic_ai_memory_items_confirmation_status_check CHECK ((confirmation_status = ANY (ARRAY['pending'::text, 'confirmed'::text, 'rejected'::text]))),
-  CONSTRAINT ic_ai_memory_items_importance_check CHECK (((importance >= 1) AND (importance <= 5))),
-  CONSTRAINT ic_ai_memory_items_pkey PRIMARY KEY (id),
-  CONSTRAINT ic_ai_memory_items_sensitivity_check CHECK ((sensitivity = ANY (ARRAY['ordinary'::text, 'sensitive'::text, 'restricted'::text]))),
-  CONSTRAINT ic_ai_memory_items_session_id_fkey FOREIGN KEY (session_id) REFERENCES ic_ai_sessions(session_id) ON DELETE CASCADE,
-  CONSTRAINT ic_ai_memory_items_source_type_check CHECK ((source_type = ANY (ARRAY['conversation'::text, 'user_input'::text, 'user_confirmation'::text, 'system'::text]))),
-  CONSTRAINT ic_ai_memory_items_status_check CHECK ((status = ANY (ARRAY['active'::text, 'archived'::text, 'deleted'::text, 'superseded'::text])))
+  account_id uuid
 );
 ALTER TABLE public.ic_ai_memory_items ENABLE ROW LEVEL SECURITY;
 
@@ -118,11 +93,7 @@ CREATE TABLE IF NOT EXISTS public.ic_ai_memory_policy_rules (
   suggested_ttl interval,
   enabled boolean DEFAULT true NOT NULL,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
-  updated_at timestamp with time zone DEFAULT now() NOT NULL,
-  CONSTRAINT ic_ai_memory_policy_rules_default_confidence_check CHECK (((default_confidence >= (0)::numeric) AND (default_confidence <= (1)::numeric))),
-  CONSTRAINT ic_ai_memory_policy_rules_default_importance_check CHECK (((default_importance >= 1) AND (default_importance <= 5))),
-  CONSTRAINT ic_ai_memory_policy_rules_pkey PRIMARY KEY (id),
-  CONSTRAINT ic_ai_memory_policy_rules_rule_key_key UNIQUE (rule_key)
+  updated_at timestamp with time zone DEFAULT now() NOT NULL
 );
 ALTER TABLE public.ic_ai_memory_policy_rules ENABLE ROW LEVEL SECURITY;
 
@@ -136,11 +107,7 @@ CREATE TABLE IF NOT EXISTS public.ic_ai_memory_preferences (
   revoked_at timestamp with time zone,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
   updated_at timestamp with time zone DEFAULT now() NOT NULL,
-  account_id uuid,
-  CONSTRAINT ic_ai_memory_preferences_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE,
-  CONSTRAINT ic_ai_memory_preferences_consent_check CHECK ((memory_enabled OR ((NOT auto_capture_enabled) AND (NOT collective_sharing_enabled)))),
-  CONSTRAINT ic_ai_memory_preferences_pkey PRIMARY KEY (session_id),
-  CONSTRAINT ic_ai_memory_preferences_session_id_fkey FOREIGN KEY (session_id) REFERENCES ic_ai_sessions(session_id) ON DELETE CASCADE
+  account_id uuid
 );
 ALTER TABLE public.ic_ai_memory_preferences ENABLE ROW LEVEL SECURITY;
 
@@ -151,10 +118,7 @@ CREATE TABLE IF NOT EXISTS public.ic_ai_sessions (
   last_seen_at timestamp with time zone DEFAULT now() NOT NULL,
   expires_at timestamp with time zone NOT NULL,
   revoked_at timestamp with time zone,
-  account_id uuid,
-  CONSTRAINT ic_ai_sessions_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE,
-  CONSTRAINT ic_ai_sessions_pkey PRIMARY KEY (session_id),
-  CONSTRAINT ic_ai_sessions_token_hash_key UNIQUE (token_hash)
+  account_id uuid
 );
 ALTER TABLE public.ic_ai_sessions ENABLE ROW LEVEL SECURITY;
 
@@ -181,9 +145,7 @@ CREATE TABLE IF NOT EXISTS public.ic_community_accounts (
   display_name text,
   phone text,
   monthly_income numeric,
-  profile_avatar_data text,
-  CONSTRAINT ic_community_accounts_failed_attempts_check CHECK ((failed_attempts >= 0)),
-  CONSTRAINT ic_community_accounts_pkey PRIMARY KEY (id)
+  profile_avatar_data text
 );
 ALTER TABLE public.ic_community_accounts ENABLE ROW LEVEL SECURITY;
 
@@ -191,10 +153,7 @@ CREATE TABLE IF NOT EXISTS public.ic_community_follows (
   id uuid DEFAULT gen_random_uuid() NOT NULL,
   post_id uuid NOT NULL,
   session_id text NOT NULL,
-  created_at timestamp with time zone DEFAULT now() NOT NULL,
-  CONSTRAINT ic_community_follows_pkey PRIMARY KEY (id),
-  CONSTRAINT ic_community_follows_post_id_fkey FOREIGN KEY (post_id) REFERENCES ic_community_posts(id) ON DELETE CASCADE,
-  CONSTRAINT ic_community_follows_session_id_check CHECK (((char_length(session_id) >= 16) AND (char_length(session_id) <= 128)))
+  created_at timestamp with time zone DEFAULT now() NOT NULL
 );
 ALTER TABLE public.ic_community_follows ENABLE ROW LEVEL SECURITY;
 
@@ -208,10 +167,7 @@ CREATE TABLE IF NOT EXISTS public.ic_community_posts (
   status text DEFAULT 'published'::text NOT NULL,
   report_count integer DEFAULT 0 NOT NULL,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
-  updated_at timestamp with time zone DEFAULT now() NOT NULL,
-  CONSTRAINT ic_community_posts_pkey PRIMARY KEY (id),
-  CONSTRAINT ic_community_posts_report_count_check CHECK ((report_count >= 0)),
-  CONSTRAINT ic_community_posts_session_id_check CHECK (((char_length(session_id) >= 16) AND (char_length(session_id) <= 128)))
+  updated_at timestamp with time zone DEFAULT now() NOT NULL
 );
 ALTER TABLE public.ic_community_posts ENABLE ROW LEVEL SECURITY;
 
@@ -220,11 +176,7 @@ CREATE TABLE IF NOT EXISTS public.ic_community_reports (
   post_id uuid NOT NULL,
   reporter_session_id text NOT NULL,
   reason text NOT NULL,
-  created_at timestamp with time zone DEFAULT now() NOT NULL,
-  CONSTRAINT ic_community_reports_pkey PRIMARY KEY (id),
-  CONSTRAINT ic_community_reports_post_id_fkey FOREIGN KEY (post_id) REFERENCES ic_community_posts(id) ON DELETE CASCADE,
-  CONSTRAINT ic_community_reports_reason_check CHECK (((char_length(reason) >= 3) AND (char_length(reason) <= 300))),
-  CONSTRAINT ic_community_reports_reporter_session_id_check CHECK (((char_length(reporter_session_id) >= 16) AND (char_length(reporter_session_id) <= 128)))
+  created_at timestamp with time zone DEFAULT now() NOT NULL
 );
 ALTER TABLE public.ic_community_reports ENABLE ROW LEVEL SECURITY;
 
@@ -243,17 +195,7 @@ CREATE TABLE IF NOT EXISTS public.ic_fin_income (
   currency text DEFAULT 'BRL'::text NOT NULL,
   source_type text DEFAULT 'manual'::text NOT NULL,
   notes text,
-  created_at timestamp with time zone DEFAULT now() NOT NULL,
-  CONSTRAINT ic_fin_income_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE,
-  CONSTRAINT ic_fin_income_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text)),
-  CONSTRAINT ic_fin_income_gross_amount_check CHECK ((gross_amount >= (0)::numeric)),
-  CONSTRAINT ic_fin_income_income_type_check CHECK ((income_type = ANY (ARRAY['dividend'::text, 'jcp'::text, 'reit_income'::text, 'interest'::text, 'other'::text]))),
-  CONSTRAINT ic_fin_income_instrument_id_fkey FOREIGN KEY (instrument_id) REFERENCES ic_fin_instruments(id) ON DELETE SET NULL,
-  CONSTRAINT ic_fin_income_net_amount_check CHECK ((net_amount >= (0)::numeric)),
-  CONSTRAINT ic_fin_income_pkey PRIMARY KEY (id),
-  CONSTRAINT ic_fin_income_portfolio_id_account_id_fkey FOREIGN KEY (portfolio_id, account_id) REFERENCES ic_fin_portfolios(id, account_id) ON DELETE CASCADE,
-  CONSTRAINT ic_fin_income_source_type_check CHECK ((source_type = 'manual'::text)),
-  CONSTRAINT ic_fin_income_tax_amount_check CHECK ((tax_amount >= (0)::numeric))
+  created_at timestamp with time zone DEFAULT now() NOT NULL
 );
 ALTER TABLE public.ic_fin_income ENABLE ROW LEVEL SECURITY;
 
@@ -267,12 +209,7 @@ CREATE TABLE IF NOT EXISTS public.ic_fin_instruments (
   provider_symbol text,
   metadata jsonb DEFAULT '{}'::jsonb NOT NULL,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
-  updated_at timestamp with time zone DEFAULT now() NOT NULL,
-  CONSTRAINT ic_fin_instruments_asset_type_check CHECK ((asset_type = ANY (ARRAY['stock'::text, 'reit'::text, 'etf'::text, 'bdr'::text, 'fixed_income'::text, 'crypto'::text, 'other'::text]))),
-  CONSTRAINT ic_fin_instruments_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text)),
-  CONSTRAINT ic_fin_instruments_market_check CHECK ((market = ANY (ARRAY['BR'::text, 'US'::text, 'GLOBAL'::text, 'OTHER'::text]))),
-  CONSTRAINT ic_fin_instruments_pkey PRIMARY KEY (id),
-  CONSTRAINT ic_fin_instruments_symbol_market_key UNIQUE (symbol, market)
+  updated_at timestamp with time zone DEFAULT now() NOT NULL
 );
 ALTER TABLE public.ic_fin_instruments ENABLE ROW LEVEL SECURITY;
 
@@ -290,11 +227,7 @@ CREATE TABLE IF NOT EXISTS public.ic_fin_market_quotes (
   source text DEFAULT 'brapi'::text NOT NULL,
   provider_symbol text,
   quote_status text DEFAULT 'ok'::text NOT NULL,
-  raw_data jsonb DEFAULT '{}'::jsonb NOT NULL,
-  CONSTRAINT ic_fin_market_quotes_last_price_check CHECK (((last_price IS NULL) OR (last_price >= (0)::numeric))),
-  CONSTRAINT ic_fin_market_quotes_pkey PRIMARY KEY (market, symbol),
-  CONSTRAINT ic_fin_market_quotes_quote_status_check CHECK ((quote_status = ANY (ARRAY['ok'::text, 'unavailable'::text, 'error'::text]))),
-  CONSTRAINT ic_fin_market_quotes_symbol_check CHECK ((symbol = upper(symbol)))
+  raw_data jsonb DEFAULT '{}'::jsonb NOT NULL
 );
 ALTER TABLE public.ic_fin_market_quotes ENABLE ROW LEVEL SECURITY;
 
@@ -304,11 +237,7 @@ CREATE TABLE IF NOT EXISTS public.ic_fin_portfolios (
   name text DEFAULT 'Minha carteira'::text NOT NULL,
   base_currency text DEFAULT 'BRL'::text NOT NULL,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
-  updated_at timestamp with time zone DEFAULT now() NOT NULL,
-  CONSTRAINT ic_fin_portfolios_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE,
-  CONSTRAINT ic_fin_portfolios_base_currency_check CHECK ((base_currency ~ '^[A-Z]{3}$'::text)),
-  CONSTRAINT ic_fin_portfolios_id_account_id_key UNIQUE (id, account_id),
-  CONSTRAINT ic_fin_portfolios_pkey PRIMARY KEY (id)
+  updated_at timestamp with time zone DEFAULT now() NOT NULL
 );
 ALTER TABLE public.ic_fin_portfolios ENABLE ROW LEVEL SECURITY;
 
@@ -330,19 +259,7 @@ CREATE TABLE IF NOT EXISTS public.ic_fin_transactions (
   notes text,
   dedupe_hash text,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
-  updated_at timestamp with time zone DEFAULT now() NOT NULL,
-  CONSTRAINT ic_fin_transactions_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE,
-  CONSTRAINT ic_fin_transactions_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text)),
-  CONSTRAINT ic_fin_transactions_fees_check CHECK ((fees >= (0)::numeric)),
-  CONSTRAINT ic_fin_transactions_instrument_id_fkey FOREIGN KEY (instrument_id) REFERENCES ic_fin_instruments(id) ON DELETE SET NULL,
-  CONSTRAINT ic_fin_transactions_market_check CHECK ((market = ANY (ARRAY['BR'::text, 'US'::text, 'GLOBAL'::text, 'OTHER'::text]))),
-  CONSTRAINT ic_fin_transactions_pkey PRIMARY KEY (id),
-  CONSTRAINT ic_fin_transactions_portfolio_id_account_id_fkey FOREIGN KEY (portfolio_id, account_id) REFERENCES ic_fin_portfolios(id, account_id) ON DELETE CASCADE,
-  CONSTRAINT ic_fin_transactions_quantity_check CHECK ((quantity > (0)::numeric)),
-  CONSTRAINT ic_fin_transactions_side_check CHECK ((side = ANY (ARRAY['buy'::text, 'sell'::text, 'split'::text, 'bonus'::text, 'transfer_in'::text, 'transfer_out'::text]))),
-  CONSTRAINT ic_fin_transactions_source_type_check CHECK ((source_type = 'manual'::text)),
-  CONSTRAINT ic_fin_transactions_taxes_check CHECK ((taxes >= (0)::numeric)),
-  CONSTRAINT ic_fin_transactions_unit_price_check CHECK ((unit_price >= (0)::numeric))
+  updated_at timestamp with time zone DEFAULT now() NOT NULL
 );
 ALTER TABLE public.ic_fin_transactions ENABLE ROW LEVEL SECURITY;
 
@@ -367,9 +284,7 @@ CREATE TABLE IF NOT EXISTS public.ic_long_term_memory (
   reviewed_at timestamp with time zone,
   session_id text,
   memory_scope text DEFAULT 'private'::text NOT NULL,
-  account_id uuid,
-  CONSTRAINT ic_long_term_memory_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE,
-  CONSTRAINT ic_long_term_memory_pkey PRIMARY KEY (id)
+  account_id uuid
 );
 ALTER TABLE public.ic_long_term_memory ENABLE ROW LEVEL SECURITY;
 
@@ -382,12 +297,7 @@ CREATE TABLE IF NOT EXISTS public.ic_market_quotes (
   source text NOT NULL,
   source_quoted_at timestamp with time zone,
   received_at timestamp with time zone DEFAULT now() NOT NULL,
-  metadata jsonb DEFAULT '{}'::jsonb NOT NULL,
-  CONSTRAINT ic_market_quotes_currency_check CHECK ((currency = 'BRL'::text)),
-  CONSTRAINT ic_market_quotes_pkey PRIMARY KEY (symbol),
-  CONSTRAINT ic_market_quotes_price_check CHECK ((price > (0)::numeric)),
-  CONSTRAINT ic_market_quotes_source_check CHECK ((source = ANY (ARRAY['google_finance'::text, 'b3'::text, 'manual'::text, 'other'::text]))),
-  CONSTRAINT ic_market_quotes_symbol_check CHECK ((symbol ~ '^[A-Z0-9.]{3,12}$'::text))
+  metadata jsonb DEFAULT '{}'::jsonb NOT NULL
 );
 ALTER TABLE public.ic_market_quotes ENABLE ROW LEVEL SECURITY;
 
@@ -395,9 +305,7 @@ CREATE TABLE IF NOT EXISTS public.ic_security_rate_limits (
   bucket text NOT NULL,
   window_started_at timestamp with time zone NOT NULL,
   hits integer DEFAULT 0 NOT NULL,
-  updated_at timestamp with time zone DEFAULT clock_timestamp() NOT NULL,
-  CONSTRAINT ic_security_rate_limits_hits_check CHECK ((hits >= 0)),
-  CONSTRAINT ic_security_rate_limits_pkey PRIMARY KEY (bucket)
+  updated_at timestamp with time zone DEFAULT clock_timestamp() NOT NULL
 );
 ALTER TABLE public.ic_security_rate_limits ENABLE ROW LEVEL SECURITY;
 
@@ -411,9 +319,7 @@ CREATE TABLE IF NOT EXISTS public.ic_thought_contributions (
   response text,
   failure_reason text,
   metadata jsonb DEFAULT '{}'::jsonb NOT NULL,
-  created_at timestamp with time zone DEFAULT now() NOT NULL,
-  CONSTRAINT ic_thought_contributions_cycle_id_fkey FOREIGN KEY (cycle_id) REFERENCES ic_thought_cycles(id) ON DELETE CASCADE,
-  CONSTRAINT ic_thought_contributions_pkey PRIMARY KEY (id)
+  created_at timestamp with time zone DEFAULT now() NOT NULL
 );
 ALTER TABLE public.ic_thought_contributions ENABLE ROW LEVEL SECURITY;
 
@@ -430,11 +336,7 @@ CREATE TABLE IF NOT EXISTS public.ic_thought_cycles (
   metadata jsonb DEFAULT '{}'::jsonb NOT NULL,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
   updated_at timestamp with time zone DEFAULT now() NOT NULL,
-  account_id uuid,
-  CONSTRAINT ic_thought_cycles_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE,
-  CONSTRAINT ic_thought_cycles_confidence_check CHECK (((confidence IS NULL) OR ((confidence >= (0)::numeric) AND (confidence <= (1)::numeric)))),
-  CONSTRAINT ic_thought_cycles_pkey PRIMARY KEY (id),
-  CONSTRAINT ic_thought_cycles_session_id_fkey FOREIGN KEY (session_id) REFERENCES sessions(id) ON DELETE SET NULL
+  account_id uuid
 );
 ALTER TABLE public.ic_thought_cycles ENABLE ROW LEVEL SECURITY;
 
@@ -447,9 +349,7 @@ CREATE TABLE IF NOT EXISTS public.ic_thought_revisions (
   content text NOT NULL,
   rationale text,
   confidence numeric,
-  created_at timestamp with time zone DEFAULT now() NOT NULL,
-  CONSTRAINT ic_thought_revisions_cycle_id_fkey FOREIGN KEY (cycle_id) REFERENCES ic_thought_cycles(id) ON DELETE CASCADE,
-  CONSTRAINT ic_thought_revisions_pkey PRIMARY KEY (id)
+  created_at timestamp with time zone DEFAULT now() NOT NULL
 );
 ALTER TABLE public.ic_thought_revisions ENABLE ROW LEVEL SECURITY;
 
@@ -459,17 +359,14 @@ CREATE TABLE IF NOT EXISTS public.ic_user_profiles (
   preferences jsonb DEFAULT '{}'::jsonb NOT NULL,
   created_at timestamp with time zone DEFAULT now() NOT NULL,
   updated_at timestamp with time zone DEFAULT now() NOT NULL,
-  account_id uuid,
-  CONSTRAINT ic_user_profiles_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE,
-  CONSTRAINT ic_user_profiles_pkey PRIMARY KEY (session_id)
+  account_id uuid
 );
 ALTER TABLE public.ic_user_profiles ENABLE ROW LEVEL SECURITY;
 
 CREATE TABLE IF NOT EXISTS public.sessions (
   id uuid DEFAULT gen_random_uuid() NOT NULL,
   created_at timestamp with time zone DEFAULT now(),
-  updated_at timestamp with time zone DEFAULT now(),
-  CONSTRAINT sessions_pkey PRIMARY KEY (id)
+  updated_at timestamp with time zone DEFAULT now()
 );
 ALTER TABLE public.sessions ENABLE ROW LEVEL SECURITY;
 
@@ -483,7 +380,111 @@ CREATE TABLE IF NOT EXISTS public.theses (
 );
 ALTER TABLE public.theses ENABLE ROW LEVEL SECURITY;
 
-
+ALTER TABLE public.ic_ai_conversation_messages ADD CONSTRAINT ic_ai_conversation_messages_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_ai_conversation_messages ADD CONSTRAINT ic_ai_conversation_messages_content_check CHECK (((char_length(content) >= 1) AND (char_length(content) <= 20000)));
+ALTER TABLE public.ic_ai_conversation_messages ADD CONSTRAINT ic_ai_conversation_messages_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_ai_conversation_messages ADD CONSTRAINT ic_ai_conversation_messages_role_check CHECK ((role = ANY (ARRAY['user'::text, 'assistant'::text])));
+ALTER TABLE public.ic_ai_conversation_messages ADD CONSTRAINT ic_ai_conversation_messages_session_id_fkey FOREIGN KEY (session_id) REFERENCES ic_ai_sessions(session_id) ON DELETE SET NULL;
+ALTER TABLE public.ic_ai_institutional_knowledge ADD CONSTRAINT ic_ai_institutional_knowledge_knowledge_key_key UNIQUE (knowledge_key);
+ALTER TABLE public.ic_ai_institutional_knowledge ADD CONSTRAINT ic_ai_institutional_knowledge_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_ai_institutional_knowledge ADD CONSTRAINT ic_ai_institutional_knowledge_status_check CHECK ((status = ANY (ARRAY['active'::text, 'archived'::text])));
+ALTER TABLE public.ic_ai_memory_decisions ADD CONSTRAINT ic_ai_memory_decisions_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_ai_memory_decisions ADD CONSTRAINT ic_ai_memory_decisions_confidence_check CHECK (((confidence >= (0)::numeric) AND (confidence <= (1)::numeric)));
+ALTER TABLE public.ic_ai_memory_decisions ADD CONSTRAINT ic_ai_memory_decisions_importance_check CHECK (((importance >= 1) AND (importance <= 5)));
+ALTER TABLE public.ic_ai_memory_decisions ADD CONSTRAINT ic_ai_memory_decisions_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_ai_memory_decisions ADD CONSTRAINT ic_ai_memory_decisions_related_memory_id_fkey FOREIGN KEY (related_memory_id) REFERENCES ic_ai_memory_items(id) ON DELETE SET NULL;
+ALTER TABLE public.ic_ai_memory_decisions ADD CONSTRAINT ic_ai_memory_decisions_session_id_fkey FOREIGN KEY (session_id) REFERENCES ic_ai_sessions(session_id) ON DELETE CASCADE;
+ALTER TABLE public.ic_ai_memory_events ADD CONSTRAINT ic_ai_memory_events_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_ai_memory_events ADD CONSTRAINT ic_ai_memory_events_memory_item_id_fkey FOREIGN KEY (memory_item_id) REFERENCES ic_ai_memory_items(id) ON DELETE SET NULL;
+ALTER TABLE public.ic_ai_memory_events ADD CONSTRAINT ic_ai_memory_events_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_ai_memory_events ADD CONSTRAINT ic_ai_memory_events_session_id_fkey FOREIGN KEY (session_id) REFERENCES ic_ai_sessions(session_id) ON DELETE CASCADE;
+ALTER TABLE public.ic_ai_memory_items ADD CONSTRAINT ic_ai_memory_items_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_ai_memory_items ADD CONSTRAINT ic_ai_memory_items_confidence_check CHECK (((confidence >= (0)::numeric) AND (confidence <= (1)::numeric)));
+ALTER TABLE public.ic_ai_memory_items ADD CONSTRAINT ic_ai_memory_items_confirmation_status_check CHECK ((confirmation_status = ANY (ARRAY['pending'::text, 'confirmed'::text, 'rejected'::text])));
+ALTER TABLE public.ic_ai_memory_items ADD CONSTRAINT ic_ai_memory_items_importance_check CHECK (((importance >= 1) AND (importance <= 5)));
+ALTER TABLE public.ic_ai_memory_items ADD CONSTRAINT ic_ai_memory_items_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_ai_memory_items ADD CONSTRAINT ic_ai_memory_items_sensitivity_check CHECK ((sensitivity = ANY (ARRAY['ordinary'::text, 'sensitive'::text, 'restricted'::text])));
+ALTER TABLE public.ic_ai_memory_items ADD CONSTRAINT ic_ai_memory_items_session_id_fkey FOREIGN KEY (session_id) REFERENCES ic_ai_sessions(session_id) ON DELETE CASCADE;
+ALTER TABLE public.ic_ai_memory_items ADD CONSTRAINT ic_ai_memory_items_source_type_check CHECK ((source_type = ANY (ARRAY['conversation'::text, 'user_input'::text, 'user_confirmation'::text, 'system'::text])));
+ALTER TABLE public.ic_ai_memory_items ADD CONSTRAINT ic_ai_memory_items_status_check CHECK ((status = ANY (ARRAY['active'::text, 'archived'::text, 'deleted'::text, 'superseded'::text])));
+ALTER TABLE public.ic_ai_memory_policy_rules ADD CONSTRAINT ic_ai_memory_policy_rules_default_confidence_check CHECK (((default_confidence >= (0)::numeric) AND (default_confidence <= (1)::numeric)));
+ALTER TABLE public.ic_ai_memory_policy_rules ADD CONSTRAINT ic_ai_memory_policy_rules_default_importance_check CHECK (((default_importance >= 1) AND (default_importance <= 5)));
+ALTER TABLE public.ic_ai_memory_policy_rules ADD CONSTRAINT ic_ai_memory_policy_rules_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_ai_memory_policy_rules ADD CONSTRAINT ic_ai_memory_policy_rules_rule_key_key UNIQUE (rule_key);
+ALTER TABLE public.ic_ai_memory_preferences ADD CONSTRAINT ic_ai_memory_preferences_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_ai_memory_preferences ADD CONSTRAINT ic_ai_memory_preferences_consent_check CHECK ((memory_enabled OR ((NOT auto_capture_enabled) AND (NOT collective_sharing_enabled))));
+ALTER TABLE public.ic_ai_memory_preferences ADD CONSTRAINT ic_ai_memory_preferences_pkey PRIMARY KEY (session_id);
+ALTER TABLE public.ic_ai_memory_preferences ADD CONSTRAINT ic_ai_memory_preferences_session_id_fkey FOREIGN KEY (session_id) REFERENCES ic_ai_sessions(session_id) ON DELETE CASCADE;
+ALTER TABLE public.ic_ai_sessions ADD CONSTRAINT ic_ai_sessions_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_ai_sessions ADD CONSTRAINT ic_ai_sessions_pkey PRIMARY KEY (session_id);
+ALTER TABLE public.ic_ai_sessions ADD CONSTRAINT ic_ai_sessions_token_hash_key UNIQUE (token_hash);
+ALTER TABLE public.ic_community_accounts ADD CONSTRAINT ic_community_accounts_failed_attempts_check CHECK ((failed_attempts >= 0));
+ALTER TABLE public.ic_community_accounts ADD CONSTRAINT ic_community_accounts_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_community_follows ADD CONSTRAINT ic_community_follows_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_community_follows ADD CONSTRAINT ic_community_follows_post_id_fkey FOREIGN KEY (post_id) REFERENCES ic_community_posts(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_community_follows ADD CONSTRAINT ic_community_follows_session_id_check CHECK (((char_length(session_id) >= 16) AND (char_length(session_id) <= 128)));
+ALTER TABLE public.ic_community_posts ADD CONSTRAINT ic_community_posts_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_community_posts ADD CONSTRAINT ic_community_posts_report_count_check CHECK ((report_count >= 0));
+ALTER TABLE public.ic_community_posts ADD CONSTRAINT ic_community_posts_session_id_check CHECK (((char_length(session_id) >= 16) AND (char_length(session_id) <= 128)));
+ALTER TABLE public.ic_community_reports ADD CONSTRAINT ic_community_reports_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_community_reports ADD CONSTRAINT ic_community_reports_post_id_fkey FOREIGN KEY (post_id) REFERENCES ic_community_posts(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_community_reports ADD CONSTRAINT ic_community_reports_reason_check CHECK (((char_length(reason) >= 3) AND (char_length(reason) <= 300)));
+ALTER TABLE public.ic_community_reports ADD CONSTRAINT ic_community_reports_reporter_session_id_check CHECK (((char_length(reporter_session_id) >= 16) AND (char_length(reporter_session_id) <= 128)));
+ALTER TABLE public.ic_fin_income ADD CONSTRAINT ic_fin_income_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_fin_income ADD CONSTRAINT ic_fin_income_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text));
+ALTER TABLE public.ic_fin_income ADD CONSTRAINT ic_fin_income_gross_amount_check CHECK ((gross_amount >= (0)::numeric));
+ALTER TABLE public.ic_fin_income ADD CONSTRAINT ic_fin_income_income_type_check CHECK ((income_type = ANY (ARRAY['dividend'::text, 'jcp'::text, 'reit_income'::text, 'interest'::text, 'other'::text])));
+ALTER TABLE public.ic_fin_income ADD CONSTRAINT ic_fin_income_instrument_id_fkey FOREIGN KEY (instrument_id) REFERENCES ic_fin_instruments(id) ON DELETE SET NULL;
+ALTER TABLE public.ic_fin_income ADD CONSTRAINT ic_fin_income_net_amount_check CHECK ((net_amount >= (0)::numeric));
+ALTER TABLE public.ic_fin_income ADD CONSTRAINT ic_fin_income_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_fin_income ADD CONSTRAINT ic_fin_income_portfolio_id_account_id_fkey FOREIGN KEY (portfolio_id, account_id) REFERENCES ic_fin_portfolios(id, account_id) ON DELETE CASCADE;
+ALTER TABLE public.ic_fin_income ADD CONSTRAINT ic_fin_income_source_type_check CHECK ((source_type = 'manual'::text));
+ALTER TABLE public.ic_fin_income ADD CONSTRAINT ic_fin_income_tax_amount_check CHECK ((tax_amount >= (0)::numeric));
+ALTER TABLE public.ic_fin_instruments ADD CONSTRAINT ic_fin_instruments_asset_type_check CHECK ((asset_type = ANY (ARRAY['stock'::text, 'reit'::text, 'etf'::text, 'bdr'::text, 'fixed_income'::text, 'crypto'::text, 'other'::text])));
+ALTER TABLE public.ic_fin_instruments ADD CONSTRAINT ic_fin_instruments_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text));
+ALTER TABLE public.ic_fin_instruments ADD CONSTRAINT ic_fin_instruments_market_check CHECK ((market = ANY (ARRAY['BR'::text, 'US'::text, 'GLOBAL'::text, 'OTHER'::text])));
+ALTER TABLE public.ic_fin_instruments ADD CONSTRAINT ic_fin_instruments_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_fin_instruments ADD CONSTRAINT ic_fin_instruments_symbol_market_key UNIQUE (symbol, market);
+ALTER TABLE public.ic_fin_market_quotes ADD CONSTRAINT ic_fin_market_quotes_last_price_check CHECK (((last_price IS NULL) OR (last_price >= (0)::numeric)));
+ALTER TABLE public.ic_fin_market_quotes ADD CONSTRAINT ic_fin_market_quotes_pkey PRIMARY KEY (market, symbol);
+ALTER TABLE public.ic_fin_market_quotes ADD CONSTRAINT ic_fin_market_quotes_quote_status_check CHECK ((quote_status = ANY (ARRAY['ok'::text, 'unavailable'::text, 'error'::text])));
+ALTER TABLE public.ic_fin_market_quotes ADD CONSTRAINT ic_fin_market_quotes_symbol_check CHECK ((symbol = upper(symbol)));
+ALTER TABLE public.ic_fin_portfolios ADD CONSTRAINT ic_fin_portfolios_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_fin_portfolios ADD CONSTRAINT ic_fin_portfolios_base_currency_check CHECK ((base_currency ~ '^[A-Z]{3}$'::text));
+ALTER TABLE public.ic_fin_portfolios ADD CONSTRAINT ic_fin_portfolios_id_account_id_key UNIQUE (id, account_id);
+ALTER TABLE public.ic_fin_portfolios ADD CONSTRAINT ic_fin_portfolios_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_fin_transactions ADD CONSTRAINT ic_fin_transactions_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_fin_transactions ADD CONSTRAINT ic_fin_transactions_currency_check CHECK ((currency ~ '^[A-Z]{3}$'::text));
+ALTER TABLE public.ic_fin_transactions ADD CONSTRAINT ic_fin_transactions_fees_check CHECK ((fees >= (0)::numeric));
+ALTER TABLE public.ic_fin_transactions ADD CONSTRAINT ic_fin_transactions_instrument_id_fkey FOREIGN KEY (instrument_id) REFERENCES ic_fin_instruments(id) ON DELETE SET NULL;
+ALTER TABLE public.ic_fin_transactions ADD CONSTRAINT ic_fin_transactions_market_check CHECK ((market = ANY (ARRAY['BR'::text, 'US'::text, 'GLOBAL'::text, 'OTHER'::text])));
+ALTER TABLE public.ic_fin_transactions ADD CONSTRAINT ic_fin_transactions_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_fin_transactions ADD CONSTRAINT ic_fin_transactions_portfolio_id_account_id_fkey FOREIGN KEY (portfolio_id, account_id) REFERENCES ic_fin_portfolios(id, account_id) ON DELETE CASCADE;
+ALTER TABLE public.ic_fin_transactions ADD CONSTRAINT ic_fin_transactions_quantity_check CHECK ((quantity > (0)::numeric));
+ALTER TABLE public.ic_fin_transactions ADD CONSTRAINT ic_fin_transactions_side_check CHECK ((side = ANY (ARRAY['buy'::text, 'sell'::text, 'split'::text, 'bonus'::text, 'transfer_in'::text, 'transfer_out'::text])));
+ALTER TABLE public.ic_fin_transactions ADD CONSTRAINT ic_fin_transactions_source_type_check CHECK ((source_type = 'manual'::text));
+ALTER TABLE public.ic_fin_transactions ADD CONSTRAINT ic_fin_transactions_taxes_check CHECK ((taxes >= (0)::numeric));
+ALTER TABLE public.ic_fin_transactions ADD CONSTRAINT ic_fin_transactions_unit_price_check CHECK ((unit_price >= (0)::numeric));
+ALTER TABLE public.ic_long_term_memory ADD CONSTRAINT ic_long_term_memory_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_long_term_memory ADD CONSTRAINT ic_long_term_memory_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_market_quotes ADD CONSTRAINT ic_market_quotes_currency_check CHECK ((currency = 'BRL'::text));
+ALTER TABLE public.ic_market_quotes ADD CONSTRAINT ic_market_quotes_pkey PRIMARY KEY (symbol);
+ALTER TABLE public.ic_market_quotes ADD CONSTRAINT ic_market_quotes_price_check CHECK ((price > (0)::numeric));
+ALTER TABLE public.ic_market_quotes ADD CONSTRAINT ic_market_quotes_source_check CHECK ((source = ANY (ARRAY['google_finance'::text, 'b3'::text, 'manual'::text, 'other'::text])));
+ALTER TABLE public.ic_market_quotes ADD CONSTRAINT ic_market_quotes_symbol_check CHECK ((symbol ~ '^[A-Z0-9.]{3,12}$'::text));
+ALTER TABLE public.ic_security_rate_limits ADD CONSTRAINT ic_security_rate_limits_hits_check CHECK ((hits >= 0));
+ALTER TABLE public.ic_security_rate_limits ADD CONSTRAINT ic_security_rate_limits_pkey PRIMARY KEY (bucket);
+ALTER TABLE public.ic_thought_contributions ADD CONSTRAINT ic_thought_contributions_cycle_id_fkey FOREIGN KEY (cycle_id) REFERENCES ic_thought_cycles(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_thought_contributions ADD CONSTRAINT ic_thought_contributions_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_thought_cycles ADD CONSTRAINT ic_thought_cycles_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_thought_cycles ADD CONSTRAINT ic_thought_cycles_confidence_check CHECK (((confidence IS NULL) OR ((confidence >= (0)::numeric) AND (confidence <= (1)::numeric))));
+ALTER TABLE public.ic_thought_cycles ADD CONSTRAINT ic_thought_cycles_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_thought_cycles ADD CONSTRAINT ic_thought_cycles_session_id_fkey FOREIGN KEY (session_id) REFERENCES sessions(id) ON DELETE SET NULL;
+ALTER TABLE public.ic_thought_revisions ADD CONSTRAINT ic_thought_revisions_cycle_id_fkey FOREIGN KEY (cycle_id) REFERENCES ic_thought_cycles(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_thought_revisions ADD CONSTRAINT ic_thought_revisions_pkey PRIMARY KEY (id);
+ALTER TABLE public.ic_user_profiles ADD CONSTRAINT ic_user_profiles_account_id_fkey FOREIGN KEY (account_id) REFERENCES ic_community_accounts(id) ON DELETE CASCADE;
+ALTER TABLE public.ic_user_profiles ADD CONSTRAINT ic_user_profiles_pkey PRIMARY KEY (session_id);
+ALTER TABLE public.sessions ADD CONSTRAINT sessions_pkey PRIMARY KEY (id);
 CREATE INDEX ic_fin_income_owner_payment_idx ON public.ic_fin_income USING btree (account_id, payment_date DESC);
 CREATE INDEX ic_fin_income_portfolio_symbol_idx ON public.ic_fin_income USING btree (portfolio_id, symbol);
 CREATE INDEX ic_fin_instruments_name_search_idx ON public.ic_fin_instruments USING btree (lower(name));
