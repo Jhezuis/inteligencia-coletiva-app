@@ -1,0 +1,26 @@
+# Backup técnico VYTRIA — T124
+
+Conferência realizada em 03/12/2026.
+
+## Worker Cloudflare TESTE
+- Nome: `inteligencia-coletiva-projeto-preview`
+- Versão ativa: **124** (100% do tráfego)
+- ID da versão: `79a29a31-5e33-4555-8997-c2e4758efd20`
+- ID da implantação: `1e80f88e-5757-4721-925a-cb2ad9279754`
+- O código baixado diretamente do Worker foi comparado byte a byte com `worker.js` desta branch: **idêntico**.
+
+## Supabase
+- Projeto: `vvwsumbndjzteeneqngc`
+- Edge Function `ic-fin-asset-search-preview`: versão **19**, status **ACTIVE**.
+- SHA-256 do código ativo: `2ed0e86a28b468f47097fca7114d1c513c7784f93313092438573031fecd83ae`.
+- O código ativo foi recuperado e sincronizado em `supabase/functions/ic-fin-asset-search-preview/index.ts`.
+- A lista de funções ativas e o histórico de migrações estão em `migration-history.json`.
+- Inventário do banco (tabelas, colunas, políticas RLS, funções SQL, triggers e índices) em `database-inventory.json`.
+
+## Limitações restantes
+Este repositório agora contém o código ativo da função de carteira e um inventário técnico do banco. O inventário **não substitui um dump SQL restaurável** e não contém registros de usuários ou dados financeiros. Os nove nomes/versões de migrações aplicadas foram registrados, mas seus arquivos SQL originais ainda precisam ser recuperados ou gerados a partir do banco.
+
+Segredos e credenciais nunca são copiados para o GitHub. Ao reconstruir o ambiente, os valores secretos devem ser configurados novamente no painel seguro. Não executar restauração ou alteração no ambiente de produção como parte deste backup.
+
+## Próximo passo para tornar o backup restaurável
+Gerar um dump SQL real do esquema remoto com o Supabase CLI (por exemplo, `supabase db dump --remote --schema public -f supabase/backups/T124/schema.sql`), revisar o resultado e armazená-lo nesta pasta. Depois, recuperar/organizar as migrações SQL correspondentes e testar a restauração em ambiente isolado. A documentação oficial descreve `supabase db dump` e o download das Edge Functions.
