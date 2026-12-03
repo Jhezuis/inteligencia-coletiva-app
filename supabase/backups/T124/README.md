@@ -15,10 +15,10 @@ Conferência realizada em 03/12/2026.
 - SHA-256 do código ativo: `2ed0e86a28b468f47097fca7114d1c513c7784f93313092438573031fecd83ae`.
 - Os quatro códigos ativos foram recuperados e sincronizados: `ic-fin-asset-search-preview` (v19), `ic-market-quotes-ingest-t62` (v2), `ic-ai-api-preview` (v2) e `smart-api-lab` (v2). Cada função está em `supabase/functions/<slug>/index.ts`.
 - A lista de funções ativas e o histórico de migrações estão em `migration-history.json`.
-- Inventário do banco (tabelas, colunas, políticas RLS, funções SQL, triggers e índices) em `database-inventory.json`.
+- Inventário do banco em `database-inventory.json`: 26 tabelas, todas com RLS habilitado; 105 constraints; 2 políticas; 2 funções SQL; 45 índices; sem triggers ou views encontrados no schema public.
 
 ## Limitações restantes
-Este repositório agora contém o código ativo das quatro Edge Functions e um inventário técnico do banco. Nomes de variáveis de ambiente encontrados nos códigos: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `VYTRIA_QUOTES_INGEST_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY` e `OPENAI_API_KEY`. O inventário **não substitui um dump SQL restaurável** e não contém registros de usuários ou dados financeiros. Os nove nomes/versões de migrações aplicadas foram registrados, mas seus arquivos SQL originais ainda precisam ser recuperados ou gerados a partir do banco.
+Este repositório agora contém o código ativo das quatro Edge Functions e um inventário técnico do banco. Nomes de variáveis de ambiente encontrados nos códigos: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `VYTRIA_QUOTES_INGEST_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY` e `OPENAI_API_KEY`. O inventário **não substitui um dump SQL restaurável** e não contém registros de usuários ou dados financeiros. As nove migrações aplicadas estão registradas, mas seus arquivos SQL originais ainda não estão nesta branch.
 
 Segredos e credenciais nunca são copiados para o GitHub. Ao reconstruir o ambiente, os valores secretos devem ser configurados novamente no painel seguro. Não executar restauração ou alteração no ambiente de produção como parte deste backup.
 
