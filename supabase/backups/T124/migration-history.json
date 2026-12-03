@@ -1,0 +1,105 @@
+{
+  "snapshot_date": "2026-12-03",
+  "supabase_project_ref": "vvwsumbndjzteeneqngc",
+  "active_edge_function": {
+    "slug": "ic-fin-asset-search-preview",
+    "version": 19,
+    "status": "ACTIVE",
+    "verify_jwt": false,
+    "sha256": "2ed0e86a28b468f47097fca7114d1c513c7784f93313092438573031fecd83ae",
+    "entrypoint": "supabase/functions/ic-fin-asset-search-preview/index.ts"
+  },
+  "edge_functions": [
+    {
+      "id": "ae47dc74-6895-4331-935e-ddaf91dc0faf",
+      "slug": "ic-market-quotes-ingest-t62",
+      "name": "ic-market-quotes-ingest-t62",
+      "status": "ACTIVE",
+      "version": 2,
+      "created_at": 1796226893543,
+      "updated_at": 1796226893543,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_vvwsumbndjzteeneqngc_ae47dc74-6895-4331-935e-ddaf91dc0faf_1/source/index.ts",
+      "ezbr_sha256": "825f662d7eede7eefff880de405cefdcb2b1df3fdb80a9487b799239f87c4527"
+    },
+    {
+      "id": "63b2e696-2ae2-4fd3-8ea3-60cdb77338aa",
+      "slug": "smart-api-lab",
+      "name": "smart-api-lab",
+      "status": "ACTIVE",
+      "version": 2,
+      "created_at": 1796218068943,
+      "updated_at": 1796218068943,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_vvwsumbndjzteeneqngc_63b2e696-2ae2-4fd3-8ea3-60cdb77338aa_1/source/index.ts",
+      "ezbr_sha256": "4052b776cfce0a9c40b38476272ba33768ade583ee1cd140872422b3e3079b61"
+    },
+    {
+      "id": "5e9ea320-e3dd-4838-af97-40cd42210104",
+      "slug": "ic-fin-asset-search-preview",
+      "name": "ic-fin-asset-search-preview",
+      "status": "ACTIVE",
+      "version": 19,
+      "created_at": 1796222412398,
+      "updated_at": 1796308367598,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_vvwsumbndjzteeneqngc_5e9ea320-e3dd-4838-af97-40cd42210104_19/source/index.ts",
+      "ezbr_sha256": "2ed0e86a28b468f47097fca7114d1c513c7784f93313092438573031fecd83ae"
+    },
+    {
+      "id": "8ed8ec96-9b2a-4758-93b6-866e3c58af55",
+      "slug": "ic-ai-api-preview",
+      "name": "ic-ai-api-preview",
+      "status": "ACTIVE",
+      "version": 2,
+      "created_at": 1796220322439,
+      "updated_at": 1796220322439,
+      "verify_jwt": false,
+      "import_map": false,
+      "entrypoint_path": "file:///tmp/user_fn_vvwsumbndjzteeneqngc_8ed8ec96-9b2a-4758-93b6-866e3c58af55_1/source/index.ts",
+      "ezbr_sha256": "93cf5f342c794c07f2da84c48d8fe53caa31bfb642deb87f48648cdcbf2cf312"
+    }
+  ],
+  "migrations_applied": [
+    {
+      "version": "20261202132314",
+      "name": "vytria_security_lab_baseline"
+    },
+    {
+      "version": "20261202132324",
+      "name": "vytria_security_hardening_test"
+    },
+    {
+      "version": "20261202132709",
+      "name": "vytria_lab_community_schema_alignment"
+    },
+    {
+      "version": "20261202140514",
+      "name": "vytria_ai_security_lab_schema_v1"
+    },
+    {
+      "version": "20261202143546",
+      "name": "t62_manual_portfolio_secure_schema"
+    },
+    {
+      "version": "20261202143609",
+      "name": "t62_portfolio_context_compatibility"
+    },
+    {
+      "version": "20261202143952",
+      "name": "t62_asset_catalog_search_indexes_and_seed"
+    },
+    {
+      "version": "20261202155438",
+      "name": "t62_market_quotes_ingestion_base"
+    },
+    {
+      "version": "20261202162940",
+      "name": "create_vytria_fin_market_quote_cache"
+    }
+  ],
+  "note": "Inventário sem dados de usuários, senhas, tokens ou valores de secrets."
+}
