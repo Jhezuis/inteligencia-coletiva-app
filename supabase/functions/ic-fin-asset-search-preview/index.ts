@@ -62,7 +62,7 @@ async function authenticate(token: unknown): Promise<any | null> {
 async function findAssets(query: string, assetType?: string): Promise<any[]> {
   const base = baseUrl() + "/rest/v1/ic_fin_instruments";
   const headers = serviceHeaders();
-  const normalize = (value: unknown) => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+  const normalize = (value: unknown) => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
   const term = normalize(query);
   const allowedTypes = new Set(["stock","reit","etf","bdr","fixed_income","crypto","other"]);
   if (assetType && !allowedTypes.has(assetType)) throw new Error("Categoria de ativo inválida.");
