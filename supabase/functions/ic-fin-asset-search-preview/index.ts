@@ -380,7 +380,7 @@ async function getMarketQuotes(accountId: string, requestedSymbols: unknown, all
   const allowed = symbols.filter((symbol: string) => owned.has(symbol));
   const ignored = symbols.filter((symbol: string) => !owned.has(symbol));
   const apiKey = Deno.env.get("BRAPI_API_KEY") || "";
-  const noToken = new Set(["PETR4", "MGLU3", "VALE3", "ITUB4", "MXRF11", "HGLG11"]);
+  const noToken = new Set(["PETR4", "MGLU3", "VALE3", "ITUB4", "ITSA4", "MXRF11", "HGLG11"]);
   const now = Date.now(), sheetTtl = 20 * 60 * 1000, brapiTtl = 15 * 60 * 1000;
   const results: any[] = [];
   let sheetMap: Map<string, any> | null = null, sheetChecked = false;
