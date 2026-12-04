@@ -62,27 +62,35 @@ async function authenticate(token: unknown): Promise<any | null> {
 async function findAssets(query: string, assetType?: string): Promise<any[]> {
   const base = baseUrl() + "/rest/v1/ic_fin_instruments";
   const headers = serviceHeaders();
-  const term = query.toUpperCase().replace(/[,*()%_]/g, "").trim();
+  const normalize = (value: unknown) => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+  const term = normalize(query);
   const allowedTypes = new Set(["stock","reit","etf","bdr","fixed_income","crypto","other"]);
   if (assetType && !allowedTypes.has(assetType)) throw new Error("Categoria de ativo inválida.");
-  const makeParams = (fallback = false) => {
-    const params = new URLSearchParams({select:"symbol,market,asset_type,currency,name,provider_symbol",order:"market.asc,symbol.asc",limit:"24"});
-    if (assetType) params.set("asset_type","eq."+assetType);
-    if (fallback) { params.set("market","eq.BR"); params.set("symbol","ilike."+term.slice(0,2)+"*"); }
-    else params.set("or","(symbol.ilike.*"+term+"*,name.ilike.*"+term+"*)");
-    return params;
+  if (!term || term.length < 2) return [];
+  const params = new URLSearchParams({
+    select:"symbol,market,asset_type,currency,name,provider_symbol",
+    order:"market.asc,symbol.asc",
+    limit:"2000"
+  });
+  if (assetType) params.set("asset_type","eq."+assetType);
+  const response = await fetch(base+"?"+params.toString(),{headers});
+  if (!response.ok) throw new Error("Não foi possível pesquisar o catálogo.");
+  const catalog = await response.json();
+  if (!Array.isArray(catalog)) return [];
+  const matches = catalog.filter((item:any) => {
+    const symbol = normalize(item.symbol);
+    const name = normalize(item.name);
+    return symbol.includes(term) || name.includes(term);
+  });
+  const rank = (item:any) => {
+    const symbol = normalize(item.symbol), name = normalize(item.name);
+    if (symbol === term) return 0;
+    if (symbol.startsWith(term)) return 1;
+    if (name.startsWith(term)) return 2;
+    if (symbol.includes(term)) return 3;
+    return 4;
   };
-  const first = await fetch(base+"?"+makeParams().toString(),{headers});
-  if (!first.ok) throw new Error("Não foi possível pesquisar o catálogo.");
-  let rows:any[] = await first.json();
-  if (!Array.isArray(rows)) rows=[];
-  if (rows.length<5 && /^[A-Z0-9]{2,10}$/.test(term)) {
-    const fallback=await fetch(base+"?"+makeParams(true).toString(),{headers});
-    if (!fallback.ok) throw new Error("Não foi possível concluir a pesquisa.");
-    const more=await fallback.json();
-    if (Array.isArray(more)) { const seen=new Set(rows.map((x)=>x.market+":"+x.symbol)); rows=rows.concat(more.filter((x:any)=>!seen.has(x.market+":"+x.symbol))); }
-  }
-  return rows.sort((a,b)=>{const rank=(x:any)=>String(x.symbol).toUpperCase()===term?0:String(x.symbol).toUpperCase().startsWith(term)?1:2;return rank(a)-rank(b)||String(a.symbol).localeCompare(String(b.symbol));}).slice(0,24);
+  return matches.sort((x:any,y:any) => rank(x)-rank(y) || String(x.symbol).localeCompare(String(y.symbol))).slice(0,24);
 }
 async function listPositions(accountId: string): Promise<any[]> {
   const aid = encodeURIComponent(accountId);
@@ -349,7 +357,7 @@ async function fetchGoogleSheetQuotes(): Promise<Map<string, any> | null> {
   return null;
 }
 
-async function getMarketQuotes(accountId: string, requestedSymbols: unknown, allowCatalogSymbols = false): Promise<any> {
+async function getMarketQuotes(accountId: string, requestedSymbols: unknown, allowCatalogSymbols = false, forceRefresh = false): Promise<any> {
   const positions = await listPositions(accountId);
   const owned = new Map<string, any>();
   for (const p of positions) {
@@ -373,7 +381,7 @@ async function getMarketQuotes(accountId: string, requestedSymbols: unknown, all
   const ignored = symbols.filter((symbol: string) => !owned.has(symbol));
   const apiKey = Deno.env.get("BRAPI_API_KEY") || "";
   const noToken = new Set(["PETR4", "MGLU3", "VALE3", "ITUB4", "MXRF11", "HGLG11"]);
-  const now = Date.now(), sheetTtl = 20 * 60 * 1000, brapiTtl = 180 * 60 * 1000;
+  const now = Date.now(), sheetTtl = 20 * 60 * 1000, brapiTtl = 15 * 60 * 1000;
   const results: any[] = [];
   let sheetMap: Map<string, any> | null = null, sheetChecked = false;
   for (const symbol of allowed) {
@@ -391,7 +399,7 @@ async function getMarketQuotes(accountId: string, requestedSymbols: unknown, all
       fetched_at: cached?.fetched_at || null, source: cached?.source || null,
       status, stale, cached: true
     });
-    if (cached && cached.last_price !== null && cachedAt > 0 && now - cachedAt < cachedTtl) {
+    if (!forceRefresh && cached && cached.last_price !== null && cachedAt > 0 && now - cachedAt < cachedTtl) {
       const cacheAge = now - cachedAt;
       const isOldBrapiCache = cached.source === "brapi" && cacheAge > 30 * 60 * 1000;
       results.push(cachedResult(isOldBrapiCache ? "cached" : "ok", isOldBrapiCache));
@@ -474,7 +482,7 @@ async function getMarketQuotes(accountId: string, requestedSymbols: unknown, all
   return {
     success: true, provider: "google_finance_with_brapi_fallback",
     sheet_checked: sheetChecked, sheet_source_available: sheetChecked ? !!sheetMap : null,
-    brapi_api_key_configured: !!apiKey, cache_ttl_minutes: { google_finance: 20, brapi: 180 },
+    brapi_api_key_configured: !!apiKey, cache_ttl_minutes: { google_finance: 20, brapi: 15 },
     results, ignored_symbols: ignored
   };
 }
@@ -490,13 +498,13 @@ serve(async (req: Request) => {
     const account = await authenticate(payload.account_token);
     if (!account) return json(req, { success: false, error: "Faça login na VYTRIA para acessar sua carteira." }, 401);
     if (payload.action === "market_quotes") {
-      const result = await getMarketQuotes(account.id, payload.symbols);
+      const result = await getMarketQuotes(account.id, payload.symbols, false, payload.force_refresh === true);
       return json(req, result);
     }
     if (payload.action === "trade_quote") {
       const symbol = typeof payload.symbol === "string" ? payload.symbol.trim().toUpperCase() : "";
       if (!/^[A-Z0-9.]{3,12}$/.test(symbol)) return json(req, {success:false,error:"Ticker inválido."},400);
-      const result = await getMarketQuotes(account.id, [symbol], true);
+      const result = await getMarketQuotes(account.id, [symbol], true, true);
       return json(req, result);
     }
     if (payload.action === "search_assets") {
